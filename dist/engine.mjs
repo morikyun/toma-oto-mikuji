@@ -18,12 +18,14 @@ export const QUESTIONS = [
     ]
   },
   {
-    title: '音楽に、何をもらいたい？', en: 'LISTEN TO YOUR WISH', hint: '今の心が求めているものは、どれでしょう。', weight: 1.8,
+    title: '今、音楽に求めているのは？', en: 'LISTEN TO YOUR WISH', hint: '今の心が求めているものは、どれでしょう。', weight: 1.8,
     options: [
       { id: 'hold', label: 'そっと、寄り添ってほしい', sub: 'そのままの自分でいられる時間', icon: 'moon', weights: { rest: 3, connection: 1 } },
       { id: 'push', label: '背中を、押してほしい', sub: '踏み出す勇気を、少しだけ', icon: 'sun', weights: { courage: 3, discovery: 1 } },
-      { id: 'free', label: '思いきり、解き放ちたい', sub: 'ためていた気持ちを外へ', icon: 'bird', weights: { release: 3, courage: 1 } },
-      { id: 'connect', label: 'つながりを、感じたい', sub: '誰かや、世界と響きあいたい', icon: 'flower', weights: { connection: 3, prayer: 1 } }
+      { id: 'free', label: '気持ちを、外へ解き放ちたい', sub: 'ためていた気持ちを出して、すっきりしたい', icon: 'bird', weights: { release: 3, courage: 1 } },
+      { id: 'connect', label: 'つながりを、感じたい', sub: '誰かや、世界と響きあいたい', icon: 'flower', weights: { connection: 3, prayer: 1 } },
+      // Theme affinity only: stepping away from the everyday, not a claim about tempo or quietness.
+      { id: 'immerse', label: '日常を離れて、音にひたりたい', sub: '考えごとを置いて、曲の世界に没頭したい', icon: 'wave', weights: { release: 2, discovery: 2 } }
     ]
   },
   {
