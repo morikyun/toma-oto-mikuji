@@ -29,8 +29,8 @@ test('the published catalog contains unique songs with usable official links and
   }
 });
 
-test('all 768 answer combinations draw from the intended candidate set, avoid the previous song and reach every song', () => {
-  assert.equal(allAnswers.length, 768);
+test('all 960 answer combinations draw from the intended candidate set, avoid the previous song and reach every song', () => {
+  assert.equal(allAnswers.length, 960);
   const reachable = new Set();
   for (const answers of allAnswers) {
     const candidates = getCandidates(songs, answers);
@@ -54,6 +54,26 @@ test('answer meaning changes the selection toward its strongest theme', () => {
   assert.ok(getCandidates(songs, rest).every(item => item.song.themes.rest >= 2));
   assert.ok(getCandidates(songs, courage).every(item => item.song.themes.courage >= 2));
   assert.notDeepEqual(getCandidates(songs, rest).map(item => item.song.id), getCandidates(songs, courage).map(item => item.song.id));
+});
+
+test('immersion is retained when restoring answers and selects a different theme mix from comfort, release and connection', () => {
+  const answers = ['any', 'immerse', 'any', 'any', 'close'];
+  const restored = normalizeAnswers(JSON.parse(JSON.stringify(answers)));
+  assert.deepEqual(restored, answers);
+  const candidates = getCandidates(songs, restored);
+  assert.ok(candidates.every(({ song }) => song.themes.release >= 2 && song.themes.discovery >= 2));
+  for (const desire of ['hold', 'free', 'connect']) {
+    const other = getCandidates(songs, ['any', desire, 'any', 'any', 'close']);
+    assert.notDeepEqual(candidates.map(({ song }) => song.id).sort(), other.map(({ song }) => song.id).sort());
+  }
+});
+
+test('immersion still responds to the mood, focus and keyword instead of fixing one set of songs', () => {
+  const inward = getCandidates(songs, ['tired', 'immerse', 'self', 'pray', 'close']);
+  const outward = getCandidates(songs, ['excited', 'immerse', 'world', 'begin', 'close']);
+  assert.ok(inward.every(({ song }) => song.themes.rest >= 2));
+  assert.ok(outward.every(({ song }) => song.themes.discovery >= 2));
+  assert.notDeepEqual(inward.map(({ song }) => song.id).sort(), outward.map(({ song }) => song.id).sort());
 });
 
 test('skipping questions preserves the skipped state and gives every song a chance if all are skipped', () => {
