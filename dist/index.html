@@ -22,6 +22,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ</a>
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
   <div class="sky-grain" aria-hidden="true"></div>
   <div class="starfield" aria-hidden="true"></div>
   <div class="site-shell">
@@ -34,12 +35,13 @@
         <button class="nav-button" data-action="catalog">楽曲をみる <span aria-hidden="true">↗</span></button>
         <button class="nav-button about-nav" data-action="about">この音みくじについて</button>
         <button class="sound-button" data-action="sound" aria-label="演出音をオンにする" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">音 OFF</span></button>
+        <button class="sound-button video-button" data-action="video" aria-label="背景の映像をオフにする" aria-pressed="true"><span class="sound-icon" aria-hidden="true">▷</span><span class="sound-label">映像 ON</span></button>
       </nav>
     </header>
     <main id="main" tabindex="-1">
       <section class="loading-screen"><span class="eyebrow">TOMA · SOUND FORTUNE</span><h1>音との出会いを、準備しています。</h1><p>もう少しだけ、お待ちください。</p></section>
     </main>
-    <footer class="site-footer"><span>ひとつの音と、月の光。今日の私に、耳をすませる。</span><div class="footer-links"><button data-action="about">このサイトについて</button><a class="footer-policy" href="/privacy/">プライバシーポリシー・Cookie等</a><a class="footer-policy footer-feedback" href="/feedback/">サイトへのご要望</a><span class="footer-credit">總水とおま・カミムスヒ 楽曲紹介ファンサイト</span></div><p class="footer-powered">Powered by <a href="https://toma-oshikatsubu.pages.dev/" target="_blank" rel="noopener noreferrer">TOMA推し活部 <span aria-hidden="true">↗</span></a></p></footer>
+    <footer class="site-footer"><span>ひとつの音と、月の光。今日の私に、耳をすませる。</span><div class="footer-links"><button data-action="about">このサイトについて</button><a class="footer-policy" href="/privacy/">プライバシーポリシー・Cookie等</a><a class="footer-policy footer-feedback" href="/feedback/">サイトへのご要望</a><span class="footer-credit">總水とおま・カミムスヒ 楽曲紹介ファンサイト</span></div><p class="footer-powered">Powered by <a href="https://toma-oshikatsubu.pages.dev/" target="_blank" rel="noopener noreferrer">TOMA推し活部 <span aria-hidden="true">↗</span></a></p><p class="backdrop-credit" id="backdrop-credit" hidden></p></footer>
   </div>
   <dialog id="modal" aria-labelledby="modal-title"><div class="modal-shell"><button class="modal-close" aria-label="閉じる" data-action="close-modal">×</button><div id="modal-body"></div></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
