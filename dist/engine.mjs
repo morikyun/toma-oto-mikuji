@@ -109,6 +109,20 @@ export function songTags(song) {
   return Object.keys(THEMES).filter(k => song.themes[k] > 0)
     .sort((a, b) => song.themes[b] - song.themes[a]).slice(0, 2);
 }
+
+// 聴ける場所がまだない曲は、ライブに出会える總水とおまオフィシャル オンラインショップのトップへ案内する。
+export const LIVE_SHOP = { url: 'https://pienipisara2.thebase.in/', name: '總水とおまオフィシャル オンラインショップ「PieniPisara」' };
+export const isReleased = (song) => Boolean(song?.url);
+// 「聴く」の案内：配信中の曲は公式配信（ショート動画があれば添える）、配信前の曲は公式YouTubeの動画、どちらもなければライブ。
+export function listenLinks(song) {
+  const videos = Array.isArray(song?.videos) ? song.videos : [];
+  if (isReleased(song)) {
+    const short = videos.find(video => video.kind === 'ショート');
+    return [{ type: 'official', url: song.url }, ...(short ? [{ type: 'short', url: short.url, video: short }] : [])];
+  }
+  if (videos.length) return [{ type: 'youtube', url: videos[0].url, video: videos[0] }];
+  return [{ type: 'live', url: LIVE_SHOP.url }];
+}
 export function makeShareURL(base, songId, theme, keyword = null) {
   const url = new URL(base);
   const params = { song: songId, tone: theme };

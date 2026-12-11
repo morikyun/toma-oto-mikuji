@@ -1344,5 +1344,499 @@
       }
     ],
     "color": "#D4B783"
+  },
+  {
+    "id": "song-garasu-no-rousha",
+    "title": "硝子の籠舎",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2025,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12950401206.html",
+    "themes": {
+      "rest": 0,
+      "courage": 2,
+      "release": 3,
+      "connection": 2,
+      "discovery": 0,
+      "prayer": 1
+    },
+    "description": "自分で閉じ込めていた硝子の籠を抜け出し、会いたい人のもとへ向かう一曲。自分を責めてきた気持ちをほどきたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12950401206.html",
+        "note": "自ら閉じ込めた硝子の籠に囚われた嘆きと、そこを抜けて会いたい人のもとへ向かう決意を歌詞に確認。"
+      }
+    ],
+    "color": "#B699B5"
+  },
+  {
+    "id": "song-megumu-uta",
+    "title": "芽ぐむ歌",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2025,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12950401647.html",
+    "themes": {
+      "rest": 0,
+      "courage": 3,
+      "release": 1,
+      "connection": 1,
+      "discovery": 2,
+      "prayer": 2
+    },
+    "description": "封じられていた声が目覚め、愛の歌が新しい未来へ広がっていく一曲。迷わず、自分の声を響かせたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12950401647.html",
+        "note": "封じられていた声の目覚め、迷わず駆け抜ける意志、新しい未来へ響かせる愛の歌を歌詞に確認。"
+      }
+    ],
+    "color": "#D5A56B"
+  },
+  {
+    "id": "song-odoru-hakobune",
+    "title": "踊る箱舟",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2025,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12950402183.html",
+    "themes": {
+      "rest": 0,
+      "courage": 1,
+      "release": 3,
+      "connection": 3,
+      "discovery": 1,
+      "prayer": 2
+    },
+    "description": "受け継がれてきた太鼓と舞が、波のように広がって響いていく一曲。手をつなぎ、高まる想いを分かち合いたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12950402183.html",
+        "note": "受け継がれる太鼓と舞、手をつないで波のように広がる響き、高まる想いを歌詞に確認。"
+      }
+    ],
+    "color": "#B699B5"
+  },
+  {
+    "id": "song-chinkon-no-chizu",
+    "title": "鎮魂の地図",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2025,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12950402740.html",
+    "themes": {
+      "rest": 3,
+      "courage": 0,
+      "release": 1,
+      "connection": 2,
+      "discovery": 0,
+      "prayer": 3
+    },
+    "description": "旅立った人を静かに見送り、また巡り合える日を信じて歌う鎮魂の一曲。大切な人を思い出したいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12950402740.html",
+        "note": "残された者の悲しみ、眠る人を安らぐ地へ送る祈り、また巡り合う日まで歌い続ける約束を歌詞に確認。"
+      }
+    ],
+    "color": "#9DAF9F"
+  },
+  {
+    "id": "song-hoshi-musubu-kotonoha",
+    "title": "星結ぶ言の葉",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2025,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12950403514.html",
+    "themes": {
+      "rest": 0,
+      "courage": 3,
+      "release": 1,
+      "connection": 3,
+      "discovery": 2,
+      "prayer": 1
+    },
+    "description": "言葉と心で世界を結ぼうと、もっと輝きをと手を伸ばしていく一曲。譲れない誇りを胸に、踏み出したいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12950403514.html",
+        "note": "求め合う力と輝き、言葉と心で世界を結びたいという願い、星とつながる時の訪れを歌詞に確認。"
+      }
+    ],
+    "color": "#D5A56B"
+  },
+  {
+    "id": "song-hikari-no-yadorigi",
+    "title": "光の宿り木",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2025,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12950403884.html",
+    "themes": {
+      "rest": 0,
+      "courage": 2,
+      "release": 2,
+      "connection": 3,
+      "discovery": 1,
+      "prayer": 1
+    },
+    "description": "争いより歌を選び、願いを語り合いながら共に歩もうとする一曲。大切な人と分かり合いたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12950403884.html",
+        "note": "争いより歌を愛する心、限られた時の中で共に歩み、願いを語り合って分かり合おうとする意志を歌詞に確認。"
+      }
+    ],
+    "color": "#C3A099"
+  },
+  {
+    "id": "song-souju-no-inori",
+    "title": "蒼樹の祈り",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2025,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12950404877.html",
+    "themes": {
+      "rest": 2,
+      "courage": 1,
+      "release": 0,
+      "connection": 3,
+      "discovery": 0,
+      "prayer": 3
+    },
+    "description": "孤独に耐えて礎を担うあなたを、空からずっと見守っていると伝える一曲。ひとりではないと感じたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12950404877.html",
+        "note": "孤独に耐えて礎を担う人を見守り続ける誓い、恐れずに芽吹きを信じる励まし、遠くから届く温もりを歌詞に確認。"
+      }
+    ],
+    "color": "#C3A099"
+  },
+  {
+    "id": "song-hoshiwatari-no-uta",
+    "title": "星渡りの歌",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2025,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12950405631.html",
+    "themes": {
+      "rest": 2,
+      "courage": 0,
+      "release": 0,
+      "connection": 1,
+      "discovery": 2,
+      "prayer": 3
+    },
+    "description": "星の声を歌に変え、光の響きを未来へ届けていく一曲。大きな流れに耳をすまし、静かに祈りたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12950405631.html",
+        "note": "創世の兆し、星の声を歌に編むこと、天の響きを未来へ届ける祈りを歌詞に確認。"
+      }
+    ],
+    "color": "#B5B08A"
+  },
+  {
+    "id": "song-utsurou-minori-no-naka-de",
+    "title": "移ろう実りの中で",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2025,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12950406055.html",
+    "themes": {
+      "rest": 1,
+      "courage": 0,
+      "release": 2,
+      "connection": 2,
+      "discovery": 0,
+      "prayer": 3
+    },
+    "description": "豊かさも哀しみも分かち合えずにいる世界で、祈りが大地の実りを揺り起こす一曲。喜びに満ちた実りを、静かに願いたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12950406055.html",
+        "note": "豊かさや哀しみを分かち合えない世界への問いと、祈りが大地の実りを揺り起こす様子を歌詞に確認。"
+      }
+    ],
+    "color": "#B5B08A"
+  },
+  {
+    "id": "song-chi-no-kioku",
+    "title": "地の記憶",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2026,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12975883438.html",
+    "themes": {
+      "rest": 0,
+      "courage": 3,
+      "release": 1,
+      "connection": 1,
+      "discovery": 2,
+      "prayer": 2
+    },
+    "description": "胸の奥にある消えない火を思い出し、もう一度愛をつかみにいく一曲。自分の中の力を信じ直したいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12975883438.html",
+        "note": "胸の奥の消えない火と愛、地球への祈り、遠い記憶を呼び起こしてもう一度愛をつかもうとする意志を歌詞に確認。"
+      }
+    ],
+    "color": "#D5A56B"
+  },
+  {
+    "id": "song-kanjin-kanwa",
+    "title": "閑人閑話",
+    "artist": "總水とおま",
+    "project": "Shinshoku",
+    "album": null,
+    "year": 2023,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/zhenxizhenhua/entry-12825642313.html",
+    "themes": {
+      "rest": 2,
+      "courage": 0,
+      "release": 3,
+      "connection": 1,
+      "discovery": 2,
+      "prayer": 0
+    },
+    "description": "のどかな昼下がりに、答えのない堂々巡りをふっと笑い飛ばす一曲。考えすぎた頭をゆるめたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/zhenxizhenhua/entry-12825642313.html",
+        "note": "のどかな昼下がりのまどろみ、答えの出ない堂々巡りを軽やかに受け流す言葉、世界とめぐる縁を歌詞に確認。"
+      }
+    ],
+    "color": "#B699B5"
+  },
+  {
+    "id": "song-hajimari",
+    "title": "HAJIMARI",
+    "artist": "總水とおま",
+    "project": "Shinshoku",
+    "album": null,
+    "year": 2025,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/zhenxizhenhua/entry-12918348917.html",
+    "themes": {
+      "rest": 2,
+      "courage": 0,
+      "release": 1,
+      "connection": 0,
+      "discovery": 3,
+      "prayer": 3
+    },
+    "description": "天と地が生まれる瞬間を、鈴の音とともに描く一曲。すべてをゆだねて、新しい始まりを感じたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/zhenxizhenhua/entry-12918348917.html",
+        "note": "光を閉じて身をゆだねる静けさ、鈴の音、天地が生まれて天と地・日と月に分かれていく始まりを歌詞に確認。"
+      }
+    ],
+    "color": "#85A8BA"
+  },
+  {
+    "id": "song-one-with-love",
+    "title": "One with love",
+    "artist": "總水とおま",
+    "project": "TOMA ACOUSTIC LIVE",
+    "album": null,
+    "year": 2024,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12854869438.html",
+    "themes": {
+      "rest": 0,
+      "courage": 3,
+      "release": 1,
+      "connection": 2,
+      "discovery": 2,
+      "prayer": 0
+    },
+    "description": "あなたが生まれて世界が動き出したことを祝い、幸せを増やして手渡していく一曲。自分で決めて進みたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12854869438.html",
+        "note": "あなたの誕生で世界が動き出す喜び、自分で決めていけるという実感、幸せを増やして手渡していくことを歌詞に確認。"
+      }
+    ],
+    "color": "#D5A56B"
+  },
+  {
+    "id": "song-all-need-tough-soul",
+    "title": "All need tough soul",
+    "artist": "總水とおま",
+    "project": "TOMA ACOUSTIC LIVE",
+    "album": null,
+    "year": 2024,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12854870956.html",
+    "themes": {
+      "rest": 3,
+      "courage": 1,
+      "release": 3,
+      "connection": 0,
+      "discovery": 1,
+      "prayer": 0
+    },
+    "description": "働きすぎて忘れていた喜びの色を、海と空の下で取り戻す一曲。がんばり続けた心と体をほどきたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12854870956.html",
+        "note": "終わらない残業と働きすぎで見失った喜び、海と空の下で心を解き放つ情景を歌詞に確認。"
+      }
+    ],
+    "color": "#9DAF9F"
+  },
+  {
+    "id": "song-cute-and-thrill",
+    "title": "Cute and thrill",
+    "artist": "總水とおま",
+    "project": "TOMA ACOUSTIC LIVE",
+    "album": null,
+    "year": 2024,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12854872375.html",
+    "themes": {
+      "rest": 2,
+      "courage": 1,
+      "release": 3,
+      "connection": 0,
+      "discovery": 2,
+      "prayer": 0
+    },
+    "description": "気まぐれで自由な猫のように、毎日をまるごと楽しむ一曲。理屈ぬきで、わくわくを思い出したいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12854872375.html",
+        "note": "遊びたい・眠りたいという気まぐれな自由さ、理屈ぬきのわくわく、陽だまりの昼寝を楽しむ毎日を歌詞に確認。"
+      }
+    ],
+    "color": "#B699B5"
+  },
+  {
+    "id": "song-dancing-of-grace",
+    "title": "Dancing of grace",
+    "artist": "總水とおま",
+    "project": "TOMA ACOUSTIC LIVE",
+    "album": null,
+    "year": 2024,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12854874061.html",
+    "themes": {
+      "rest": 1,
+      "courage": 3,
+      "release": 2,
+      "connection": 0,
+      "discovery": 2,
+      "prayer": 0
+    },
+    "description": "人にどう見られても、魂のざわめきに従って生きる証を描き出す一曲。自分らしく踏み出したいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12854874061.html",
+        "note": "見られることも人生と受け止め、なりふり構わず魂のざわめきに従い、流れる世界に生きた証を描こうとする姿を歌詞に確認。"
+      }
+    ],
+    "color": "#D5A56B"
+  },
+  {
+    "id": "song-floating-in-sunlit-haze",
+    "title": "Floating in sunlit haze",
+    "artist": "總水とおま",
+    "project": "TOMA ACOUSTIC LIVE",
+    "album": null,
+    "year": 2024,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12854875012.html",
+    "themes": {
+      "rest": 1,
+      "courage": 2,
+      "release": 1,
+      "connection": 1,
+      "discovery": 3,
+      "prayer": 0
+    },
+    "description": "今は見えていないだけで、思い描けば、なれないものはないと教えてくれる一曲。夢をもう一度描きたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12854875012.html",
+        "note": "今は見えていないだけという励まし、自由な夢に満ちた未来、思い描けばなれないものはないという気づきを歌詞に確認。"
+      }
+    ],
+    "color": "#85A8BA"
+  },
+  {
+    "id": "song-bask-in-radiant-dawn",
+    "title": "Bask in radiant dawn",
+    "artist": "總水とおま",
+    "project": "TOMA ACOUSTIC LIVE",
+    "album": null,
+    "year": 2024,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12854877469.html",
+    "themes": {
+      "rest": 2,
+      "courage": 0,
+      "release": 1,
+      "connection": 3,
+      "discovery": 1,
+      "prayer": 2
+    },
+    "description": "生まれる前から優しく語りかけてくれた声を思い出す、夜明けの一曲。見守られていると感じたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12854877469.html",
+        "note": "生まれる前に感じていた鼓動と光、優しい手と温かな声で語りかけてくれた人の歌を忘れないという想いを歌詞に確認。"
+      }
+    ],
+    "color": "#C3A099"
+  },
+  {
+    "id": "song-walk-on-lonely-forest",
+    "title": "Walk on lonely forest",
+    "artist": "總水とおま",
+    "project": "TOMA ACOUSTIC LIVE",
+    "album": null,
+    "year": 2024,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12856002932.html",
+    "themes": {
+      "rest": 1,
+      "courage": 1,
+      "release": 0,
+      "connection": 2,
+      "discovery": 3,
+      "prayer": 1
+    },
+    "description": "森の彼方で、あなたに宛てた失われた言葉を探し続ける一曲。すれ違っても、きっと出逢えると信じたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12856002932.html",
+        "note": "森の彼方で、あなたに宛てた失われた言葉を探し続けること、すれ違いながらも出逢えると信じて進む姿を歌詞に確認。"
+      }
+    ],
+    "color": "#85A8BA"
   }
 ]

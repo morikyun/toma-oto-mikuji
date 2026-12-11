@@ -16,16 +16,44 @@ const assertSourceLink = (url) => {
   assert.ok(HOSTS.has(parsed.hostname), `unexpected link host: ${url}`);
 };
 
-test('the published catalog is the editing catalog plus generated keywords and lyricists', () => {
+// Songs not released yet have no lyrics commentary or lyricist credit on TuneCore; released songs must keep both.
+const released = (song) => Boolean(song.url);
+
+test('the published catalog is the editing catalog plus generated keywords, lyricists and videos', () => {
   assert.equal(songs.length, catalog.length);
   songs.forEach((song, i) => {
-    const { keywords, lyricist, ...rest } = song;
+    const { keywords, lyricist, videos, ...rest } = song;
     assert.deepEqual(rest, catalog[i]);
-    assert.ok(Array.isArray(keywords) && keywords.length >= 1 && keywords.length <= 5, `${song.title}: keywords`);
+    assert.ok(Array.isArray(keywords) && keywords.length <= 5, `${song.title}: keywords`);
     assert.ok(keywords.every(word => typeof word === 'string' && word.trim() && word.length <= 20), `${song.title}: keyword text`);
     assert.equal(new Set(keywords).size, keywords.length);
-    assert.ok(Array.isArray(lyricist) && lyricist.length >= 1 && lyricist.every(Boolean), `${song.title}: lyricist`);
+    assert.ok(Array.isArray(lyricist) && lyricist.every(Boolean), `${song.title}: lyricist`);
+    if (released(song)) {
+      assert.ok(keywords.length >= 1, `${song.title}: keywords`);
+      assert.ok(lyricist.length >= 1, `${song.title}: lyricist`);
+    }
+    assert.ok(Array.isArray(videos), `${song.title}: videos`);
+    assert.equal(new Set(videos.map(video => video.url)).size, videos.length);
+    for (const video of videos) {
+      const url = new URL(video.url);
+      assert.equal(url.origin, 'https://www.youtube.com');
+      assert.ok(typeof video.title === 'string' && video.title.trim(), `${song.title}: video title`);
+      if (video.kind === 'ショート') {
+        assert.match(url.pathname, /^\/shorts\/[\w-]{11}$/);
+        assert.equal(url.search, '');
+        assert.equal(video.start, undefined);
+      } else {
+        assert.equal(video.kind, '動画');
+        assert.equal(url.pathname, '/watch');
+        assert.match(url.searchParams.get('v'), /^[\w-]{11}$/);
+        const start = video.start ?? 0;
+        assert.ok(Number.isInteger(start) && start >= 0, `${song.title}: video start`);
+        assert.equal(url.searchParams.get('t'), start ? `${start}s` : null);
+      }
+    }
   });
+  assert.equal(songs.reduce((sum, song) => sum + song.videos.length, 0), 53);
+  assert.equal(songs.filter(song => !released(song) && song.videos.length).length, 18);
 });
 
 test('every song has one notes file whose keywords, commentary and links are usable', () => {
@@ -35,8 +63,11 @@ test('every song has one notes file whose keywords, commentary and links are usa
     assert.equal(notes.id, song.id);
     assert.deepEqual(notes.keywords.map(k => k.word), song.keywords);
     assert.ok(notes.keywords.every(k => k.text && k.text.length > 10), `${song.title}: keyword notes`);
-    assert.ok(notes.headline, `${song.title}: headline`);
-    assert.ok(notes.overview.length >= 1 && notes.overview.every(p => typeof p === 'string' && p.trim()));
+    assert.ok(notes.overview.every(p => typeof p === 'string' && p.trim()));
+    if (released(song)) {
+      assert.ok(notes.headline, `${song.title}: headline`);
+      assert.ok(notes.overview.length >= 1, `${song.title}: overview`);
+    }
     for (const remark of notes.toma) {
       assert.ok(remark.text && remark.title && KINDS.has(remark.kind) && isDate(remark.date), `${song.title}: remark`);
       assertSourceLink(remark.url);
