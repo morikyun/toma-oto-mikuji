@@ -16,7 +16,8 @@ const assertSourceLink = (url) => {
   assert.ok(HOSTS.has(parsed.hostname), `unexpected link host: ${url}`);
 };
 
-// Songs not released yet have no lyrics commentary or lyricist credit on TuneCore; released songs must keep both.
+// Every song has lyrics commentary. Only released songs have a lyricist credit (from TuneCore);
+// the lyricists of songs not released yet are not published, so none may be shown for them.
 const released = (song) => Boolean(song.url);
 
 test('the published catalog is the editing catalog plus generated keywords, lyricists and videos', () => {
@@ -28,10 +29,9 @@ test('the published catalog is the editing catalog plus generated keywords, lyri
     assert.ok(keywords.every(word => typeof word === 'string' && word.trim() && word.length <= 20), `${song.title}: keyword text`);
     assert.equal(new Set(keywords).size, keywords.length);
     assert.ok(Array.isArray(lyricist) && lyricist.every(Boolean), `${song.title}: lyricist`);
-    if (released(song)) {
-      assert.ok(keywords.length >= 1, `${song.title}: keywords`);
-      assert.ok(lyricist.length >= 1, `${song.title}: lyricist`);
-    }
+    assert.ok(keywords.length >= 3, `${song.title}: keywords`);
+    if (released(song)) assert.ok(lyricist.length >= 1, `${song.title}: lyricist`);
+    else assert.deepEqual(lyricist, [], `${song.title}: no lyricist is published`);
     assert.ok(Array.isArray(videos), `${song.title}: videos`);
     assert.equal(new Set(videos.map(video => video.url)).size, videos.length);
     for (const video of videos) {
@@ -64,10 +64,8 @@ test('every song has one notes file whose keywords, commentary and links are usa
     assert.deepEqual(notes.keywords.map(k => k.word), song.keywords);
     assert.ok(notes.keywords.every(k => k.text && k.text.length > 10), `${song.title}: keyword notes`);
     assert.ok(notes.overview.every(p => typeof p === 'string' && p.trim()));
-    if (released(song)) {
-      assert.ok(notes.headline, `${song.title}: headline`);
-      assert.ok(notes.overview.length >= 1, `${song.title}: overview`);
-    }
+    assert.ok(notes.headline, `${song.title}: headline`);
+    assert.ok(notes.overview.length >= 1, `${song.title}: overview`);
     for (const remark of notes.toma) {
       assert.ok(remark.text && remark.title && KINDS.has(remark.kind) && isDate(remark.date), `${song.title}: remark`);
       assertSourceLink(remark.url);
