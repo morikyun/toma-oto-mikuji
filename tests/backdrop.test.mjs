@@ -19,8 +19,9 @@ test('the top page uses only the eight official videos chosen by the operator', 
 });
 
 test('results use the video they lead to, and songs without a video get no background', () => {
-  assert.deepEqual(songBackdrop(byTitle('隠の劫火')), { id: 'ofys5u9d6dg', start: 0, portrait: true, title: byTitle('隠の劫火').videos[0].title, url: 'https://www.youtube.com/shorts/ofys5u9d6dg' });
-  assert.deepEqual({ ...songBackdrop(byTitle('硝子の籠舎')), title: '' }, { id: 'JsJOw_soyIc', start: 64, portrait: false, title: '', url: 'https://www.youtube.com/watch?v=JsJOw_soyIc&t=64s' });
+  assert.deepEqual(songBackdrop(byTitle('隠の劫火')), { id: 'Wn4g3jd9D8c', start: 85, portrait: false, title: byTitle('隠の劫火').videos[0].title, url: 'https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=85s' });
+  assert.deepEqual({ ...songBackdrop(byTitle('硝子の籠舎')), title: '' }, { id: 'Wn4g3jd9D8c', start: 275, portrait: false, title: '', url: 'https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=275s' });
+  assert.deepEqual(songBackdrop(byTitle('幸わう國')), { id: 'XuKhuHnPimM', start: 0, portrait: true, title: byTitle('幸わう國').videos[0].title, url: 'https://www.youtube.com/shorts/XuKhuHnPimM' });
   assert.equal(songBackdrop(byTitle('HAJIMARI')), null);
   for (const song of songs) {
     const backdrop = songBackdrop(song);
@@ -30,7 +31,7 @@ test('results use the video they lead to, and songs without a video get no backg
       assert.equal(backdrop.url, new URL((linked?.video || song.videos[0]).url).href, song.title);
     }
   }
-  assert.equal(songs.filter(song => songBackdrop(song)).length, 37);
+  assert.equal(songs.filter(song => songBackdrop(song)).length, 46);
 });
 
 test('only official YouTube video URLs become a background', () => {

@@ -113,15 +113,13 @@ export function songTags(song) {
 // 聴ける場所がまだない曲は、ライブに出会える總水とおまオフィシャル オンラインショップのトップへ案内する。
 export const LIVE_SHOP = { url: 'https://pienipisara2.thebase.in/', name: '總水とおまオフィシャル オンラインショップ「PieniPisara」' };
 export const isReleased = (song) => Boolean(song?.url);
-// 「聴く」の案内：配信中の曲は公式配信（ショート動画があれば添える）、配信前の曲は公式YouTubeの動画、どちらもなければライブ。
+// 「聴く」の案内：公式YouTubeで聴ける曲は、いちばん長く聴ける動画を先に（songs.json の videos は、聴ける長さの長い順）。
+// 配信中の曲は公式配信を添える。動画も配信もない曲はライブ。
 export function listenLinks(song) {
   const videos = Array.isArray(song?.videos) ? song.videos : [];
-  if (isReleased(song)) {
-    const short = videos.find(video => video.kind === 'ショート');
-    return [{ type: 'official', url: song.url }, ...(short ? [{ type: 'short', url: short.url, video: short }] : [])];
-  }
-  if (videos.length) return [{ type: 'youtube', url: videos[0].url, video: videos[0] }];
-  return [{ type: 'live', url: LIVE_SHOP.url }];
+  const official = isReleased(song) ? [{ type: 'official', url: song.url }] : [];
+  if (videos.length) return [{ type: 'youtube', url: videos[0].url, video: videos[0] }, ...official];
+  return official.length ? official : [{ type: 'live', url: LIVE_SHOP.url }];
 }
 // 背景の映像：總水とおまさんの公式YouTubeの動画を、プライバシー強化モードで音を消して流す。
 export const EMBED_ORIGIN = 'https://www.youtube-nocookie.com';
@@ -152,7 +150,7 @@ export function topBackdrop(random = Math.random) {
   const { id, title } = TOP_VIDEOS[Math.min(TOP_VIDEOS.length - 1, Math.floor(random() * TOP_VIDEOS.length))];
   return { id, start: 0, portrait: false, title, url: `https://www.youtube.com/watch?v=${id}` };
 }
-// 結果画面の背景：「聴く」で案内している動画（配信中の曲はショート動画）。動画がない曲は null。
+// 結果画面の背景：「YouTubeで聴く」で案内している動画（いちばん長く聴ける動画）。動画がない曲は null。
 export function songBackdrop(song) {
   const videos = Array.isArray(song?.videos) ? song.videos : [];
   const linked = listenLinks(song).find(link => link.video)?.video;

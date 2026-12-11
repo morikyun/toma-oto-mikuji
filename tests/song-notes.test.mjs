@@ -52,7 +52,7 @@ test('the published catalog is the editing catalog plus generated keywords, lyri
       }
     }
   });
-  assert.equal(songs.reduce((sum, song) => sum + song.videos.length, 0), 53);
+  assert.equal(songs.reduce((sum, song) => sum + song.videos.length, 0), 143);
   assert.equal(songs.filter(song => !released(song) && song.videos.length).length, 18);
 });
 

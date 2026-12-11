@@ -44,26 +44,31 @@ test('the published catalog contains unique songs with usable official links and
   }
 });
 
-test('listen links lead to official streaming, then a YouTube video, then the live shop', () => {
+test('listen links lead to the longest YouTube video first, then official streaming, else the live shop', () => {
   for (const song of songs) {
     const links = listenLinks(song);
     const videos = song.videos || [];
     assert.ok(links.every(link => new URL(link.url).protocol === 'https:'));
-    if (isReleased(song)) {
-      assert.deepEqual(links[0], { type: 'official', url: song.url });
-      const short = videos.find(video => video.kind === 'ショート');
-      assert.deepEqual(links.slice(1).map(link => link.url), short ? [short.url] : []);
-    } else if (videos.length) {
-      assert.deepEqual(links.map(link => [link.type, link.url]), [['youtube', videos[0].url]]);
+    const official = isReleased(song) ? [['official', song.url]] : [];
+    if (videos.length) {
+      // songs.json の videos は聴ける長さの長い順。YouTubeのボタンは先頭の1本だけ。
+      assert.deepEqual(links[0], { type: 'youtube', url: videos[0].url, video: videos[0] });
+      assert.deepEqual(links.slice(1).map(link => [link.type, link.url]), official);
+    } else if (isReleased(song)) {
+      assert.deepEqual(links, [{ type: 'official', url: song.url }]);
     } else {
       assert.deepEqual(links, [{ type: 'live', url: LIVE_SHOP.url }]);
     }
   }
-  const types = (title) => listenLinks(songs.find(song => song.title === title)).map(link => link.type);
-  assert.deepEqual(types('隠の劫火'), ['official', 'short']);
+  const listen = (title) => listenLinks(songs.find(song => song.title === title));
+  const types = (title) => listen(title).map(link => link.type);
+  assert.deepEqual(types('隠の劫火'), ['youtube', 'official']);
   assert.deepEqual(types('硝子の籠舎'), ['youtube']);
   assert.deepEqual(types('HAJIMARI'), ['live']);
-  assert.equal(songs.filter(song => song.url && listenLinks(song).length === 2).length, 19);
+  assert.equal(listen('静熱')[0].url, 'https://www.youtube.com/watch?v=-a9za8mLsXs&t=773s');
+  assert.equal(listen('硝子の籠舎')[0].url, 'https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=275s');
+  assert.equal(listen('幸わう國')[0].url, 'https://www.youtube.com/shorts/XuKhuHnPimM');
+  assert.equal(songs.filter(song => song.url && listenLinks(song).length === 2).length, 28);
   assert.equal(songs.filter(song => listenLinks(song)[0].type === 'live').length, 1);
 });
 
