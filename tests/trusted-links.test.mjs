@@ -5,8 +5,8 @@ import {checkTrustedLinks, readLinkInputs} from '../scripts/check-trusted-links.
 const original = await readLinkInputs();
 const copy = () => structuredClone(original);
 
-test('current approved links and all 51 song destinations pass', () => {
-  assert.deepEqual(checkTrustedLinks(copy()), {songs: 51});
+test('current approved links and all 70 song destinations pass', () => {
+  assert.deepEqual(checkTrustedLinks(copy()), {songs: 70});
 });
 
 test('another form on the same Google domain is rejected', () => {
@@ -76,6 +76,40 @@ test('a different release or lyrics page on linkco.re is rejected', () => {
   const lyrics = copy();
   lyrics.songs[0].lyricsUrl = lyrics.songs[1].lyricsUrl;
   assert.throws(() => checkTrustedLinks(lyrics), /公式配信・歌詞/);
+});
+
+test('an unreleased song cannot gain a release link or another lyrics page', () => {
+  const index = original.songs.findIndex(song => song.id === 'song-hajimari');
+  const release = copy();
+  release.songs[index].url = 'https://linkco.re/another-release?lang=ja';
+  assert.throws(() => checkTrustedLinks(release), /公式配信・歌詞/);
+  const lyrics = copy();
+  lyrics.songs[index].lyricsUrl = 'https://ameblo.jp/another-blog/entry-12918348917.html';
+  assert.throws(() => checkTrustedLinks(lyrics), /公式配信・歌詞/);
+});
+
+test('videos must be the approved official videos of each song', () => {
+  const songIndex = (id) => original.songs.findIndex(song => song.id === id);
+  const another = copy();
+  another.songs[songIndex('song-3274365')].videos[0].url = 'https://www.youtube.com/shorts/aaaaaaaaaaa';
+  assert.throws(() => checkTrustedLinks(another), /公式YouTubeの動画/);
+  const lookalike = copy();
+  lookalike.songs[songIndex('song-garasu-no-rousha')].videos[0].url = 'https://www.youtube.com.attacker.example/watch?v=JsJOw_soyIc&t=64s';
+  assert.throws(() => checkTrustedLinks(lookalike), /公式YouTubeの動画/);
+  const moved = copy();
+  moved.songs[songIndex('song-hajimari')].videos = structuredClone(original.songs[songIndex('song-garasu-no-rousha')].videos);
+  assert.throws(() => checkTrustedLinks(moved), /公式YouTubeの動画/);
+  const removed = copy();
+  removed.songs[songIndex('song-3274365')].videos.pop();
+  assert.throws(() => checkTrustedLinks(removed), /公式YouTubeの動画/);
+});
+
+test('the live shop for songs with nowhere to listen yet must stay the approved shop', () => {
+  for (const replacement of ['https://pienipisara2.thebase.in/items/123456', 'https://another-shop.thebase.in/']) {
+    const input = copy();
+    input.engine = input.engine.replace("url: 'https://pienipisara2.thebase.in/'", `url: '${replacement}'`);
+    assert.throws(() => checkTrustedLinks(input), /ライブに行く/);
+  }
 });
 
 test('duplicate song IDs and unchecked new songs cannot bypass the catalog snapshot', () => {

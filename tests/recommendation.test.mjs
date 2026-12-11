@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { THEMES, QUESTIONS, normalizeAnswers, getProfile, getCandidates, drawSong, songTheme, makeShareURL } from '../dist/engine.mjs';
+import { THEMES, QUESTIONS, normalizeAnswers, getProfile, getCandidates, drawSong, songTheme, makeShareURL, LIVE_SHOP, isReleased, listenLinks } from '../dist/engine.mjs';
 
 const songs = JSON.parse(fs.readFileSync(new URL('../dist/songs.json', import.meta.url), 'utf8'));
 const keys = Object.keys(THEMES).sort();
@@ -9,24 +9,62 @@ let allAnswers = [[]];
 for (const question of QUESTIONS) allAnswers = allAnswers.flatMap(answers => question.options.map(option => [...answers, option.id]));
 
 test('the published catalog contains unique songs with usable official links and six valid themes', () => {
-  assert.equal(songs.length, 51);
+  assert.equal(songs.length, 70);
   assert.equal(new Set(songs.map(song => song.id)).size, songs.length);
-  const albums = Object.fromEntries([...new Set(songs.map(song => song.album))].map(album => [album, songs.filter(song => song.album === album).length]));
+  const released = songs.filter(isReleased);
+  const albums = Object.fromEntries([...new Set(released.map(song => song.album))].map(album => [album, released.filter(song => song.album === album).length]));
   assert.deepEqual(albums, {
     '響新共命': 9, 'Connect a New World': 8, '松明': 8, '逆針': 4,
     'ひかりむすび': 5, 'こころむすび': 6, 'あめむすび': 6, '誓い': 5
   });
+  // Songs whose lyrics were published before release keep a stable ID of their own and come after the 51 released songs.
+  const unreleased = songs.filter(song => !isReleased(song));
+  assert.deepEqual(songs.slice(51), unreleased);
+  const projects = Object.fromEntries([...new Set(unreleased.map(song => song.project))].map(project => [project, unreleased.filter(song => song.project === project).length]));
+  assert.deepEqual(projects, { '超次元トリッパー☆イシュタール': 10, 'Shinshoku': 2, 'TOMA ACOUSTIC LIVE': 7 });
   for (const song of songs) {
-    assert.ok(song.title && song.artist && song.description && song.album);
-    assert.equal(new URL(song.url).hostname, 'linkco.re');
-    if (song.lyricsUrl) assert.equal(new URL(song.lyricsUrl).hostname, 'linkco.re');
-    else assert.equal(song.album, '誓い');
+    assert.ok(song.title && song.artist && song.description);
+    if (isReleased(song)) {
+      assert.ok(song.album);
+      assert.equal(new URL(song.url).hostname, 'linkco.re');
+      if (song.lyricsUrl) assert.equal(new URL(song.lyricsUrl).hostname, 'linkco.re');
+      else assert.equal(song.album, '誓い');
+    } else {
+      assert.match(song.id, /^song-[a-z]+(-[a-z]+)*$/);
+      assert.equal(song.album, null);
+      assert.equal(song.url, null);
+      assert.equal(new URL(song.lyricsUrl).hostname, 'ameblo.jp');
+      assert.ok(Number.isInteger(song.year) && song.year >= 2023);
+    }
     assert.deepEqual(Object.keys(song.themes).sort(), keys);
     assert.ok(Object.values(song.themes).every(value => Number.isInteger(value) && value >= 0 && value <= 3));
     assert.ok(Object.values(song.themes).some(value => value > 0));
     assert.ok(song.evidence.length > 0);
     assert.ok(song.evidence.every(source => new URL(source.url).protocol === 'https:' && source.note));
   }
+});
+
+test('listen links lead to official streaming, then a YouTube video, then the live shop', () => {
+  for (const song of songs) {
+    const links = listenLinks(song);
+    const videos = song.videos || [];
+    assert.ok(links.every(link => new URL(link.url).protocol === 'https:'));
+    if (isReleased(song)) {
+      assert.deepEqual(links[0], { type: 'official', url: song.url });
+      const short = videos.find(video => video.kind === 'ショート');
+      assert.deepEqual(links.slice(1).map(link => link.url), short ? [short.url] : []);
+    } else if (videos.length) {
+      assert.deepEqual(links.map(link => [link.type, link.url]), [['youtube', videos[0].url]]);
+    } else {
+      assert.deepEqual(links, [{ type: 'live', url: LIVE_SHOP.url }]);
+    }
+  }
+  const types = (title) => listenLinks(songs.find(song => song.title === title)).map(link => link.type);
+  assert.deepEqual(types('隠の劫火'), ['official', 'short']);
+  assert.deepEqual(types('硝子の籠舎'), ['youtube']);
+  assert.deepEqual(types('HAJIMARI'), ['live']);
+  assert.equal(songs.filter(song => song.url && listenLinks(song).length === 2).length, 19);
+  assert.equal(songs.filter(song => listenLinks(song)[0].type === 'live').length, 1);
 });
 
 test('all 960 answer combinations draw from the intended candidate set, avoid the previous song and reach every song', () => {

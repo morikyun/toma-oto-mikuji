@@ -1,4 +1,4 @@
-import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, drawSong, songTheme, songTags, makeShareURL } from './engine.mjs';
+import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, drawSong, songTheme, songTags, makeShareURL, LIVE_SHOP, isReleased, listenLinks } from './engine.mjs';
 import { icon, arrow, machine, talisman, moonPhases } from './art.mjs';
 import { renderNotebook } from './notebook.mjs';
 
@@ -144,6 +144,24 @@ function finishSpin() {
   chime(880, 1.2, .03);
   renderResult();
 }
+const safeURL = (value) => /^https:\/\//.test(value || '') ? escape(value) : '';
+const timeLabel = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+const VIDEO_KIND = { 'ショート': 'ショート動画', '動画': '動画' };
+const albumLine = (song) => song.album ? `『${escape(song.album)}』収録 · ${escape(song.year)}` : `アルバム未収録 · ${escape(song.year)}年に歌詞を公開`;
+const externalLink = (url, className, label, aria = '') => `<a${className ? ` class="${className}"` : ''} href="${safeURL(url)}" target="_blank" rel="noopener noreferrer"${aria ? ` aria-label="${escape(aria)}"` : ''}>${label} <span aria-hidden="true">↗</span></a>`;
+function listenMarkup(song) {
+  const [main, short] = listenLinks(song);
+  const video = main.video;
+  const note = {
+    official: '収録作品のページで、お好きな配信サービスを選べます。',
+    youtube: video?.kind === 'ショート' ? 'まだ配信されていない曲です。公式YouTubeのショート動画で聴けます。'
+      : video?.start ? `まだ配信されていない曲です。公式YouTubeの動画を、この曲が始まる${timeLabel(video.start)}から再生します。`
+      : 'まだ配信されていない曲です。公式YouTubeの動画で聴けます。',
+    live: `まだ配信も動画もない曲です。ライブで出会えるかもしれません。チケットは${escape(LIVE_SHOP.name)}で。`
+  }[main.type];
+  const label = { official: '公式配信で聴く', youtube: 'YouTubeで聴く', live: 'ライブに行く' }[main.type];
+  return `${externalLink(main.url, "button-primary result-link", label)}<p class="listen-note">${note}</p>${short ? externalLink(short.url, 'button-secondary result-sublink', 'ショート動画で見る', `${song.title}のショート動画を公式YouTubeで見る`) : ''}`;
+}
 function renderResult() {
   const song = songs.find(s => s.id === state.resultId);
   if (!song) return renderHome();
@@ -167,18 +185,18 @@ function renderResult() {
   const reason = chosen.length
     ? `${chosen.map(t => `「${t}」`).join('、')}。選んだ気持ちを手がかりに、${theme.label}というテーマで出会った一曲です。`
     : `${theme.label}というテーマから、今日の一曲をお届けします。`;
-  showView(`<section class="result-screen view-enter"><div class="result-top">${resultHeading}${moonPhases()}</div><div class="result-content">${talisman(theme, String(songs.indexOf(song) + 1).padStart(2, '0'))}<div class="song-copy"><p class="song-overline">${state.shared ? 'この音みくじで出会った一曲' : '今日、あなたに届いた一曲'}</p><h2 class="result-title">${escape(song.title)}</h2><p class="song-artist">${escape(song.artist)}</p><p class="song-album">${song.project !== song.artist ? `${escape(song.project)}<br>` : ''}『${escape(song.album)}』収録 · ${song.year}</p><div class="song-tags">${songTags(song).map(key => `<span>${THEMES[key].label}</span>`).join('')}</div><p class="song-description">${escape(song.description)}</p><a class="button-primary result-link" href="${escape(song.url)}" target="_blank" rel="noopener noreferrer">公式配信で聴く <span aria-hidden="true">↗</span></a><p class="listen-note">収録作品のページで、お好きな配信サービスを選べます。</p>${state.shared ? `<p class="shared-note">あなたの気分でも、一曲を探してみませんか。</p><button class="button-secondary shared-start" data-action="start">私の一曲を探す ${arrow}</button>` : `<div class="result-reason"><p class="reason-label">この曲と出会った理由</p><p>${escape(reason)}</p></div>`}</div></div><div class="result-actions">${!state.shared ? '<button class="button-secondary" data-action="redraw"><span aria-hidden="true">↻</span> もう一曲、出会う</button>' : ''}<button class="button-secondary" data-action="share">${icon('spark')} 結果をシェア</button></div><div class="result-restart"><button class="text-button" data-action="start">${arrow}気分を変えて、はじめから</button></div>${deepSection}</section>${renderNotebook()}`);
+  showView(`<section class="result-screen view-enter"><div class="result-top">${resultHeading}${moonPhases()}</div><div class="result-content">${talisman(theme, String(songs.indexOf(song) + 1).padStart(2, '0'))}<div class="song-copy"><p class="song-overline">${state.shared ? 'この音みくじで出会った一曲' : '今日、あなたに届いた一曲'}</p><h2 class="result-title">${escape(song.title)}</h2><p class="song-artist">${escape(song.artist)}</p><p class="song-album">${song.project !== song.artist ? `${escape(song.project)}<br>` : ''}${albumLine(song)}</p><div class="song-tags">${songTags(song).map(key => `<span>${THEMES[key].label}</span>`).join('')}</div><p class="song-description">${escape(song.description)}</p>${listenMarkup(song)}${state.shared ? `<p class="shared-note">あなたの気分でも、一曲を探してみませんか。</p><button class="button-secondary shared-start" data-action="start">私の一曲を探す ${arrow}</button>` : `<div class="result-reason"><p class="reason-label">この曲と出会った理由</p><p>${escape(reason)}</p></div>`}</div></div><div class="result-actions">${!state.shared ? '<button class="button-secondary" data-action="redraw"><span aria-hidden="true">↻</span> もう一曲、出会う</button>' : ''}<button class="button-secondary" data-action="share">${icon('spark')} 結果をシェア</button></div><div class="result-restart"><button class="text-button" data-action="start">${arrow}気分を変えて、はじめから</button></div>${deepSection}</section>${renderNotebook()}`);
   void loadSongNotes(song);
 }
 
 const notesCache = new Map();
-const safeURL = (value) => /^https:\/\//.test(value || '') ? escape(value) : '';
 function renderSongNotes(song, notes) {
   const keywords = notes.keywords || [];
   const overview = notes.overview || [];
   const toma = notes.toma || [];
   const mentions = notes.mentions || [];
   const lyricist = (song.lyricist || []).join('・');
+  const videos = Array.isArray(song.videos) ? song.videos : [];
   const meta = (item) => `<span class="deep-meta">${escape(String(item.date || '').replaceAll('-', '.'))} · ${escape(item.kind)}</span>`;
   const source = (item) => item.url ? `<a href="${safeURL(item.url)}" target="_blank" rel="noopener noreferrer">${escape(item.title)} <span aria-hidden="true">↗</span></a>` : `<span>${escape(item.title)}</span>`;
   const summary = (en, title, count) => `<summary><span class="deep-summary-en">${en}</span><span class="deep-summary-title">${title}</span>${count ? `<span class="deep-count">${count}件</span>` : ''}</summary>`;
@@ -189,6 +207,8 @@ function renderSongNotes(song, notes) {
     ${keywords.length ? `<h3 class="deep-subheading">キーワード</h3><dl class="deep-keywords">${keywords.map(keyword).join('')}</dl>` : ''}
     <p class="deep-credit">${lyricist ? `<span>作詞：${escape(lyricist)}</span>` : ''}${song.lyricsUrl ? `<a href="${safeURL(song.lyricsUrl)}" target="_blank" rel="noopener noreferrer">公式の歌詞ページ <span aria-hidden="true">↗</span></a>` : ''}</p>
     <p class="deep-note">歌詞をもとにした、当サイトの読み解きです。</p></div></details>`;
+  else if (!isReleased(song) && song.lyricsUrl) markup += `<details class="deep-item" open>${summary('LYRICS', '歌詞')}<div class="deep-content"><p>まだアルバムに入っていない曲です。歌詞は、ブログで公開されています。</p><p class="deep-credit">${externalLink(song.lyricsUrl, '', '歌詞が載っているブログ記事')}</p><p class="deep-note">歌詞の解説は、まだありません。</p></div></details>`;
+  if (videos.length) markup += `<details class="deep-item">${summary('WATCH ON YOUTUBE', 'この曲が聴ける動画', videos.length)}<div class="deep-content"><ul class="deep-list deep-mentions">${videos.map(v => `<li><span class="deep-meta">${VIDEO_KIND[v.kind] || '動画'}${v.start ? ` · ${timeLabel(v.start)}から` : ''}</span>${externalLink(v.url, '', escape(v.title))}</li>`).join('')}</ul><p class="deep-note">總水とおまさんの公式YouTubeチャンネルの動画です。</p></div></details>`;
   if (toma.length) markup += `<details class="deep-item">${summary('TOMA SAYS', 'とおまさんが語っていること', toma.length)}<div class="deep-content"><ul class="deep-list">${toma.map(t => `<li><p>${escape(t.text)}</p><p class="deep-source">${meta(t)}${source(t)}</p></li>`).join('')}</ul><p class="deep-note">ブログや配信の内容を、当サイトで要約しています。正確な言葉は、元の発信でご確認ください。</p></div></details>`;
   if (mentions.length) markup += `<details class="deep-item">${summary('ON AIR &amp; BLOG', 'この曲が出てくる発信', mentions.length)}<div class="deep-content"><ul class="deep-list deep-mentions">${mentions.map(m => `<li>${meta(m)}${source(m)}</li>`).join('')}</ul><p class="deep-note">曲名が書かれている・話されているブログと配信です。新しい順に並べています。</p></div></details>`;
   if (!toma.length && !mentions.length) markup += '<p class="deep-empty">この曲について話しているブログや配信は、<br>まだ見つかっていません。</p>';
@@ -225,7 +245,7 @@ function openModal(content) {
 }
 function closeModal() { if (modal.open) modal.close(); }
 function showAbout() {
-  openModal(`<span class="eyebrow">ABOUT THIS LITTLE JOURNEY</span><h2 class="modal-heading" id="modal-title">音との出会いに、<br>少しの偶然を。</h2><div class="modal-prose"><p>いつも聴いている曲にも、まだ知らない曲にも。<br>今のあなたの気持ちから、とおまさんの音楽に出会うための、小さな音みくじです。</p><div class="about-how"><span>心にたずねる<small>5つの問いに答える</small></span><span>光をまわす<small>ひと粒の偶然を楽しむ</small></span><span>音に出会う<small>公式配信で聴く</small></span></div><p>公式歌詞や作品紹介、ご本人の楽曲解説を手がかりに、それぞれの曲のテーマを読み解きました。回答に近い曲の中から、ひとつの音を選びます。「もう一曲」で、新しい出会いも楽しめます。</p><p>イシュタールの「誓い」「Connect a New World」「響新共命」、Shinshokuの「逆針」「松明」、カミムスヒの「ひかりむすび」「こころむすび」「あめむすび」の8作品、${songs.length}曲を収録しています。</p><p class="about-small">本サイトは總水とおまさんの音楽を紹介する非公式ファンサイトです。曲の紹介文とテーマ、結果画面の「歌詞の解説」は、制作側の解釈によるものです。「とおまさんが語っていること」は、ブログや配信の内容を当サイトで要約したものです。いずれも、ご本人の言葉そのもの・公式の推薦ではありません。</p><p class="about-small">回答はこのブラウザー内に保存されます。回答をサーバーへ送信することはありません。音のボタンで切り替えられるのは抽選の演出音です。</p><p><a href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">總水とおま 公式配信一覧 ↗</a><br><a href="https://www.tunecore.co.jp/artists/kamimusuhi" target="_blank" rel="noopener noreferrer">カミムスヒ 公式配信一覧 ↗</a></p></div>`);
+  openModal(`<span class="eyebrow">ABOUT THIS LITTLE JOURNEY</span><h2 class="modal-heading" id="modal-title">音との出会いに、<br>少しの偶然を。</h2><div class="modal-prose"><p>いつも聴いている曲にも、まだ知らない曲にも。<br>今のあなたの気持ちから、とおまさんの音楽に出会うための、小さな音みくじです。</p><div class="about-how"><span>心にたずねる<small>5つの問いに答える</small></span><span>光をまわす<small>ひと粒の偶然を楽しむ</small></span><span>音に出会う<small>配信や動画で聴く</small></span></div><p>公式歌詞や作品紹介、ご本人の楽曲解説を手がかりに、それぞれの曲のテーマを読み解きました。回答に近い曲の中から、ひとつの音を選びます。「もう一曲」で、新しい出会いも楽しめます。</p><p>イシュタールの「誓い」「Connect a New World」「響新共命」、Shinshokuの「逆針」「松明」、カミムスヒの「ひかりむすび」「こころむすび」「あめむすび」の8作品${songs.filter(isReleased).length}曲と、アルバム未収録の新曲${songs.filter(song => !isReleased(song)).length}曲、あわせて${songs.length}曲を収録しています。アルバム未収録の曲は、ブログで公開された歌詞からテーマを読み解き、公式YouTubeの動画やライブの案内へつないでいます。</p><p class="about-small">本サイトは總水とおまさんの音楽を紹介する非公式ファンサイトです。曲の紹介文とテーマ、結果画面の「歌詞の解説」は、制作側の解釈によるものです。「とおまさんが語っていること」は、ブログや配信の内容を当サイトで要約したものです。いずれも、ご本人の言葉そのもの・公式の推薦ではありません。</p><p class="about-small">回答はこのブラウザー内に保存されます。回答をサーバーへ送信することはありません。音のボタンで切り替えられるのは抽選の演出音です。</p><p><a href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">總水とおま 公式配信一覧 ↗</a><br><a href="https://www.tunecore.co.jp/artists/kamimusuhi" target="_blank" rel="noopener noreferrer">カミムスヒ 公式配信一覧 ↗</a></p></div>`);
 }
 function showCatalog() {
   openModal(`<span class="eyebrow">THE SONG COLLECTION</span><h2 class="modal-heading" id="modal-title">まだ出会っていない音へ。</h2><p class="modal-prose">気になる一曲から、聴いてみるのも。</p><div class="catalog-tools"><input class="search-input" id="song-search" type="search" placeholder="曲名・作品名で探す" aria-label="曲名・作品名で探す" autocomplete="off"><select class="catalog-filter" id="song-filter" aria-label="テーマで絞り込む"><option value="all">すべてのテーマ</option>${Object.entries(THEMES).map(([key, theme]) => `<option value="${key}">${theme.label}</option>`).join('')}</select></div><p class="catalog-count" id="catalog-count" role="status"></p><div class="catalog-list" id="catalog-list"></div>`);
@@ -234,9 +254,18 @@ function showCatalog() {
 function updateCatalog() {
   const query = ($('#song-search')?.value || '').normalize('NFKC').trim().toLowerCase();
   const filter = $('#song-filter')?.value || 'all';
-  const visible = songs.filter(song => `${song.title} ${song.album} ${song.project}`.normalize('NFKC').toLowerCase().includes(query) && (filter === 'all' || song.themes[filter] >= 2));
+  const visible = songs.filter(song => `${song.title} ${song.album || 'アルバム未収録 新曲'} ${song.project}`.normalize('NFKC').toLowerCase().includes(query) && (filter === 'all' || song.themes[filter] >= 2));
   $('#catalog-count').textContent = `${visible.length} 曲 / 全 ${songs.length} 曲`;
-  $('#catalog-list').innerHTML = visible.length ? visible.map(song => `<article class="catalog-item">${icon(THEMES[songTheme(song)].glyph)}<div><h3 class="catalog-title">${escape(song.title)}</h3><p class="catalog-album">${escape(song.project)}<br>『${escape(song.album)}』 · ${song.year}</p></div><a href="${escape(song.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(song.title)}の収録作品を公式配信で聴く">聴く ↗</a></article>`).join('') : '<p class="catalog-empty">見つかりませんでした。<br>別の言葉やテーマで探してみてください。</p>';
+  $('#catalog-list').innerHTML = visible.length ? visible.map(song => `<article class="catalog-item">${icon(THEMES[songTheme(song)].glyph)}<div><h3 class="catalog-title">${escape(song.title)}</h3><p class="catalog-album">${escape(song.project)}<br>${song.album ? `『${escape(song.album)}』` : 'アルバム未収録'} · ${escape(song.year)}</p></div>${catalogLink(song)}</article>`).join('') : '<p class="catalog-empty">見つかりませんでした。<br>別の言葉やテーマで探してみてください。</p>';
+}
+function catalogLink(song) {
+  const [main] = listenLinks(song);
+  const [label, aria] = {
+    official: ['聴く', `${song.title}の収録作品を公式配信で聴く`],
+    youtube: ['YouTube', `${song.title}を公式YouTubeで聴く`],
+    live: ['ライブ', `${song.title}に出会えるライブの案内（${LIVE_SHOP.name}）`]
+  }[main.type];
+  return externalLink(main.url, '', label, aria);
 }
 function showShare() {
   const song = songs.find(s => s.id === state.resultId);
@@ -321,7 +350,7 @@ async function saveCard() {
     lines.forEach((line, i) => ctx.fillText(line, 600, 925 + i * (size + 30)));
     const titleEnd = 925 + (lines.length - 1) * (size + 30);
     ctx.font = '27px "Hiragino Mincho ProN", "Yu Mincho", serif'; ctx.fillStyle = '#bfcac3'; ctx.fillText(song.artist, 600, titleEnd + 66);
-    ctx.font = '22px "Hiragino Kaku Gothic ProN", sans-serif'; ctx.fillStyle = '#94a7a7'; ctx.fillText(`『${song.album}』収録`, 600, titleEnd + 117);
+    ctx.font = '22px "Hiragino Kaku Gothic ProN", sans-serif'; ctx.fillStyle = '#94a7a7'; ctx.fillText(song.album ? `『${song.album}』収録` : 'アルバム未収録', 600, titleEnd + 117);
     ctx.strokeStyle = '#bdab7b50'; ctx.beginPath(); ctx.moveTo(420, 1220); ctx.lineTo(780, 1220); ctx.stroke();
     ctx.font = '30px "Hiragino Mincho ProN", "Yu Mincho", serif'; ctx.fillStyle = '#dfd3b5'; ctx.fillText('とおまの音みくじ', 600, 1295);
     ctx.font = '19px "Hiragino Kaku Gothic ProN", sans-serif'; ctx.fillStyle = '#95a6a6'; ctx.fillText(location.hostname.includes('localhost') || location.hostname === '127.0.0.1' ? 'いまのあなたに、響く一曲を。' : location.hostname, 600, 1350);
