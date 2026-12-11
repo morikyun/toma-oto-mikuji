@@ -206,3 +206,13 @@ dialog{width:min(780px,calc(100vw - 32px));max-height:85svh;border:1px solid #8d
 .song-deep-status{text-align:center;font-size:11px;color:#94a7a7;padding:22px 0}
 @media(max-width:800px){.word-line{font-size:27px}}
 @media(max-width:600px){.result-top{padding-top:2px}.result-top h1.result-word{gap:10px}.word-source{font-size:10px;gap:10px;letter-spacing:.1em}.word-source::before,.word-source::after{width:22px}.word-line{font-size:23px;letter-spacing:.06em}.song-deep{padding:28px 0 0;margin-top:36px}.song-deep>h2{font-size:21px;margin-bottom:22px}.deep-summary-en{display:none}.deep-summary-title{font-size:15px}.deep-content{padding:0 0 24px}}
+.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 2.4s ease}
+.backdrop.is-playing{opacity:.14}
+.backdrop.is-portrait.is-playing{opacity:.1}
+.backdrop iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);border:0;filter:saturate(.75)}
+.backdrop.is-portrait iframe{width:max(100vw,56.25vh);height:max(100vh,177.78vw)}
+.video-button .sound-icon{font-size:12px}
+.backdrop-credit{flex-basis:100%;margin:0;font-size:9px;color:#859292;letter-spacing:.04em}
+.backdrop-credit[hidden]{display:none}
+.backdrop-credit a{color:#a8b2b0;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.backdrop{transition:none}}

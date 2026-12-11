@@ -123,6 +123,50 @@ export function listenLinks(song) {
   if (videos.length) return [{ type: 'youtube', url: videos[0].url, video: videos[0] }];
   return [{ type: 'live', url: LIVE_SHOP.url }];
 }
+// 背景の映像：總水とおまさんの公式YouTubeの動画を、プライバシー強化モードで音を消して流す。
+export const EMBED_ORIGIN = 'https://www.youtube-nocookie.com';
+// トップページの背景（運営者が選んだライブのダイジェスト・バックステージ動画）。開くたびに1本を選ぶ。
+export const TOP_VIDEOS = [
+  { id: 'bDSRfhUJFoM', title: 'TOMA ACOUSTIC LIVE Digest (2026.9.19 神楽坂天窓)' },
+  { id: 'EIWO1oCSVyw', title: 'TOMA LIVE「WHITEBURN」③　Digest' },
+  { id: 'wAI1tNwWLdo', title: 'TOMA LIVE「WHITEBURN」①　Digest' },
+  { id: 'JsJOw_soyIc', title: '[528Hz] TOMA LIVE「響新共命」⑦　Digest' },
+  { id: '1O27RSqRLdw', title: 'TOMA LIVE「響新共命」⑥　Backstage' },
+  { id: 'AY4UO54mvi0', title: '[528Hz] TOMA LIVE 2025「響新共命」⑥　Digest' },
+  { id: 'Wn4g3jd9D8c', title: '[528Hz] TOMA LIVE 2025「響新共命」⑤　Digest' },
+  { id: 'V5GIb8-3rF8', title: 'TOMA LIVE 2025「響新共命」⑤　Backstage' }
+];
+const VIDEO_ID = /^[\w-]{11}$/;
+// 曲の動画（songs.json の videos の1件）を、背景に使う形 { id, start, portrait, title, url } にする。
+export function backdropVideo(video) {
+  let url;
+  try { url = new URL(video?.url); } catch { return null; }
+  if (url.origin !== 'https://www.youtube.com') return null;
+  const short = url.pathname.match(/^\/shorts\/([\w-]{11})$/);
+  const id = short ? short[1] : url.pathname === '/watch' ? url.searchParams.get('v') : null;
+  if (!VIDEO_ID.test(id || '')) return null;
+  const start = Number.isInteger(video.start) && video.start > 0 ? video.start : 0;
+  return { id, start, portrait: Boolean(short), title: video.title || '', url: url.href };
+}
+export function topBackdrop(random = Math.random) {
+  const { id, title } = TOP_VIDEOS[Math.min(TOP_VIDEOS.length - 1, Math.floor(random() * TOP_VIDEOS.length))];
+  return { id, start: 0, portrait: false, title, url: `https://www.youtube.com/watch?v=${id}` };
+}
+// 結果画面の背景：「聴く」で案内している動画（配信中の曲はショート動画）。動画がない曲は null。
+export function songBackdrop(song) {
+  const videos = Array.isArray(song?.videos) ? song.videos : [];
+  const linked = listenLinks(song).find(link => link.video)?.video;
+  return backdropVideo(linked || videos[0]);
+}
+export function embedURL({ id, start = 0 }, origin = '') {
+  const params = new URLSearchParams({
+    autoplay: '1', mute: '1', controls: '0', loop: '1', playlist: id, playsinline: '1',
+    rel: '0', iv_load_policy: '3', disablekb: '1', fs: '0', enablejsapi: '1'
+  });
+  if (start) params.set('start', String(start));
+  if (origin) params.set('origin', origin);
+  return `${EMBED_ORIGIN}/embed/${encodeURIComponent(id)}?${params}`;
+}
 export function makeShareURL(base, songId, theme, keyword = null) {
   const url = new URL(base);
   const params = { song: songId, tone: theme };

@@ -1,4 +1,4 @@
-import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, drawSong, songTheme, songTags, makeShareURL, LIVE_SHOP, isReleased, listenLinks } from './engine.mjs';
+import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, drawSong, songTheme, songTags, makeShareURL, LIVE_SHOP, isReleased, listenLinks, EMBED_ORIGIN, topBackdrop, songBackdrop, embedURL } from './engine.mjs';
 import { icon, arrow, machine, talisman, moonPhases } from './art.mjs';
 import { renderNotebook } from './notebook.mjs';
 
@@ -14,6 +14,12 @@ const STORE_KEY = 'toma-oto-session-v1';
 let songs = [];
 let state = { view: 'home', step: 0, answers: emptyAnswers(), resultId: null, theme: null, shared: false, kw: null };
 let soundOn = storage.get('toma-oto-sound') === 'on';
+// 背景の映像は、動きを減らす設定・データ節約の設定がなければ最初からオン。選んだ設定は次回も使う。
+const VIDEO_KEY = 'toma-oto-video';
+let videoOn = storage.get(VIDEO_KEY) ? storage.get(VIDEO_KEY) === 'on' : !(isReducedMotion() || navigator.connection?.saveData);
+const homeBackdrop = topBackdrop();
+let backdropKey = null;
+let backdropFrame = null;
 let audioContext;
 let audioTimers = [];
 let spinTimer;
@@ -31,6 +37,7 @@ function showView(markup, focus = true) {
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (focus) focusHeading();
   save();
+  syncBackdrop();
 }
 function toast(message) {
   const el = $('#toast');
@@ -45,6 +52,63 @@ function updateSoundButton() {
   button.setAttribute('aria-label', `演出音を${soundOn ? 'オフ' : 'オン'}にする`);
   button.querySelector('.sound-label').textContent = `音 ${soundOn ? 'ON' : 'OFF'}`;
 }
+function updateVideoButton() {
+  const button = $('[data-action="video"]');
+  if (!button) return;
+  button.setAttribute('aria-pressed', String(videoOn));
+  button.setAttribute('aria-label', `背景の映像を${videoOn ? 'オフ' : 'オン'}にする`);
+  button.querySelector('.sound-label').textContent = `映像 ${videoOn ? 'ON' : 'OFF'}`;
+}
+// 結果画面は曲の動画、それ以外の画面はトップの動画。オフのときはYouTubeを読み込まない。
+function syncBackdrop() {
+  const song = state.view === 'result' ? songs.find(s => s.id === state.resultId) : null;
+  setBackdrop(state.view === 'result' ? songBackdrop(song) : homeBackdrop);
+}
+function setBackdrop(video) {
+  const layer = $('#backdrop');
+  if (!layer) return;
+  const next = videoOn && video ? video : null;
+  const credit = $('#backdrop-credit');
+  if (credit) {
+    credit.hidden = !next;
+    credit.innerHTML = next ? `背景の映像：${externalLink(next.url, '', escape(next.title), `背景の映像「${next.title}」を公式YouTubeで見る`)}` : '';
+  }
+  const key = next ? `${next.id}@${next.start}` : null;
+  if (key === backdropKey) return;
+  backdropKey = key;
+  layer.classList.remove('is-playing');
+  layer.replaceChildren();
+  backdropFrame = null;
+  if (!next) return;
+  const frame = document.createElement('iframe');
+  frame.src = embedURL(next, location.origin);
+  frame.title = '背景の映像（總水とおま 公式YouTube）';
+  frame.tabIndex = -1;
+  frame.allow = 'autoplay; encrypted-media';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.addEventListener('load', () => listenToBackdrop(frame));
+  layer.classList.toggle('is-portrait', next.portrait);
+  layer.append(frame);
+  backdropFrame = frame;
+}
+// プレーヤーに再生状態を知らせてもらう。準備ができるまで、少しずつ間をあけて送り直す。
+function listenToBackdrop(frame, tries = 0) {
+  if (frame !== backdropFrame || frame.dataset.heard || tries > 8) return;
+  frame.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'backdrop', channel: 'widget' }), EMBED_ORIGIN);
+  setTimeout(() => listenToBackdrop(frame, tries + 1), 600);
+}
+// 再生が始まってから映像を浮かび上がらせる（自動再生が止められた端末では、何も表示しない）。
+window.addEventListener('message', event => {
+  if (event.origin !== EMBED_ORIGIN || !backdropFrame || event.source !== backdropFrame.contentWindow) return;
+  backdropFrame.dataset.heard = '1';
+  let data;
+  try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch { return; }
+  const playerState = data?.event === 'onStateChange' ? data.info : data?.event === 'infoDelivery' ? data.info?.playerState : undefined;
+  if (playerState === 1) $('#backdrop')?.classList.add('is-playing');
+});
+document.addEventListener('visibilitychange', () => {
+  backdropFrame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: document.hidden ? 'pauseVideo' : 'playVideo', args: [] }), EMBED_ORIGIN);
+});
 function chime(frequency = 660, duration = .5, volume = .025) {
   if (!soundOn) return;
   try {
@@ -245,7 +309,7 @@ function openModal(content) {
 }
 function closeModal() { if (modal.open) modal.close(); }
 function showAbout() {
-  openModal(`<span class="eyebrow">ABOUT THIS LITTLE JOURNEY</span><h2 class="modal-heading" id="modal-title">音との出会いに、<br>少しの偶然を。</h2><div class="modal-prose"><p>いつも聴いている曲にも、まだ知らない曲にも。<br>今のあなたの気持ちから、とおまさんの音楽に出会うための、小さな音みくじです。</p><div class="about-how"><span>心にたずねる<small>5つの問いに答える</small></span><span>光をまわす<small>ひと粒の偶然を楽しむ</small></span><span>音に出会う<small>配信や動画で聴く</small></span></div><p>公式歌詞や作品紹介、ご本人の楽曲解説を手がかりに、それぞれの曲のテーマを読み解きました。回答に近い曲の中から、ひとつの音を選びます。「もう一曲」で、新しい出会いも楽しめます。</p><p>イシュタールの「誓い」「Connect a New World」「響新共命」、Shinshokuの「逆針」「松明」、カミムスヒの「ひかりむすび」「こころむすび」「あめむすび」の8作品${songs.filter(isReleased).length}曲と、アルバム未収録の新曲${songs.filter(song => !isReleased(song)).length}曲、あわせて${songs.length}曲を収録しています。アルバム未収録の曲は、ブログで公開された歌詞からテーマを読み解き、公式YouTubeの動画やライブの案内へつないでいます。</p><p class="about-small">本サイトは總水とおまさんの音楽を紹介する非公式ファンサイトです。曲の紹介文とテーマ、結果画面の「歌詞の解説」は、制作側の解釈によるものです。「とおまさんが語っていること」は、ブログや配信の内容を当サイトで要約したものです。いずれも、ご本人の言葉そのもの・公式の推薦ではありません。</p><p class="about-small">回答はこのブラウザー内に保存されます。回答をサーバーへ送信することはありません。音のボタンで切り替えられるのは抽選の演出音です。</p><p><a href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">總水とおま 公式配信一覧 ↗</a><br><a href="https://www.tunecore.co.jp/artists/kamimusuhi" target="_blank" rel="noopener noreferrer">カミムスヒ 公式配信一覧 ↗</a></p></div>`);
+  openModal(`<span class="eyebrow">ABOUT THIS LITTLE JOURNEY</span><h2 class="modal-heading" id="modal-title">音との出会いに、<br>少しの偶然を。</h2><div class="modal-prose"><p>いつも聴いている曲にも、まだ知らない曲にも。<br>今のあなたの気持ちから、とおまさんの音楽に出会うための、小さな音みくじです。</p><div class="about-how"><span>心にたずねる<small>5つの問いに答える</small></span><span>光をまわす<small>ひと粒の偶然を楽しむ</small></span><span>音に出会う<small>配信や動画で聴く</small></span></div><p>公式歌詞や作品紹介、ご本人の楽曲解説を手がかりに、それぞれの曲のテーマを読み解きました。回答に近い曲の中から、ひとつの音を選びます。「もう一曲」で、新しい出会いも楽しめます。</p><p>イシュタールの「誓い」「Connect a New World」「響新共命」、Shinshokuの「逆針」「松明」、カミムスヒの「ひかりむすび」「こころむすび」「あめむすび」の8作品${songs.filter(isReleased).length}曲と、アルバム未収録の新曲${songs.filter(song => !isReleased(song)).length}曲、あわせて${songs.length}曲を収録しています。アルバム未収録の曲は、ブログで公開された歌詞からテーマを読み解き、公式YouTubeの動画やライブの案内へつないでいます。</p><p class="about-small">本サイトは總水とおまさんの音楽を紹介する非公式ファンサイトです。曲の紹介文とテーマ、結果画面の「歌詞の解説」は、制作側の解釈によるものです。「とおまさんが語っていること」は、ブログや配信の内容を当サイトで要約したものです。いずれも、ご本人の言葉そのもの・公式の推薦ではありません。</p><p class="about-small">回答はこのブラウザー内に保存されます。回答をサーバーへ送信することはありません。音のボタンで切り替えられるのは抽選の演出音です。映像のボタンでは、背景に音を消して流している公式YouTubeの映像をオン・オフできます。</p><p><a href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">總水とおま 公式配信一覧 ↗</a><br><a href="https://www.tunecore.co.jp/artists/kamimusuhi" target="_blank" rel="noopener noreferrer">カミムスヒ 公式配信一覧 ↗</a></p></div>`);
 }
 function showCatalog() {
   openModal(`<span class="eyebrow">THE SONG COLLECTION</span><h2 class="modal-heading" id="modal-title">まだ出会っていない音へ。</h2><p class="modal-prose">気になる一曲から、聴いてみるのも。</p><div class="catalog-tools"><input class="search-input" id="song-search" type="search" placeholder="曲名・作品名で探す" aria-label="曲名・作品名で探す" autocomplete="off"><select class="catalog-filter" id="song-filter" aria-label="テーマで絞り込む"><option value="all">すべてのテーマ</option>${Object.entries(THEMES).map(([key, theme]) => `<option value="${key}">${theme.label}</option>`).join('')}</select></div><p class="catalog-count" id="catalog-count" role="status"></p><div class="catalog-list" id="catalog-list"></div>`);
@@ -387,6 +451,7 @@ document.addEventListener('click', event => {
     case 'copy-link': void copyLink(); break;
     case 'save-card': void saveCard(); break;
     case 'retry': location.reload(); break;
+    case 'video': videoOn = !videoOn; storage.set(VIDEO_KEY, videoOn ? 'on' : 'off'); updateVideoButton(); syncBackdrop(); break;
     case 'sound': soundOn = !soundOn; storage.set('toma-oto-sound', soundOn ? 'on' : 'off'); updateSoundButton(); if (soundOn) chime(660, .3); break;
   }
 });
@@ -410,6 +475,7 @@ window.addEventListener('hashchange', () => {
 
 async function init() {
   updateSoundButton();
+  updateVideoButton();
   try {
     const response = await fetch('./songs.json', { signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error('Song catalog unavailable');
