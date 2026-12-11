@@ -230,7 +230,7 @@ function listenMarkup(song) {
   }[main.type];
   const label = { official: '公式配信で聴く', youtube: 'YouTubeで聴く', live: 'ライブに行く' }[main.type];
   const button = externalLink(main.url, 'button-primary result-link', label);
-  const primary = main.type === 'youtube' ? `<div class="listen-youtube">${button}<span class="like-bubble">いいねを押してね</span></div>` : button;
+  const primary = main.type === 'youtube' ? `<div class="listen-youtube">${button}<span class="like-bubble">いいねで、とおまさんを応援</span></div>` : button;
   return `${primary}<p class="listen-note">${note}</p>${official ? externalLink(official.url, 'button-secondary result-sublink', '公式配信で聴く', `${song.title}の収録作品を公式配信で聴く`) : ''}`;
 }
 function renderResult() {
