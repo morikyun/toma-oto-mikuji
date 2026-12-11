@@ -1671,7 +1671,14 @@
     "lyricist": [
       "油川さゆり"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=C0WA3flLS0k&t=30s",
+        "title": "奉納演奏 in 佛法紹隆寺",
+        "kind": "動画",
+        "start": 30
+      }
+    ]
   },
   {
     "id": "song-1690541",
@@ -1708,7 +1715,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=C0WA3flLS0k&t=722s",
+        "title": "奉納演奏 in 佛法紹隆寺",
+        "kind": "動画",
+        "start": 722
+      }
+    ]
   },
   {
     "id": "song-1690542",
@@ -1819,7 +1833,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=C0WA3flLS0k&t=1930s",
+        "title": "奉納演奏 in 佛法紹隆寺",
+        "kind": "動画",
+        "start": 1930
+      }
+    ]
   },
   {
     "id": "song-1824960",
@@ -1893,7 +1914,14 @@
     "lyricist": [
       "油川さゆり"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=C0WA3flLS0k&t=407s",
+        "title": "奉納演奏 in 佛法紹隆寺",
+        "kind": "動画",
+        "start": 407
+      }
+    ]
   },
   {
     "id": "song-1824965",
@@ -1930,7 +1958,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=C0WA3flLS0k&t=1239s",
+        "title": "奉納演奏 in 佛法紹隆寺",
+        "kind": "動画",
+        "start": 1239
+      }
+    ]
   },
   {
     "id": "song-1824966",
@@ -1967,7 +2002,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=C0WA3flLS0k&t=1485s",
+        "title": "奉納演奏 in 佛法紹隆寺",
+        "kind": "動画",
+        "start": 1485
+      }
+    ]
   },
   {
     "id": "song-1824968",
