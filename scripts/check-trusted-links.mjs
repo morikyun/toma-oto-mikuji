@@ -6,12 +6,11 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 // operator's confirmation; this check complements review, not access control.
 const approved = {
   contact: 'https://forms.gle/Mmrmu9xTuYpot9Dz6',
-  notebook: 'https://pienipisara2.thebase.in/items/166793310',
   live: 'https://pienipisara2.thebase.in/',
   operator: 'https://toma-oshikatsubu.pages.dev/',
+  start: 'https://toma-oshikatsubu.pages.dev/start/',
   feedbackReadme: 'https://github.com/morikyun/toma-oto-mikuji/blob/main/README.md',
   feedbackIssues: 'https://github.com/morikyun/toma-oto-mikuji/issues',
-  streams: 'https://www.youtube.com/@TomaSource/streams',
   toma: 'https://www.tunecore.co.jp/artists/tomasource?lang=ja',
   kamimusuhi: 'https://www.tunecore.co.jp/artists/kamimusuhi',
   cloudflarePrivacy: 'https://www.cloudflare.com/privacypolicy/',
@@ -140,8 +139,12 @@ export function checkTrustedLinks({index, privacy, notFound, feedback, notebook,
   }
   const formLinks = anchors(feedback).filter(link => link.classes.includes('feedback-form-link'));
   assert.deepEqual(formLinks.map(link => link.href).sort(), [...approvedFeedbackForms].sort(), 'ご要望フォームは承認済みの6種類のURLと一致する必要があります。');
-  assert.equal(objectURL(notebook, 'NOTEBOOK'), approved.notebook, 'ノートの商品ページの変更には運営者の確認が必要です。');
-  assert.equal(objectURL(notebook, 'MOON_STREAMS'), approved.streams, '公式配信チャンネルの変更には運営者の確認が必要です。');
+  // 結果画面の下の案内（dist/notebook.mjs）：ライブは「ライブに行く」と同じ LIVE_SHOP、もう一つは推し活部の「はじめての方へ」。
+  assert.equal(objectURL(notebook, 'OSHIKATSU_START'), approved.start, '推し活部の「はじめての方へ」の案内先の変更には運営者の確認が必要です。');
+  assert.match(notebook, /import\s*\{[^}]*\bLIVE_SHOP\b[^}]*\}\s*from\s*['"]\.\/engine\.mjs['"]/, 'ライブの案内先は、engine.mjs の LIVE_SHOP を使ってください。');
+  assert.ok(!/\b(?:const|let|var|function|class)\s+LIVE_SHOP\b/.test(notebook), 'ライブの案内先は、engine.mjs の LIVE_SHOP を使ってください。');
+  assert.deepEqual(anchors(notebook).map(link => link.href).filter(href => href?.startsWith('${')), ['${LIVE_SHOP.url}', '${OSHIKATSU_START.url}'],
+    '結果画面の下の案内は、承認済みのライブの案内先と「はじめての方へ」だけにしてください。');
   assert.equal(objectURL(engine, 'LIVE_SHOP'), approved.live, '「ライブに行く」の案内先の変更には運営者の確認が必要です。');
   assert.ok(anchors(index).some(link => link.href === approved.toma), '公式配信一覧のリンクが見つかりません。');
   for (const url of [approved.toma, approved.kamimusuhi]) {
@@ -152,7 +155,7 @@ export function checkTrustedLinks({index, privacy, notFound, feedback, notebook,
   checkStaticLinks(privacy, [approved.contact, approved.operator, approved.cloudflarePrivacy, approved.cloudflareCookies, approved.googlePrivacy], 'プライバシー');
   checkStaticLinks(notFound, [approved.operator], '404');
   checkStaticLinks(feedback, [approved.operator, approved.feedbackReadme, approved.feedbackIssues, ...approvedFeedbackForms], 'ご要望');
-  checkStaticLinks(notebook, [approved.notebook, approved.streams], 'ノート・配信');
+  checkStaticLinks(notebook, [approved.live, approved.start], 'ライブ・はじめての方へ');
 
   assert.ok(Array.isArray(songs), '楽曲カタログが配列ではありません。');
   assert.equal(songs.length, approvedSongs.size, '楽曲の追加・削除には承認済みリンク一覧の確認が必要です。');

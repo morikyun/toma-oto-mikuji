@@ -18,7 +18,7 @@ dialog{width:min(780px,calc(100vw - 32px));max-height:85svh;border:1px solid #8d
 @media(max-width:360px){.site-shell{padding:0 17px}.brand{font-size:14px;gap:8px}.site-header nav{gap:10px}.hero h1{font-size:30px}.hero-art{max-width:310px}.hero-intro{font-size:10px}.question-title h1{font-size:21px}.option-label{font-size:13px}.option-sub{font-size:9px}.three-options .option-label{font-size:13px}.three-options .option-sub{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.drum,.orb-core,.mote{animation:none!important}.is-spinning .prize-ball{opacity:1;transform:translateY(34px)}}
 
-/* Discover the moon streams, then the notebook that accompanies them. */
+/* Below the result: an invitation to a live show, then the beginners' guide by TOMA推し活部. */
 .moon-phases{width:166px;height:auto;color:var(--gold);margin:0 auto;flex-shrink:0}
 .result-top>.moon-phases{width:126px;margin-top:17px;opacity:.72}
 .hero-art:before{content:'月のめぐりに、今日の音を。'}
@@ -28,34 +28,25 @@ dialog{width:min(780px,calc(100vw - 32px));max-height:85svh;border:1px solid #8d
 .notebook-transition .eyebrow{font-size:9px;letter-spacing:.23em}
 .notebook-transition h2{font-family:var(--serif);font-size:26px;letter-spacing:.12em;line-height:1.8;margin-top:14px;text-wrap:balance}
 .notebook-transition-note{font-size:11px;line-height:2.15;letter-spacing:.06em;color:#abbab7;margin-top:15px}
-.moon-streams-intro{font-size:12px;line-height:1.9;letter-spacing:.05em;color:#c1c9c3;margin-top:20px;text-wrap:balance}
-.moon-streams h2{margin-top:10px}
-.moon-streams-link{margin-top:23px;max-width:100%;gap:22px;font-size:12px;letter-spacing:.05em;padding:15px 23px}
-.moon-streams-channel{font-size:9px;line-height:1.8;color:#93a7a3;letter-spacing:.04em;margin-top:11px}
-.moon-streams-mobile-break{display:none}
+.live-invite-intro{font-size:12px;line-height:1.9;letter-spacing:.05em;color:#c1c9c3;margin-top:20px;text-wrap:balance}
+.live-invite h2{margin-top:10px}
+.live-invite-link{margin-top:23px;max-width:100%;gap:22px;font-size:12px;letter-spacing:.05em;padding:15px 23px}
+.live-invite-shop{font-size:9px;line-height:1.8;color:#93a7a3;letter-spacing:.04em;margin-top:11px}
+.live-invite-mobile-break{display:none}
 .notebook-companion{text-align:center;margin-top:39px;padding-top:29px;border-top:1px solid var(--line)}
 .notebook-companion h2{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:.08em;line-height:1.8;text-wrap:balance;color:#d6c6a4}
 .notebook-companion p{font-size:11px;line-height:2;letter-spacing:.04em;color:#abbab7;margin-top:9px}
-.notebook-promo{display:grid;grid-template-columns:225px 1fr;align-items:center;gap:48px;border:1px solid var(--line);padding:27px 36px 27px 27px;margin-top:31px;background:linear-gradient(110deg,#9f957412,#a8a98902);position:relative}
-.notebook-promo:before{content:'';position:absolute;inset:7px;border:1px solid #bda77b14;pointer-events:none}
-.notebook-cover{display:block;position:relative;transition:transform .2s;line-height:0}
-.notebook-cover:hover{transform:translateY(-3px)}
-.notebook-cover img{display:block;width:100%;height:auto;background:#eee6d5;box-shadow:0 10px 22px #0002}
-.notebook-supervisor{font-size:11px;letter-spacing:.08em;color:#d6c6a4;line-height:2}
-.notebook-supervisor span{font-size:9px;letter-spacing:.08em;padding-left:12px;margin-left:12px;border-left:1px solid var(--line);color:#b1bdb7}
-.notebook-copy h3{font-family:var(--serif);font-size:28px;letter-spacing:.11em;line-height:1.65;margin-top:12px}
-.notebook-name{font-family:Georgia,serif;font-size:10px;letter-spacing:.2em;color:var(--gold);margin-top:11px}
-.notebook-name span{font-size:17px;letter-spacing:.08em;margin-left:8px}
-.notebook-description{font-size:11px;line-height:2.1;letter-spacing:.04em;color:#b4c0ba;margin-top:21px}
-.notebook-link{text-decoration:none;font-size:11px;margin-top:22px;border-color:#b8a47380;justify-content:space-between;min-width:282px;gap:25px;color:#e1d5ba}
-.notebook-seller{font-size:9px;letter-spacing:.06em;color:#92a4a1;margin-top:11px}
+.start-guide{border:1px solid var(--line);padding:30px 36px 28px;margin-top:31px;background:linear-gradient(110deg,#9f957412,#a8a98902),var(--option-bg);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);position:relative;text-align:center}
+.start-guide:before{content:'';position:absolute;inset:7px;border:1px solid #bda77b14;pointer-events:none}
+.start-guide-overline{font-size:11px;letter-spacing:.08em;color:#d6c6a4;line-height:2}
+.start-guide-overline span{font-size:9px;letter-spacing:.08em;padding-left:12px;margin-left:12px;border-left:1px solid var(--line);color:#b1bdb7}
+.start-guide h3{font-family:var(--serif);font-size:24px;letter-spacing:.11em;line-height:1.65;margin-top:12px}
+.start-guide-description{font-size:11px;line-height:2.1;letter-spacing:.04em;color:#b4c0ba;margin-top:16px}
+.start-guide-link{text-decoration:none;font-size:11px;margin-top:20px;border-color:#b8a47380;justify-content:space-between;min-width:282px;gap:25px;color:#e1d5ba}
+.start-guide-note{font-size:9px;letter-spacing:.06em;color:#92a4a1;margin-top:11px}
+.start-guide-mobile-break{display:none}
 .notebook-result{max-width:890px;margin-top:3px}
-.notebook-result .notebook-promo{grid-template-columns:180px 1fr;gap:34px;padding:24px}
-.notebook-result .notebook-copy h3{font-size:24px}
-.notebook-result .notebook-supervisor span{display:block;padding:0;margin:2px 0 0;border:0}
-.notebook-result .notebook-description{margin-top:16px}
-.notebook-result .notebook-link{margin-top:19px}
-@media(max-width:900px){.notebook-section{padding:0 12px}.notebook-promo{grid-template-columns:190px 1fr;gap:30px;padding:24px}.notebook-copy h3{font-size:25px}.notebook-supervisor span{display:block;padding:0;margin:2px 0 0;border:0}.notebook-description{font-size:10px}.notebook-link{min-width:0;width:100%;padding:12px 17px;font-size:10px}}
+@media(max-width:900px){.notebook-section{padding:0 12px}.start-guide{padding:26px 24px}.start-guide-description{font-size:10px}.start-guide-link{min-width:0;width:100%;padding:12px 17px;font-size:10px}}
 @media(max-width:600px){
   .notebook-section{padding:0;margin:31px auto 22px}
   .notebook-transition{padding-top:29px}
@@ -63,30 +54,26 @@ dialog{width:min(780px,calc(100vw - 32px));max-height:85svh;border:1px solid #8d
   .notebook-transition .eyebrow{font-size:8px}
   .notebook-transition h2{font-size:22px;line-height:1.9;letter-spacing:.07em;margin-top:12px}
   .notebook-transition-note{font-size:10px;line-height:2.1;letter-spacing:.02em;margin-top:13px}
-  .moon-streams-intro{font-size:10px;margin-top:18px;letter-spacing:.02em}
-  .moon-streams h2{font-size:21px;letter-spacing:.03em;margin-top:8px}
-  .moon-streams-mobile-break{display:block}
-  .moon-streams-link{width:100%;font-size:11px;letter-spacing:.01em;padding:14px 12px;gap:13px;min-height:52px;margin-top:20px}
-  .moon-streams-channel{font-size:8px;margin-top:10px}
+  .live-invite-intro{font-size:10px;margin-top:18px;letter-spacing:.02em}
+  .live-invite h2{font-size:21px;letter-spacing:.03em;margin-top:8px}
+  .live-invite-mobile-break{display:block}
+  .live-invite-link{width:100%;font-size:11px;letter-spacing:.01em;padding:14px 12px;gap:13px;min-height:52px;margin-top:20px}
+  .live-invite-shop{font-size:8px;margin-top:10px}
   .notebook-companion{margin-top:30px;padding-top:25px}
   .notebook-companion h2{font-size:17px;letter-spacing:.03em}
   .notebook-companion p{font-size:10px;letter-spacing:0;margin-top:8px}
-  .notebook-promo,.notebook-result .notebook-promo{grid-template-columns:100px minmax(0,1fr);column-gap:19px;row-gap:0;padding:21px 19px;margin-top:25px;align-items:start}
-  .notebook-cover{grid-column:1;grid-row:1/4;align-self:center}
-  .notebook-copy{display:contents}
-  .notebook-supervisor{grid-column:2;grid-row:1;font-size:10px;letter-spacing:.02em;line-height:1.8}
-  .notebook-supervisor span,.notebook-result .notebook-supervisor span{font-size:8px;letter-spacing:0;margin-top:3px}
-  .notebook-copy h3,.notebook-result .notebook-copy h3{grid-column:2;grid-row:2;font-size:17px;letter-spacing:.04em;line-height:1.7;margin-top:10px}
-  .notebook-name{grid-column:2;grid-row:3;font-size:7px;letter-spacing:.1em;line-height:1.8;margin-top:10px}
-  .notebook-name span{font-size:12px;display:block;margin:2px 0 0}
-  .notebook-description,.notebook-result .notebook-description{grid-column:1/-1;grid-row:4;font-size:11px;line-height:2;text-align:center;margin-top:24px;letter-spacing:.02em}
-  .notebook-desktop-break{display:none}
-  .notebook-link,.notebook-result .notebook-link{grid-column:1/-1;grid-row:5;font-size:10px;margin-top:20px;padding:12px 15px;min-height:48px;gap:12px}
-  .notebook-seller{grid-column:1/-1;grid-row:6;font-size:8px;text-align:center;margin-top:12px}
+  .start-guide{padding:24px 19px 22px;margin-top:25px}
+  .start-guide-overline{font-size:10px;letter-spacing:.02em;line-height:1.8}
+  .start-guide-overline span{display:block;padding:0;margin:2px 0 0;border:0;font-size:8px;letter-spacing:0}
+  .start-guide h3{font-size:19px;letter-spacing:.05em;line-height:1.7;margin-top:10px}
+  .start-guide-description{font-size:11px;line-height:2;letter-spacing:.02em;margin-top:14px}
+  .start-guide-mobile-break{display:block}
+  .start-guide-link{font-size:10px;margin-top:18px;padding:12px 15px;min-height:48px;gap:12px}
+  .start-guide-note{font-size:8px;margin-top:12px}
   .notebook-result{margin-top:4px}
   .result-top>.moon-phases{width:110px;margin-top:15px}
 }
-@media(max-width:360px){.notebook-promo,.notebook-result .notebook-promo{grid-template-columns:85px minmax(0,1fr);gap:0 15px;padding:18px 16px}.notebook-copy h3,.notebook-result .notebook-copy h3{font-size:15px;letter-spacing:0}.notebook-transition h2{font-size:20px}.notebook-description,.notebook-result .notebook-description{font-size:10px}.notebook-link,.notebook-result .notebook-link{text-decoration:none;font-size:9px}}
+@media(max-width:360px){.start-guide{padding:21px 16px 20px}.start-guide h3{font-size:17px;letter-spacing:.02em}.notebook-transition h2{font-size:20px}.start-guide-description{font-size:10px}.start-guide-link{font-size:9px}}
 .site-footer{flex-wrap:wrap;row-gap:8px}
 .footer-powered{flex-basis:100%;text-align:center;font-size:9px;letter-spacing:.05em;color:#9ba7a7}
 .footer-powered a{display:inline-block;padding:8px 0;margin-left:5px;color:#c4af7e;text-decoration:underline;text-decoration-color:#c4af7e55;text-underline-offset:4px}

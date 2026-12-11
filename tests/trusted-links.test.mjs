@@ -15,18 +15,27 @@ test('another form on the same Google domain is rejected', () => {
   assert.throws(() => checkTrustedLinks(input), /お問い合わせフォーム/);
 });
 
-test('a lookalike YouTube hostname and another channel on YouTube are rejected', () => {
-  for (const replacement of ['https://www.youtube.com.attacker.example/@TomaSource/streams', 'https://www.youtube.com/@another-channel/streams']) {
+test('a lookalike host or another page for the beginners guide is rejected', () => {
+  for (const replacement of ['https://toma-oshikatsubu.pages.dev.attacker.example/start/', 'https://toma-oshikatsubu.pages.dev/another-page/']) {
     const input = copy();
-    input.notebook = input.notebook.replace('https://www.youtube.com/@TomaSource/streams', replacement);
-    assert.throws(() => checkTrustedLinks(input), /公式配信チャンネル/);
+    input.notebook = input.notebook.replace('https://toma-oshikatsubu.pages.dev/start/', replacement);
+    assert.throws(() => checkTrustedLinks(input), /はじめての方へ/);
   }
 });
 
-test('another product from the same shop and a changed Powered by destination are rejected', () => {
-  const product = copy();
-  product.notebook = product.notebook.replace('/items/166793310', '/items/123456');
-  assert.throws(() => checkTrustedLinks(product), /商品ページ/);
+test('the live invitation keeps the approved shop, and no other destination can join it', () => {
+  const local = copy();
+  local.notebook = local.notebook.replace("import { LIVE_SHOP } from './engine.mjs';", "const LIVE_SHOP = { url: 'https://another-shop.thebase.in/' };");
+  assert.throws(() => checkTrustedLinks(local), /LIVE_SHOP/);
+  const literal = copy();
+  literal.notebook = literal.notebook.replace('href="${LIVE_SHOP.url}"', 'href="https://pienipisara2.thebase.in/items/123456"');
+  assert.throws(() => checkTrustedLinks(literal), /結果画面の下の案内/);
+  const extra = copy();
+  extra.notebook = extra.notebook.replace('</section>', '<a href="https://another-shop.thebase.in/">別の店</a></section>');
+  assert.throws(() => checkTrustedLinks(extra), /承認済みのリンク先/);
+});
+
+test('a changed Powered by destination is rejected', () => {
   for (const page of ['index', 'privacy', 'notFound', 'feedback']) {
     const input = copy();
     input[page] = input[page].replaceAll('https://toma-oshikatsubu.pages.dev/', 'https://toma-oshikatsubu.pages.dev/another-path');
