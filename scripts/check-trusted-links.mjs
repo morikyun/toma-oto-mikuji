@@ -77,13 +77,18 @@ const approvedVideos = new Map([
   ['song-1804439', ['watch?v=Ab7QY5eBeac&t=331s', 'watch?v=qoa8PuHwq80&t=271s', 'watch?v=EFt4kBxZG08&t=260s', 'shorts/2smOU2OrLDM', 'watch?v=EIWO1oCSVyw&t=33s', 'watch?v=wAI1tNwWLdo&t=212s', 'watch?v=JsJOw_soyIc&t=6s']], // 無垢なる獣
   ['song-1804440', ['watch?v=Ab7QY5eBeac&t=220s', 'watch?v=qoa8PuHwq80&t=329s']], // 薔薇の靴
   ['song-1804442', ['watch?v=kSqdRK43uAA&t=379s', 'watch?v=qoa8PuHwq80&t=382s', 'watch?v=4aB51hMvLjQ&t=391s']], // 朝のために
-  ['song-2310409', ['watch?v=-a9za8mLsXs&t=773s', 'shorts/000DNLRfv6E', 'watch?v=EIWO1oCSVyw&t=63s', 'shorts/i3jGC2CHzJM']], // 静熱
-  ['song-2310411', ['shorts/o6ZE6Df4QMw']], // 天使の証明
-  ['song-2310416', ['shorts/zqrasf6X68E']], // 他人探し
-  ['song-2310421', ['shorts/XuKhuHnPimM']], // 幸わう國
-  ['song-2213371', ['watch?v=-a9za8mLsXs&t=5s']], // 大きな嘘
-  ['song-2213374', ['watch?v=-a9za8mLsXs&t=489s', 'shorts/COgpyxGlbtE']], // 猫と浪漫
-  ['song-2213377', ['watch?v=-a9za8mLsXs&t=236s']], // 風が知っている
+  ['song-2310402', ['watch?v=xWD6NoC1SxI']], // 凍みる永遠
+  ['song-2310409', ['watch?v=-a9za8mLsXs&t=773s', 'shorts/000DNLRfv6E', 'watch?v=EIWO1oCSVyw&t=63s', 'watch?v=xWD6NoC1SxI&t=22s', 'shorts/i3jGC2CHzJM']], // 静熱
+  ['song-2310411', ['shorts/o6ZE6Df4QMw', 'watch?v=xWD6NoC1SxI&t=47s']], // 天使の証明
+  ['song-2310416', ['shorts/zqrasf6X68E', 'watch?v=xWD6NoC1SxI&t=64s']], // 他人探し
+  ['song-2310417', ['watch?v=xWD6NoC1SxI&t=87s']], // 日々礼賛
+  ['song-2310419', ['watch?v=zZ5UqNQzx_g', 'watch?v=xWD6NoC1SxI&t=112s']], // 魂逢い
+  ['song-2310420', ['watch?v=xWD6NoC1SxI&t=131s']], // 燈の道標
+  ['song-2310421', ['watch?v=pij0V_a5iM8&t=62s', 'watch?v=xWD6NoC1SxI&t=151s', 'shorts/XuKhuHnPimM']], // 幸わう國
+  ['song-2213371', ['watch?v=-a9za8mLsXs&t=5s', 'watch?v=vRktLDNAi6s']], // 大きな嘘
+  ['song-2213372', ['watch?v=4vzbfxUSBe4&t=243s', 'watch?v=1E3rDNkeyp0&t=40s', 'watch?v=vRktLDNAi6s&t=25s']], // 未だ見ぬ夢
+  ['song-2213374', ['watch?v=-a9za8mLsXs&t=489s', 'shorts/COgpyxGlbtE', 'watch?v=vRktLDNAi6s&t=43s']], // 猫と浪漫
+  ['song-2213377', ['watch?v=-a9za8mLsXs&t=236s', 'watch?v=vRktLDNAi6s&t=67s']], // 風が知っている
   ['song-1690518', ['watch?v=C0WA3flLS0k&t=30s']], // アウラ
   ['song-1690541', ['watch?v=C0WA3flLS0k&t=722s']], // 夢浮時
   ['song-1690548', ['watch?v=C0WA3flLS0k&t=1930s']], // 万華鏡

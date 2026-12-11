@@ -1160,7 +1160,13 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画"
+      }
+    ]
   },
   {
     "id": "song-2310409",
@@ -1216,6 +1222,12 @@
         "start": 63
       },
       {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=22s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 22
+      },
+      {
         "url": "https://www.youtube.com/shorts/i3jGC2CHzJM",
         "title": "「静熱」",
         "kind": "ショート"
@@ -1262,6 +1274,12 @@
         "url": "https://www.youtube.com/shorts/o6ZE6Df4QMw",
         "title": "「天使の証明」",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=47s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 47
       }
     ]
   },
@@ -1305,6 +1323,12 @@
         "url": "https://www.youtube.com/shorts/zqrasf6X68E",
         "title": "「他人探し」",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=64s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 64
       }
     ]
   },
@@ -1343,7 +1367,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=87s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 87
+      }
+    ]
   },
   {
     "id": "song-2310419",
@@ -1380,7 +1411,19 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=zZ5UqNQzx_g",
+        "title": "TOMA Acoustic LIVE Digest (2024.09.02 中目黒FJ's)",
+        "kind": "動画"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=112s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 112
+      }
+    ]
   },
   {
     "id": "song-2310420",
@@ -1417,7 +1460,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=131s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 131
+      }
+    ]
   },
   {
     "id": "song-2310421",
@@ -1455,6 +1505,18 @@
       "ともかず"
     ],
     "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=pij0V_a5iM8&t=62s",
+        "title": "Eureka＜エウレカ＞ 2025.8.8 Digest",
+        "kind": "動画",
+        "start": 62
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=151s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 151
+      },
       {
         "url": "https://www.youtube.com/shorts/XuKhuHnPimM",
         "title": "「幸わう國」",
@@ -1503,6 +1565,11 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」④（TOMA's choice edition）",
         "kind": "動画",
         "start": 5
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=vRktLDNAi6s",
+        "title": "總水とおまPROJECT -Shinshoku- 1stCD「逆針」 ダイジェスト",
+        "kind": "動画"
       }
     ]
   },
@@ -1541,7 +1608,26 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=4vzbfxUSBe4&t=243s",
+        "title": "TOMA Acoustic LIVE Digest (2024.10.27 中目黒FJ's)",
+        "kind": "動画",
+        "start": 243
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=1E3rDNkeyp0&t=40s",
+        "title": "TOMA Acoustic LIVE Digest (2024.08.05 中目黒FJ's)",
+        "kind": "動画",
+        "start": 40
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=vRktLDNAi6s&t=25s",
+        "title": "總水とおまPROJECT -Shinshoku- 1stCD「逆針」 ダイジェスト",
+        "kind": "動画",
+        "start": 25
+      }
+    ]
   },
   {
     "id": "song-2213374",
@@ -1589,6 +1675,12 @@
         "url": "https://www.youtube.com/shorts/COgpyxGlbtE",
         "title": "「猫と浪漫」",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=vRktLDNAi6s&t=43s",
+        "title": "總水とおまPROJECT -Shinshoku- 1stCD「逆針」 ダイジェスト",
+        "kind": "動画",
+        "start": 43
       }
     ]
   },
@@ -1633,6 +1725,12 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」④（TOMA's choice edition）",
         "kind": "動画",
         "start": 236
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=vRktLDNAi6s&t=67s",
+        "title": "總水とおまPROJECT -Shinshoku- 1stCD「逆針」 ダイジェスト",
+        "kind": "動画",
+        "start": 67
       }
     ]
   },

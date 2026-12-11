@@ -67,9 +67,12 @@ test('listen links lead to the longest YouTube video first, then official stream
   assert.deepEqual(types('HAJIMARI'), ['live']);
   assert.equal(listen('静熱')[0].url, 'https://www.youtube.com/watch?v=-a9za8mLsXs&t=773s');
   assert.equal(listen('硝子の籠舎')[0].url, 'https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=275s');
-  assert.equal(listen('幸わう國')[0].url, 'https://www.youtube.com/shorts/XuKhuHnPimM');
+  assert.equal(listen('他人探し')[0].url, 'https://www.youtube.com/shorts/zqrasf6X68E');
+  assert.equal(listen('幸わう國')[0].url, 'https://www.youtube.com/watch?v=pij0V_a5iM8&t=62s');
+  assert.equal(listen('凍みる永遠')[0].url, 'https://www.youtube.com/watch?v=xWD6NoC1SxI');
+  assert.deepEqual(listen('未だ見ぬ夢').map(link => link.url), ['https://www.youtube.com/watch?v=4vzbfxUSBe4&t=243s', songs.find(song => song.title === '未だ見ぬ夢').url]);
   assert.deepEqual(listen('望郷').map(link => link.url), ['https://www.youtube.com/watch?v=C0WA3flLS0k&t=407s', songs.find(song => song.title === '望郷').url]);
-  assert.equal(songs.filter(song => song.url && listenLinks(song).length === 2).length, 34);
+  assert.equal(songs.filter(song => song.url && listenLinks(song).length === 2).length, 39);
   assert.equal(songs.filter(song => listenLinks(song)[0].type === 'live').length, 1);
 });
 
