@@ -84,6 +84,12 @@ const approvedVideos = new Map([
   ['song-2213371', ['watch?v=-a9za8mLsXs&t=5s']], // 大きな嘘
   ['song-2213374', ['watch?v=-a9za8mLsXs&t=489s', 'shorts/COgpyxGlbtE']], // 猫と浪漫
   ['song-2213377', ['watch?v=-a9za8mLsXs&t=236s']], // 風が知っている
+  ['song-1690518', ['watch?v=C0WA3flLS0k&t=30s']], // アウラ
+  ['song-1690541', ['watch?v=C0WA3flLS0k&t=722s']], // 夢浮時
+  ['song-1690548', ['watch?v=C0WA3flLS0k&t=1930s']], // 万華鏡
+  ['song-1824962', ['watch?v=C0WA3flLS0k&t=407s']], // 望郷
+  ['song-1824965', ['watch?v=C0WA3flLS0k&t=1239s']], // 双龍
+  ['song-1824966', ['watch?v=C0WA3flLS0k&t=1485s']], // 相剋
   ['song-1116329', ['watch?v=Ab7QY5eBeac&t=157s', 'shorts/DlZntUGNZcM', 'shorts/pJ6ZfPzTz90']], // 誓い
   ['song-1116395', ['watch?v=4aB51hMvLjQ&t=120s']], // 薄暮を往く
   ['song-1116399', ['watch?v=EFt4kBxZG08&t=1s', 'watch?v=4aB51hMvLjQ&t=195s', 'shorts/d6njNkEMbfA']], // 継がれる想い
