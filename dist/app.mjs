@@ -213,18 +213,25 @@ const timeLabel = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 6
 const VIDEO_KIND = { 'ショート': 'ショート動画', '動画': '動画' };
 const albumLine = (song) => song.album ? `『${escape(song.album)}』収録 · ${escape(song.year)}` : `アルバム未収録 · ${escape(song.year)}年に歌詞を公開`;
 const externalLink = (url, className, label, aria = '') => `<a${className ? ` class="${className}"` : ''} href="${safeURL(url)}" target="_blank" rel="noopener noreferrer"${aria ? ` aria-label="${escape(aria)}"` : ''}>${label} <span aria-hidden="true">↗</span></a>`;
+// 「聴く」のボタン：YouTubeで聴ける曲は、いちばん長く聴ける動画へのボタンを1つだけ（ほかの動画は「この曲が聴ける動画」に）。
+// 配信中の曲は、その下に公式配信を添える。
 function listenMarkup(song) {
-  const [main, short] = listenLinks(song);
+  const [main, ...rest] = listenLinks(song);
+  const official = rest.find(link => link.type === 'official');
   const video = main.video;
+  const others = Array.isArray(song.videos) ? song.videos.length - 1 : 0;
+  const where = video?.kind === 'ショート' ? '公式YouTubeのショート動画で聴けます。'
+    : video?.start ? `公式YouTubeの動画を、この曲が始まる${timeLabel(video.start)}から再生します。`
+    : '公式YouTubeの動画で聴けます。';
   const note = {
     official: '収録作品のページで、お好きな配信サービスを選べます。',
-    youtube: video?.kind === 'ショート' ? 'まだ配信されていない曲です。公式YouTubeのショート動画で聴けます。'
-      : video?.start ? `まだ配信されていない曲です。公式YouTubeの動画を、この曲が始まる${timeLabel(video.start)}から再生します。`
-      : 'まだ配信されていない曲です。公式YouTubeの動画で聴けます。',
+    youtube: `${isReleased(song) ? '' : 'まだ配信されていない曲です。'}${where}${others > 0 ? 'ほかの動画は、下の「この曲が聴ける動画」にまとめています。' : ''}`,
     live: `まだ配信も動画もない曲です。ライブで出会えるかもしれません。チケットは${escape(LIVE_SHOP.name)}で。`
   }[main.type];
   const label = { official: '公式配信で聴く', youtube: 'YouTubeで聴く', live: 'ライブに行く' }[main.type];
-  return `${externalLink(main.url, "button-primary result-link", label)}<p class="listen-note">${note}</p>${short ? externalLink(short.url, 'button-secondary result-sublink', 'ショート動画で見る', `${song.title}のショート動画を公式YouTubeで見る`) : ''}`;
+  const button = externalLink(main.url, 'button-primary result-link', label);
+  const primary = main.type === 'youtube' ? `<div class="listen-youtube">${button}<span class="like-bubble">いいねを押してね</span></div>` : button;
+  return `${primary}<p class="listen-note">${note}</p>${official ? externalLink(official.url, 'button-secondary result-sublink', '公式配信で聴く', `${song.title}の収録作品を公式配信で聴く`) : ''}`;
 }
 function renderResult() {
   const song = songs.find(s => s.id === state.resultId);
@@ -272,7 +279,7 @@ function renderSongNotes(song, notes) {
     <p class="deep-credit">${lyricist ? `<span>作詞：${escape(lyricist)}</span>` : ''}${song.lyricsUrl ? `<a href="${safeURL(song.lyricsUrl)}" target="_blank" rel="noopener noreferrer">${isReleased(song) ? '公式の歌詞ページ' : '歌詞が載っているブログ記事'} <span aria-hidden="true">↗</span></a>` : ''}</p>
     <p class="deep-note">${isReleased(song) ? '歌詞をもとにした、当サイトの読み解きです。' : 'まだアルバムに入っていない曲です。ブログで公開された歌詞をもとにした、当サイトの読み解きです。'}</p></div></details>`;
   else if (!isReleased(song) && song.lyricsUrl) markup += `<details class="deep-item" open>${summary('LYRICS', '歌詞')}<div class="deep-content"><p>まだアルバムに入っていない曲です。歌詞は、ブログで公開されています。</p><p class="deep-credit">${externalLink(song.lyricsUrl, '', '歌詞が載っているブログ記事')}</p><p class="deep-note">歌詞の解説は、まだありません。</p></div></details>`;
-  if (videos.length) markup += `<details class="deep-item">${summary('WATCH ON YOUTUBE', 'この曲が聴ける動画', videos.length)}<div class="deep-content"><ul class="deep-list deep-mentions">${videos.map(v => `<li><span class="deep-meta">${VIDEO_KIND[v.kind] || '動画'}${v.start ? ` · ${timeLabel(v.start)}から` : ''}</span>${externalLink(v.url, '', escape(v.title))}</li>`).join('')}</ul><p class="deep-note">總水とおまさんの公式YouTubeチャンネルの動画です。</p></div></details>`;
+  if (videos.length) markup += `<details class="deep-item">${summary('WATCH ON YOUTUBE', 'この曲が聴ける動画', videos.length)}<div class="deep-content"><ul class="deep-list deep-mentions">${videos.map(v => `<li><span class="deep-meta">${VIDEO_KIND[v.kind] || '動画'}${v.start ? ` · ${timeLabel(v.start)}から` : ''}</span>${externalLink(v.url, '', escape(v.title))}</li>`).join('')}</ul><p class="deep-note">總水とおまさんの公式YouTubeチャンネルの動画です。この曲を長く聴ける順に並べています。</p></div></details>`;
   if (toma.length) markup += `<details class="deep-item">${summary('TOMA SAYS', 'とおまさんが語っていること', toma.length)}<div class="deep-content"><ul class="deep-list">${toma.map(t => `<li><p>${escape(t.text)}</p><p class="deep-source">${meta(t)}${source(t)}</p></li>`).join('')}</ul><p class="deep-note">ブログや配信の内容を、当サイトで要約しています。正確な言葉は、元の発信でご確認ください。</p></div></details>`;
   if (mentions.length) markup += `<details class="deep-item">${summary('ON AIR &amp; BLOG', 'この曲が出てくる発信', mentions.length)}<div class="deep-content"><ul class="deep-list deep-mentions">${mentions.map(m => `<li>${meta(m)}${source(m)}</li>`).join('')}</ul><p class="deep-note">曲名が書かれている・話されているブログと配信です。新しい順に並べています。</p></div></details>`;
   if (!toma.length && !mentions.length) markup += '<p class="deep-empty">この曲について話しているブログや配信は、<br>まだ見つかっていません。</p>';
@@ -322,8 +329,10 @@ function updateCatalog() {
   $('#catalog-count').textContent = `${visible.length} 曲 / 全 ${songs.length} 曲`;
   $('#catalog-list').innerHTML = visible.length ? visible.map(song => `<article class="catalog-item">${icon(THEMES[songTheme(song)].glyph)}<div><h3 class="catalog-title">${escape(song.title)}</h3><p class="catalog-album">${escape(song.project)}<br>${song.album ? `『${escape(song.album)}』` : 'アルバム未収録'} · ${escape(song.year)}</p></div>${catalogLink(song)}</article>`).join('') : '<p class="catalog-empty">見つかりませんでした。<br>別の言葉やテーマで探してみてください。</p>';
 }
+// 曲の一覧では、これまでどおり配信中の曲は公式配信へ（YouTubeの動画を先にするのは結果画面だけ）。
 function catalogLink(song) {
-  const [main] = listenLinks(song);
+  const links = listenLinks(song);
+  const main = links.find(link => link.type === 'official') || links[0];
   const [label, aria] = {
     official: ['聴く', `${song.title}の収録作品を公式配信で聴く`],
     youtube: ['YouTube', `${song.title}を公式YouTubeで聴く`],

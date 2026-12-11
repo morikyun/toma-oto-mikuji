@@ -36,6 +36,29 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=85s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
+        "kind": "動画",
+        "start": 85
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4aB51hMvLjQ&t=321s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 01",
+        "kind": "動画",
+        "start": 321
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=9s",
+        "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
+        "kind": "動画",
+        "start": 9
+      },
+      {
+        "url": "https://www.youtube.com/shorts/pArR_O5q8nA",
+        "title": "「隠の劫火（なばりのごうか）」（アコースティック）",
+        "kind": "ショート"
+      },
+      {
         "url": "https://www.youtube.com/shorts/ofys5u9d6dg",
         "title": "隠の劫火｜4/13「響新共命」デジタルリリース",
         "kind": "ショート"
@@ -46,9 +69,16 @@
         "kind": "ショート"
       },
       {
-        "url": "https://www.youtube.com/shorts/pArR_O5q8nA",
-        "title": "「隠の劫火（なばりのごうか）」（アコースティック）",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=52s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 52
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=3s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 3
       }
     ]
   },
@@ -89,8 +119,24 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=kSqdRK43uAA",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト①",
+        "kind": "動画"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=75s",
+        "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
+        "kind": "動画",
+        "start": 75
+      },
+      {
         "url": "https://www.youtube.com/shorts/r149nmE2Xq8",
         "title": "『旅する星』TOMA LIVE 2025.5.25",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/shorts/VLznbIdmbLk",
+        "title": "「旅する星」",
         "kind": "ショート"
       },
       {
@@ -99,9 +145,16 @@
         "kind": "ショート"
       },
       {
-        "url": "https://www.youtube.com/shorts/VLznbIdmbLk",
-        "title": "「旅する星」",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=88s",
+        "title": "TOMA LIVE「WHITEBURN」③ Digest",
+        "kind": "動画",
+        "start": 88
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=8s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 8
       }
     ]
   },
@@ -142,14 +195,44 @@
     ],
     "videos": [
       {
-        "url": "https://www.youtube.com/shorts/b3lFrZ1UFpw",
-        "title": "『天つ空』TOMA LIVE 2026.2.2",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=kSqdRK43uAA&t=73s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト①",
+        "kind": "動画",
+        "start": 73
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=140s",
+        "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
+        "kind": "動画",
+        "start": 140
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=173s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
+        "kind": "動画",
+        "start": 173
       },
       {
         "url": "https://www.youtube.com/shorts/LbQhX58ZRlY",
         "title": "天つ空｜4/13「響新共命」デジタルリリース",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/shorts/b3lFrZ1UFpw",
+        "title": "『天つ空』TOMA LIVE 2026.2.2",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=91s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 91
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=23s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 23
       }
     ]
   },
@@ -190,9 +273,45 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=4s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
+        "kind": "動画",
+        "start": 4
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=196s",
+        "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
+        "kind": "動画",
+        "start": 196
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4aB51hMvLjQ&t=9s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 01",
+        "kind": "動画",
+        "start": 9
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=JsJOw_soyIc&t=100s",
+        "title": "[528Hz] TOMA LIVE「響新共命」⑦ Digest",
+        "kind": "動画",
+        "start": 100
+      },
+      {
         "url": "https://www.youtube.com/shorts/CbEvsU_JBeI",
         "title": "謎と鍵｜4/13「響新共命」デジタルリリース",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=153s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
+        "kind": "動画",
+        "start": 153
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=11s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 11
       }
     ]
   },
@@ -232,6 +351,18 @@
       "總水とおま"
     ],
     "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=369s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
+        "kind": "動画",
+        "start": 369
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=235s",
+        "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
+        "kind": "動画",
+        "start": 235
+      },
       {
         "url": "https://www.youtube.com/shorts/xDJDjGY2SNQ",
         "title": "愛する虹へ｜4/13「響新共命」デジタルリリース",
@@ -281,9 +412,27 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=314s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
+        "kind": "動画",
+        "start": 314
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=287s",
+        "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
+        "kind": "動画",
+        "start": 287
+      },
+      {
         "url": "https://www.youtube.com/shorts/rsLnZ7l45rc",
         "title": "双生の丘｜4/13「響新共命」デジタルリリース",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=31s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 31
       }
     ]
   },
@@ -324,8 +473,26 @@
     ],
     "videos": [
       {
-        "url": "https://www.youtube.com/shorts/Luoohrc-fUI",
-        "title": "片道の約束｜4/13「響新共命」デジタルリリース",
+        "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=338s",
+        "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
+        "kind": "動画",
+        "start": 338
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kSqdRK43uAA&t=205s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト①",
+        "kind": "動画",
+        "start": 205
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4aB51hMvLjQ&t=48s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 01",
+        "kind": "動画",
+        "start": 48
+      },
+      {
+        "url": "https://www.youtube.com/shorts/UN_bwkY9zfQ",
+        "title": "Eureka＜エウレカ＞「片道の約束」",
         "kind": "ショート"
       },
       {
@@ -334,9 +501,15 @@
         "kind": "ショート"
       },
       {
-        "url": "https://www.youtube.com/shorts/UN_bwkY9zfQ",
-        "title": "Eureka＜エウレカ＞「片道の約束」",
+        "url": "https://www.youtube.com/shorts/Luoohrc-fUI",
+        "title": "片道の約束｜4/13「響新共命」デジタルリリース",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=21s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 21
       }
     ]
   },
@@ -377,9 +550,44 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=4aB51hMvLjQ&t=254s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 01",
+        "kind": "動画",
+        "start": 254
+      },
+      {
         "url": "https://www.youtube.com/shorts/RMqnrqUD__s",
         "title": "『青の予感』TOMA LIVE 2025.4.22",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=411s",
+        "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
+        "kind": "動画",
+        "start": 411
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=327s",
+        "title": "TOMA LIVE「WHITEBURN」③ Digest",
+        "kind": "動画",
+        "start": 327
+      },
+      {
+        "url": "https://www.youtube.com/shorts/K3HEjgfPVSw",
+        "title": "Eureka＜エウレカ＞「青の予感」",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=222s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
+        "kind": "動画",
+        "start": 222
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=151s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 151
       },
       {
         "url": "https://www.youtube.com/shorts/0w9ja5u-IoM",
@@ -387,9 +595,10 @@
         "kind": "ショート"
       },
       {
-        "url": "https://www.youtube.com/shorts/K3HEjgfPVSw",
-        "title": "Eureka＜エウレカ＞「青の予感」",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=43s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 43
       }
     ]
   },
@@ -435,6 +644,12 @@
         "kind": "ショート"
       },
       {
+        "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=395s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
+        "kind": "動画",
+        "start": 395
+      },
+      {
         "url": "https://www.youtube.com/shorts/ZyNxuN72Bq0",
         "title": "それでもぼくらは種をまく｜4/13「響新共命」デジタルリリース",
         "kind": "ショート"
@@ -476,7 +691,20 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=192s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
+        "kind": "動画",
+        "start": 192
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=qoa8PuHwq80&t=9s",
+        "title": "TOMA LIVE 2025「響新共命」① Digest 01",
+        "kind": "動画",
+        "start": 9
+      }
+    ]
   },
   {
     "id": "song-1804431",
@@ -515,9 +743,21 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=qoa8PuHwq80&t=44s",
+        "title": "TOMA LIVE 2025「響新共命」① Digest 01",
+        "kind": "動画",
+        "start": 44
+      },
+      {
         "url": "https://www.youtube.com/shorts/ecMsd6cFQ94",
         "title": "「蕾 -rai -」",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=9s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
+        "kind": "動画",
+        "start": 9
       }
     ]
   },
@@ -558,9 +798,33 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=kSqdRK43uAA&t=277s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト①",
+        "kind": "動画",
+        "start": 277
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=qoa8PuHwq80&t=92s",
+        "title": "TOMA LIVE 2025「響新共命」① Digest 01",
+        "kind": "動画",
+        "start": 92
+      },
+      {
         "url": "https://www.youtube.com/shorts/GFgNHCwjzuk",
         "title": "『澪標』TOMA LIVE 2025.4.22",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=111s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
+        "kind": "動画",
+        "start": 111
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=34s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 34
       }
     ]
   },
@@ -599,7 +863,26 @@
     "lyricist": [
       "總水とおま"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=qoa8PuHwq80&t=160s",
+        "title": "TOMA LIVE 2025「響新共命」① Digest 01",
+        "kind": "動画",
+        "start": 160
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kSqdRK43uAA&t=148s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト①",
+        "kind": "動画",
+        "start": 148
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=56s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
+        "kind": "動画",
+        "start": 56
+      }
+    ]
   },
   {
     "id": "song-1804437",
@@ -636,7 +919,26 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=62s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
+        "kind": "動画",
+        "start": 62
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=qoa8PuHwq80&t=218s",
+        "title": "TOMA LIVE 2025「響新共命」① Digest 01",
+        "kind": "動画",
+        "start": 218
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=75s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 75
+      }
+    ]
   },
   {
     "id": "song-1804439",
@@ -675,9 +977,45 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=331s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
+        "kind": "動画",
+        "start": 331
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=qoa8PuHwq80&t=271s",
+        "title": "TOMA LIVE 2025「響新共命」① Digest 01",
+        "kind": "動画",
+        "start": 271
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=260s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
+        "kind": "動画",
+        "start": 260
+      },
+      {
         "url": "https://www.youtube.com/shorts/2smOU2OrLDM",
         "title": "「無垢なる獣」",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=33s",
+        "title": "TOMA LIVE「WHITEBURN」③ Digest",
+        "kind": "動画",
+        "start": 33
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=212s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 212
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=JsJOw_soyIc&t=6s",
+        "title": "[528Hz] TOMA LIVE「響新共命」⑦ Digest",
+        "kind": "動画",
+        "start": 6
       }
     ]
   },
@@ -716,7 +1054,20 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=220s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
+        "kind": "動画",
+        "start": 220
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=qoa8PuHwq80&t=329s",
+        "title": "TOMA LIVE 2025「響新共命」① Digest 01",
+        "kind": "動画",
+        "start": 329
+      }
+    ]
   },
   {
     "id": "song-1804442",
@@ -753,7 +1104,26 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=kSqdRK43uAA&t=379s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト①",
+        "kind": "動画",
+        "start": 379
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=qoa8PuHwq80&t=382s",
+        "title": "TOMA LIVE 2025「響新共命」① Digest 01",
+        "kind": "動画",
+        "start": 382
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4aB51hMvLjQ&t=391s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 01",
+        "kind": "動画",
+        "start": 391
+      }
+    ]
   },
   {
     "id": "song-2310402",
@@ -829,9 +1199,21 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=-a9za8mLsXs&t=773s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」④（TOMA's choice edition）",
+        "kind": "動画",
+        "start": 773
+      },
+      {
         "url": "https://www.youtube.com/shorts/000DNLRfv6E",
         "title": "「静熱」",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=63s",
+        "title": "TOMA LIVE「WHITEBURN」③ Digest",
+        "kind": "動画",
+        "start": 63
       },
       {
         "url": "https://www.youtube.com/shorts/i3jGC2CHzJM",
@@ -1115,7 +1497,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=-a9za8mLsXs&t=5s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」④（TOMA's choice edition）",
+        "kind": "動画",
+        "start": 5
+      }
+    ]
   },
   {
     "id": "song-2213372",
@@ -1191,6 +1580,12 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=-a9za8mLsXs&t=489s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」④（TOMA's choice edition）",
+        "kind": "動画",
+        "start": 489
+      },
+      {
         "url": "https://www.youtube.com/shorts/COgpyxGlbtE",
         "title": "「猫と浪漫」",
         "kind": "ショート"
@@ -1232,7 +1627,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=-a9za8mLsXs&t=236s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」④（TOMA's choice edition）",
+        "kind": "動画",
+        "start": 236
+      }
+    ]
   },
   {
     "id": "song-1690518",
@@ -1903,6 +2305,12 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=157s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
+        "kind": "動画",
+        "start": 157
+      },
+      {
         "url": "https://www.youtube.com/shorts/DlZntUGNZcM",
         "title": "「誓い」（アコースティック）",
         "kind": "ショート"
@@ -1994,7 +2402,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=4aB51hMvLjQ&t=120s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 01",
+        "kind": "動画",
+        "start": 120
+      }
+    ]
   },
   {
     "id": "song-1116399",
@@ -2036,6 +2451,18 @@
       "ともかず"
     ],
     "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=1s",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
+        "kind": "動画",
+        "start": 1
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4aB51hMvLjQ&t=195s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 01",
+        "kind": "動画",
+        "start": 195
+      },
       {
         "url": "https://www.youtube.com/shorts/d6njNkEMbfA",
         "title": "「継がれる想い」",
@@ -2082,7 +2509,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=297s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
+        "kind": "動画",
+        "start": 297
+      }
+    ]
   },
   {
     "id": "song-garasu-no-rousha",
@@ -2119,10 +2553,22 @@
     "lyricist": [],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=275s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
+        "kind": "動画",
+        "start": 275
+      },
+      {
         "url": "https://www.youtube.com/watch?v=JsJOw_soyIc&t=64s",
         "title": "[528Hz] TOMA LIVE「響新共命」⑦ Digest",
         "kind": "動画",
         "start": 64
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=71s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 71
       }
     ]
   },
@@ -2161,9 +2607,27 @@
     "lyricist": [],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=182s",
+        "title": "TOMA LIVE「WHITEBURN」③ Digest",
+        "kind": "動画",
+        "start": 182
+      },
+      {
         "url": "https://www.youtube.com/shorts/HXiATxTcevw",
         "title": "『芽ぐむ歌』TOMA LIVE 2026.10.10",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=JsJOw_soyIc&t=32s",
+        "title": "[528Hz] TOMA LIVE「響新共命」⑦ Digest",
+        "kind": "動画",
+        "start": 32
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=55s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 55
       }
     ]
   },
@@ -2201,6 +2665,30 @@
     ],
     "lyricist": [],
     "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=439s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
+        "kind": "動画",
+        "start": 439
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=269s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 269
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=134s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 134
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=JsJOw_soyIc&t=200s",
+        "title": "[528Hz] TOMA LIVE「響新共命」⑦ Digest",
+        "kind": "動画",
+        "start": 200
+      },
       {
         "url": "https://www.youtube.com/shorts/A8XJApOg8IM",
         "title": "『踊る箱舟』TOMA LIVE 2025.12.21",
@@ -2243,9 +2731,27 @@
     "lyricist": [],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=346s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
+        "kind": "動画",
+        "start": 346
+      },
+      {
         "url": "https://www.youtube.com/shorts/nmsG0aTVSfM",
         "title": "『鎮魂の地図』TOMA LIVE 2026.5.15",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=107s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 107
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=125s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 125
       }
     ]
   },
@@ -2287,6 +2793,36 @@
         "url": "https://www.youtube.com/shorts/mktGnhQ_Cf0",
         "title": "『星結ぶ言の葉』TOMA LIVE 2025.10.11",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=179s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 179
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=JsJOw_soyIc&t=171s",
+        "title": "[528Hz] TOMA LIVE「響新共命」⑦ Digest",
+        "kind": "動画",
+        "start": 171
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=240s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 240
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=411s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
+        "kind": "動画",
+        "start": 411
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=119s",
+        "title": "TOMA LIVE「WHITEBURN」③ Digest",
+        "kind": "動画",
+        "start": 119
       }
     ]
   },
@@ -2455,6 +2991,12 @@
         "title": "TOMA LIVE「WHITEBURN」③ Digest",
         "kind": "動画",
         "start": 144
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=89s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
+        "kind": "動画",
+        "start": 89
       }
     ]
   },
@@ -2496,6 +3038,12 @@
         "url": "https://www.youtube.com/shorts/GMOQs95QVq4",
         "title": "『地の記憶』TOMA LIVE 2026.8.18",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=244s",
+        "title": "TOMA LIVE「WHITEBURN」③ Digest",
+        "kind": "動画",
+        "start": 244
       }
     ]
   },
@@ -2615,15 +3163,15 @@
         "kind": "ショート"
       },
       {
-        "url": "https://www.youtube.com/shorts/K2maTFA02x0",
-        "title": "「One with love」（アコースティック）",
-        "kind": "ショート"
-      },
-      {
         "url": "https://www.youtube.com/watch?v=bDSRfhUJFoM&t=178s",
         "title": "TOMA ACOUSTIC LIVE Digest（2026.9.19 神楽坂天窓）",
         "kind": "動画",
         "start": 178
+      },
+      {
+        "url": "https://www.youtube.com/shorts/K2maTFA02x0",
+        "title": "「One with love」（アコースティック）",
+        "kind": "ショート"
       }
     ]
   },
@@ -2787,15 +3335,15 @@
     "lyricist": [],
     "videos": [
       {
-        "url": "https://www.youtube.com/shorts/a8d00ArCTvE",
-        "title": "Eureka＜エウレカ＞「Floating in sunlit haze」",
-        "kind": "ショート"
-      },
-      {
         "url": "https://www.youtube.com/watch?v=bDSRfhUJFoM&t=343s",
         "title": "TOMA ACOUSTIC LIVE Digest（2026.9.19 神楽坂天窓）",
         "kind": "動画",
         "start": 343
+      },
+      {
+        "url": "https://www.youtube.com/shorts/a8d00ArCTvE",
+        "title": "Eureka＜エウレカ＞「Floating in sunlit haze」",
+        "kind": "ショート"
       }
     ]
   },

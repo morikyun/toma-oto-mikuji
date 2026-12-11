@@ -203,3 +203,9 @@ dialog{width:min(780px,calc(100vw - 32px));max-height:85svh;border:1px solid #8d
 .backdrop-credit[hidden]{display:none}
 .backdrop-credit a{color:#a8b2b0;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.backdrop{transition:none}}
+
+/* 結果画面の「YouTubeで聴く」に添える、いいねをお願いする小さな吹き出し */
+.listen-youtube{position:relative}
+.like-bubble{position:absolute;top:25px;right:14px;z-index:1;transform:translateY(-62%);padding:3px 11px 4px;border:1px solid var(--gold);border-radius:999px;background:var(--ink-deep);color:var(--gold-light);font-size:10px;line-height:1.5;letter-spacing:.08em;white-space:nowrap;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+.like-bubble::after{content:'';position:absolute;left:16px;bottom:-5px;width:8px;height:8px;background:var(--ink-deep);border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg)}
+@media(max-width:600px){.like-bubble{top:23px;right:10px}}
