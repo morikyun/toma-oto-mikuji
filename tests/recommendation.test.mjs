@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { THEMES, QUESTIONS, normalizeAnswers, getProfile, getCandidates, drawSong, songTheme, makeShareURL, LIVE_SHOP, isReleased, listenLinks } from '../dist/engine.mjs';
+import { THEMES, QUESTIONS, normalizeAnswers, getProfile, getCandidates, drawSong, songTheme, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks } from '../dist/engine.mjs';
 
 const songs = JSON.parse(fs.readFileSync(new URL('../dist/songs.json', import.meta.url), 'utf8'));
 const keys = Object.keys(THEMES).sort();
@@ -86,6 +86,26 @@ test('listen links lead to the first YouTube video (a live short if any), then o
   assert.equal(songs.filter(song => listenLinks(song)[0].type === 'live').length, 1);
 });
 
+test('the song list keeps official streaming first and adds the same YouTube video as the result screen', () => {
+  for (const song of songs) {
+    const links = catalogLinks(song);
+    const official = isReleased(song) ? [['official', song.url]] : [];
+    // 「YouTube」の行き先は、結果画面の「YouTubeで聴く」と同じ動画（videos の先頭）
+    const youtube = song.videos?.length ? [['youtube', listenLinks(song)[0].url]] : [];
+    const expected = official.length || youtube.length ? [...official, ...youtube] : [['live', LIVE_SHOP.url]];
+    assert.deepEqual(links.map(link => [link.type, link.url]), expected, song.id);
+    if (youtube.length) assert.equal(youtube[0][1], song.videos[0].url);
+  }
+  const types = (song) => catalogLinks(song).map(link => link.type).join(' ');
+  const count = (kinds) => songs.filter(song => types(song) === kinds).length;
+  assert.equal(count('official youtube'), 46);
+  assert.equal(count('official'), 5);
+  assert.equal(count('youtube'), 18);
+  assert.equal(count('live'), 1);
+  assert.equal(types(songs.find(song => song.title === '隠の劫火')), 'official youtube');
+  assert.equal(catalogLinks(songs.find(song => song.title === '隠の劫火'))[1].url, 'https://www.youtube.com/shorts/pArR_O5q8nA');
+});
+
 test('all 960 answer combinations draw from the intended candidate set, avoid the previous song and reach every song', () => {
   assert.equal(allAnswers.length, 960);
   const reachable = new Set();
@@ -148,4 +168,15 @@ test('shared links identify a fixed song without including the answers or query 
   assert.equal(new URLSearchParams(url.hash.slice(1)).get('song'), songs[0].id);
   assert.equal(new URLSearchParams(url.hash.slice(1)).get('tone'), 'courage');
   assert.ok(!url.href.includes('answers'));
+});
+
+test('song pages opened from the list have their own address, apart from shared results', () => {
+  const params = (keyword) => new URLSearchParams(songPageHash(songs[0].id, keyword));
+  assert.equal(params(2).get('detail'), songs[0].id);
+  assert.equal(params(2).get('kw'), '2');
+  assert.equal(params(0).get('kw'), '0');
+  for (const keyword of [undefined, null, -1, 1.5, NaN, '2']) assert.equal(params(keyword).has('kw'), false);
+  assert.equal(params(1).has('song'), false);
+  assert.equal(params(1).has('tone'), false);
+  assert.equal(songPageHash('song-garasu-no-rousha'), 'detail=song-garasu-no-rousha');
 });
