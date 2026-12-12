@@ -19,9 +19,11 @@ test('the top page uses only the eight official videos chosen by the operator', 
 });
 
 test('results use the video they lead to, and songs without a video get no background', () => {
-  assert.deepEqual(songBackdrop(byTitle('隠の劫火')), { id: 'Wn4g3jd9D8c', start: 85, portrait: false, title: byTitle('隠の劫火').videos[0].title, url: 'https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=85s' });
+  assert.deepEqual(songBackdrop(byTitle('隠の劫火')), { id: 'pArR_O5q8nA', start: 0, portrait: true, title: byTitle('隠の劫火').videos[0].title, url: 'https://www.youtube.com/shorts/pArR_O5q8nA' });
   assert.deepEqual({ ...songBackdrop(byTitle('硝子の籠舎')), title: '' }, { id: 'Wn4g3jd9D8c', start: 275, portrait: false, title: '', url: 'https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=275s' });
-  assert.deepEqual(songBackdrop(byTitle('幸わう國')), { id: 'XuKhuHnPimM', start: 0, portrait: true, title: byTitle('幸わう國').videos[0].title, url: 'https://www.youtube.com/shorts/XuKhuHnPimM' });
+  assert.deepEqual(songBackdrop(byTitle('他人探し')), { id: 'zqrasf6X68E', start: 0, portrait: true, title: byTitle('他人探し').videos[0].title, url: 'https://www.youtube.com/shorts/zqrasf6X68E' });
+  assert.deepEqual({ ...songBackdrop(byTitle('幸わう國')), title: '' }, { id: 'XuKhuHnPimM', start: 0, portrait: true, title: '', url: 'https://www.youtube.com/shorts/XuKhuHnPimM' });
+  assert.deepEqual({ ...songBackdrop(byTitle('十六夜')), title: '' }, { id: 'y_VxWutXeuY', start: 17, portrait: false, title: '', url: 'https://www.youtube.com/watch?v=y_VxWutXeuY&t=17s' });
   assert.equal(songBackdrop(byTitle('HAJIMARI')), null);
   for (const song of songs) {
     const backdrop = songBackdrop(song);
@@ -31,7 +33,7 @@ test('results use the video they lead to, and songs without a video get no backg
       assert.equal(backdrop.url, new URL((linked?.video || song.videos[0]).url).href, song.title);
     }
   }
-  assert.equal(songs.filter(song => songBackdrop(song)).length, 52);
+  assert.equal(songs.filter(song => songBackdrop(song)).length, 64);
 });
 
 test('only official YouTube video URLs become a background', () => {

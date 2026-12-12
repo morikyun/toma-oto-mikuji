@@ -36,6 +36,22 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/pArR_O5q8nA",
+        "title": "「隠の劫火（なばりのごうか）」（アコースティック）",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/shorts/zAKTSYt9hwU",
+        "title": "Eureka＜エウレカ＞「隠の劫火」",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4vzbfxUSBe4&t=40s",
+        "title": "TOMA Acoustic LIVE Digest (2024.10.27 中目黒FJ's)",
+        "kind": "動画",
+        "start": 40
+      },
+      {
         "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=85s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
         "kind": "動画",
@@ -54,19 +70,10 @@
         "start": 9
       },
       {
-        "url": "https://www.youtube.com/shorts/pArR_O5q8nA",
-        "title": "「隠の劫火（なばりのごうか）」（アコースティック）",
-        "kind": "ショート"
-      },
-      {
-        "url": "https://www.youtube.com/shorts/ofys5u9d6dg",
-        "title": "隠の劫火｜4/13「響新共命」デジタルリリース",
-        "kind": "ショート"
-      },
-      {
-        "url": "https://www.youtube.com/shorts/zAKTSYt9hwU",
-        "title": "Eureka＜エウレカ＞「隠の劫火」",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=waYfhPuSJ6A&t=13s",
+        "title": "Eureka＜エウレカ＞ 2025.1.30 Digest",
+        "kind": "動画",
+        "start": 13
       },
       {
         "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=52s",
@@ -79,6 +86,16 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
         "kind": "動画",
         "start": 3
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Jqbdb3MALZw",
+        "title": "[432Hz] 超次元トリッパー☆イシュタール -  3rdアルバム「響新共命」 ダイジェスト",
+        "kind": "動画"
+      },
+      {
+        "url": "https://www.youtube.com/shorts/ofys5u9d6dg",
+        "title": "隠の劫火｜4/13「響新共命」デジタルリリース",
+        "kind": "ショート"
       }
     ]
   },
@@ -119,17 +136,6 @@
     ],
     "videos": [
       {
-        "url": "https://www.youtube.com/watch?v=kSqdRK43uAA",
-        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト①",
-        "kind": "動画"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=75s",
-        "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
-        "kind": "動画",
-        "start": 75
-      },
-      {
         "url": "https://www.youtube.com/shorts/r149nmE2Xq8",
         "title": "『旅する星』TOMA LIVE 2025.5.25",
         "kind": "ショート"
@@ -140,9 +146,15 @@
         "kind": "ショート"
       },
       {
-        "url": "https://www.youtube.com/shorts/KmM5DKbEXpA",
-        "title": "旅する星｜4/13「響新共命」デジタルリリース",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=kSqdRK43uAA",
+        "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト①",
+        "kind": "動画"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=75s",
+        "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
+        "kind": "動画",
+        "start": 75
       },
       {
         "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=88s",
@@ -155,6 +167,17 @@
         "title": "TOMA LIVE「WHITEBURN」① Digest",
         "kind": "動画",
         "start": 8
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Jqbdb3MALZw&t=45s",
+        "title": "[432Hz] 超次元トリッパー☆イシュタール -  3rdアルバム「響新共命」 ダイジェスト",
+        "kind": "動画",
+        "start": 45
+      },
+      {
+        "url": "https://www.youtube.com/shorts/KmM5DKbEXpA",
+        "title": "旅する星｜4/13「響新共命」デジタルリリース",
+        "kind": "ショート"
       }
     ]
   },
@@ -195,10 +218,21 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/b3lFrZ1UFpw",
+        "title": "『天つ空』TOMA LIVE 2026.2.2",
+        "kind": "ショート"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=kSqdRK43uAA&t=73s",
         "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト①",
         "kind": "動画",
         "start": 73
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=waYfhPuSJ6A&t=78s",
+        "title": "Eureka＜エウレカ＞ 2025.1.30 Digest",
+        "kind": "動画",
+        "start": 78
       },
       {
         "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=140s",
@@ -213,16 +247,6 @@
         "start": 173
       },
       {
-        "url": "https://www.youtube.com/shorts/LbQhX58ZRlY",
-        "title": "天つ空｜4/13「響新共命」デジタルリリース",
-        "kind": "ショート"
-      },
-      {
-        "url": "https://www.youtube.com/shorts/b3lFrZ1UFpw",
-        "title": "『天つ空』TOMA LIVE 2026.2.2",
-        "kind": "ショート"
-      },
-      {
         "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=91s",
         "title": "TOMA LIVE「WHITEBURN」① Digest",
         "kind": "動画",
@@ -233,6 +257,17 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
         "kind": "動画",
         "start": 23
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Jqbdb3MALZw&t=76s",
+        "title": "[432Hz] 超次元トリッパー☆イシュタール -  3rdアルバム「響新共命」 ダイジェスト",
+        "kind": "動画",
+        "start": 76
+      },
+      {
+        "url": "https://www.youtube.com/shorts/LbQhX58ZRlY",
+        "title": "天つ空｜4/13「響新共命」デジタルリリース",
+        "kind": "ショート"
       }
     ]
   },
@@ -297,11 +332,6 @@
         "start": 100
       },
       {
-        "url": "https://www.youtube.com/shorts/CbEvsU_JBeI",
-        "title": "謎と鍵｜4/13「響新共命」デジタルリリース",
-        "kind": "ショート"
-      },
-      {
         "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=153s",
         "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
         "kind": "動画",
@@ -312,6 +342,17 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
         "kind": "動画",
         "start": 11
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Jqbdb3MALZw&t=95s",
+        "title": "[432Hz] 超次元トリッパー☆イシュタール -  3rdアルバム「響新共命」 ダイジェスト",
+        "kind": "動画",
+        "start": 95
+      },
+      {
+        "url": "https://www.youtube.com/shorts/CbEvsU_JBeI",
+        "title": "謎と鍵｜4/13「響新共命」デジタルリリース",
+        "kind": "ショート"
       }
     ]
   },
@@ -352,6 +393,17 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/_x56T85iDwg",
+        "title": "「愛する虹へ」",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=GPpaOjy1iOk&t=128s",
+        "title": "Eureka＜エウレカ＞ 2024.11.20 Digest",
+        "kind": "動画",
+        "start": 128
+      },
+      {
         "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=369s",
         "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
         "kind": "動画",
@@ -364,13 +416,14 @@
         "start": 235
       },
       {
-        "url": "https://www.youtube.com/shorts/xDJDjGY2SNQ",
-        "title": "愛する虹へ｜4/13「響新共命」デジタルリリース",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=Jqbdb3MALZw&t=133s",
+        "title": "[432Hz] 超次元トリッパー☆イシュタール -  3rdアルバム「響新共命」 ダイジェスト",
+        "kind": "動画",
+        "start": 133
       },
       {
-        "url": "https://www.youtube.com/shorts/_x56T85iDwg",
-        "title": "「愛する虹へ」",
+        "url": "https://www.youtube.com/shorts/xDJDjGY2SNQ",
+        "title": "愛する虹へ｜4/13「響新共命」デジタルリリース",
         "kind": "ショート"
       }
     ]
@@ -412,6 +465,24 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=4vzbfxUSBe4&t=183s",
+        "title": "TOMA Acoustic LIVE Digest (2024.10.27 中目黒FJ's)",
+        "kind": "動画",
+        "start": 183
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=GPpaOjy1iOk&t=70s",
+        "title": "Eureka＜エウレカ＞ 2024.11.20 Digest",
+        "kind": "動画",
+        "start": 70
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Qe2ODNyQZAI&t=246s",
+        "title": "TOMA Acoustic LIVE Digest (2025.7.25 銀座TACT)",
+        "kind": "動画",
+        "start": 246
+      },
+      {
         "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=314s",
         "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
         "kind": "動画",
@@ -424,15 +495,21 @@
         "start": 287
       },
       {
-        "url": "https://www.youtube.com/shorts/rsLnZ7l45rc",
-        "title": "双生の丘｜4/13「響新共命」デジタルリリース",
-        "kind": "ショート"
-      },
-      {
         "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=31s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
         "kind": "動画",
         "start": 31
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Jqbdb3MALZw&t=180s",
+        "title": "[432Hz] 超次元トリッパー☆イシュタール -  3rdアルバム「響新共命」 ダイジェスト",
+        "kind": "動画",
+        "start": 180
+      },
+      {
+        "url": "https://www.youtube.com/shorts/rsLnZ7l45rc",
+        "title": "双生の丘｜4/13「響新共命」デジタルリリース",
+        "kind": "ショート"
       }
     ]
   },
@@ -473,6 +550,34 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/UN_bwkY9zfQ",
+        "title": "Eureka＜エウレカ＞「片道の約束」",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/shorts/BLLqrjWdlMY",
+        "title": "「片道の約束」",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=waYfhPuSJ6A&t=148s",
+        "title": "Eureka＜エウレカ＞ 2025.1.30 Digest",
+        "kind": "動画",
+        "start": 148
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=oVEcPHsmNCc&t=2710s",
+        "title": "COUNT DOWN TOMA 2025-2026！",
+        "kind": "動画",
+        "start": 2710
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Qe2ODNyQZAI&t=303s",
+        "title": "TOMA Acoustic LIVE Digest (2025.7.25 銀座TACT)",
+        "kind": "動画",
+        "start": 303
+      },
+      {
         "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=338s",
         "title": "[432Hz] TOMA LIVE 2025「響新共命」① Digest 02",
         "kind": "動画",
@@ -491,25 +596,21 @@
         "start": 48
       },
       {
-        "url": "https://www.youtube.com/shorts/UN_bwkY9zfQ",
-        "title": "Eureka＜エウレカ＞「片道の約束」",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=21s",
+        "title": "TOMA LIVE「WHITEBURN」① Digest",
+        "kind": "動画",
+        "start": 21
       },
       {
-        "url": "https://www.youtube.com/shorts/BLLqrjWdlMY",
-        "title": "「片道の約束」",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=Jqbdb3MALZw&t=207s",
+        "title": "[432Hz] 超次元トリッパー☆イシュタール -  3rdアルバム「響新共命」 ダイジェスト",
+        "kind": "動画",
+        "start": 207
       },
       {
         "url": "https://www.youtube.com/shorts/Luoohrc-fUI",
         "title": "片道の約束｜4/13「響新共命」デジタルリリース",
         "kind": "ショート"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=21s",
-        "title": "TOMA LIVE「WHITEBURN」① Digest",
-        "kind": "動画",
-        "start": 21
       }
     ]
   },
@@ -550,15 +651,32 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/RMqnrqUD__s",
+        "title": "『青の予感』TOMA LIVE 2025.4.22",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/shorts/K3HEjgfPVSw",
+        "title": "Eureka＜エウレカ＞「青の予感」",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=oVEcPHsmNCc&t=940s",
+        "title": "COUNT DOWN TOMA 2025-2026！",
+        "kind": "動画",
+        "start": 940
+      },
+      {
         "url": "https://www.youtube.com/watch?v=4aB51hMvLjQ&t=254s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 01",
         "kind": "動画",
         "start": 254
       },
       {
-        "url": "https://www.youtube.com/shorts/RMqnrqUD__s",
-        "title": "『青の予感』TOMA LIVE 2025.4.22",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=pij0V_a5iM8&t=5s",
+        "title": "Eureka＜エウレカ＞ 2025.8.8 Digest",
+        "kind": "動画",
+        "start": 5
       },
       {
         "url": "https://www.youtube.com/watch?v=5kFaCaEXozU&t=411s",
@@ -567,15 +685,16 @@
         "start": 411
       },
       {
+        "url": "https://www.youtube.com/watch?v=GPpaOjy1iOk&t=14s",
+        "title": "Eureka＜エウレカ＞ 2024.11.20 Digest",
+        "kind": "動画",
+        "start": 14
+      },
+      {
         "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=327s",
         "title": "TOMA LIVE「WHITEBURN」③ Digest",
         "kind": "動画",
         "start": 327
-      },
-      {
-        "url": "https://www.youtube.com/shorts/K3HEjgfPVSw",
-        "title": "Eureka＜エウレカ＞「青の予感」",
-        "kind": "ショート"
       },
       {
         "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=222s",
@@ -590,15 +709,27 @@
         "start": 151
       },
       {
-        "url": "https://www.youtube.com/shorts/0w9ja5u-IoM",
-        "title": "青の予感｜4/13「響新共命」デジタルリリース",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=1E3rDNkeyp0&t=80s",
+        "title": "TOMA Acoustic LIVE Digest (2024.08.05 中目黒FJ's)",
+        "kind": "動画",
+        "start": 80
       },
       {
         "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=43s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
         "kind": "動画",
         "start": 43
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Jqbdb3MALZw&t=255s",
+        "title": "[432Hz] 超次元トリッパー☆イシュタール -  3rdアルバム「響新共命」 ダイジェスト",
+        "kind": "動画",
+        "start": 255
+      },
+      {
+        "url": "https://www.youtube.com/shorts/0w9ja5u-IoM",
+        "title": "青の予感｜4/13「響新共命」デジタルリリース",
+        "kind": "ショート"
       }
     ]
   },
@@ -644,10 +775,22 @@
         "kind": "ショート"
       },
       {
+        "url": "https://www.youtube.com/watch?v=oVEcPHsmNCc&t=1443s",
+        "title": "COUNT DOWN TOMA 2025-2026！",
+        "kind": "動画",
+        "start": 1443
+      },
+      {
         "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=395s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
         "kind": "動画",
         "start": 395
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Jqbdb3MALZw&t=282s",
+        "title": "[432Hz] 超次元トリッパー☆イシュタール -  3rdアルバム「響新共命」 ダイジェスト",
+        "kind": "動画",
+        "start": 282
       },
       {
         "url": "https://www.youtube.com/shorts/ZyNxuN72Bq0",
@@ -703,6 +846,11 @@
         "title": "TOMA LIVE 2025「響新共命」① Digest 01",
         "kind": "動画",
         "start": 9
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KJL8EHZ5muQ",
+        "title": "超次元トリッパー☆イシュタール「Connect a New World」ダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画"
       }
     ]
   },
@@ -743,21 +891,27 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/ecMsd6cFQ94",
+        "title": "「蕾 -rai -」",
+        "kind": "ショート"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=qoa8PuHwq80&t=44s",
         "title": "TOMA LIVE 2025「響新共命」① Digest 01",
         "kind": "動画",
         "start": 44
       },
       {
-        "url": "https://www.youtube.com/shorts/ecMsd6cFQ94",
-        "title": "「蕾 -rai -」",
-        "kind": "ショート"
-      },
-      {
         "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=9s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
         "kind": "動画",
         "start": 9
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KJL8EHZ5muQ&t=48s",
+        "title": "超次元トリッパー☆イシュタール「Connect a New World」ダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 48
       }
     ]
   },
@@ -798,6 +952,11 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/GFgNHCwjzuk",
+        "title": "『澪標』TOMA LIVE 2025.4.22",
+        "kind": "ショート"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=kSqdRK43uAA&t=277s",
         "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト①",
         "kind": "動画",
@@ -810,11 +969,6 @@
         "start": 92
       },
       {
-        "url": "https://www.youtube.com/shorts/GFgNHCwjzuk",
-        "title": "『澪標』TOMA LIVE 2025.4.22",
-        "kind": "ショート"
-      },
-      {
         "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=111s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
         "kind": "動画",
@@ -825,6 +979,12 @@
         "title": "TOMA LIVE「WHITEBURN」① Digest",
         "kind": "動画",
         "start": 34
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KJL8EHZ5muQ&t=81s",
+        "title": "超次元トリッパー☆イシュタール「Connect a New World」ダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 81
       }
     ]
   },
@@ -865,6 +1025,12 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=zZ5UqNQzx_g&t=246s",
+        "title": "TOMA Acoustic LIVE Digest (2024.09.02 中目黒FJ's)",
+        "kind": "動画",
+        "start": 246
+      },
+      {
         "url": "https://www.youtube.com/watch?v=qoa8PuHwq80&t=160s",
         "title": "TOMA LIVE 2025「響新共命」① Digest 01",
         "kind": "動画",
@@ -881,6 +1047,12 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
         "kind": "動画",
         "start": 56
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KJL8EHZ5muQ&t=129s",
+        "title": "超次元トリッパー☆イシュタール「Connect a New World」ダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 129
       }
     ]
   },
@@ -937,6 +1109,12 @@
         "title": "TOMA LIVE「WHITEBURN」① Digest",
         "kind": "動画",
         "start": 75
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KJL8EHZ5muQ&t=191s",
+        "title": "超次元トリッパー☆イシュタール「Connect a New World」ダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 191
       }
     ]
   },
@@ -977,6 +1155,17 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/2smOU2OrLDM",
+        "title": "「無垢なる獣」",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=8IizuZh-JO8&t=131s",
+        "title": "Eureka＜エウレカ＞ 2024.10.23 Digest",
+        "kind": "動画",
+        "start": 131
+      },
+      {
         "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=331s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
         "kind": "動画",
@@ -995,11 +1184,6 @@
         "start": 260
       },
       {
-        "url": "https://www.youtube.com/shorts/2smOU2OrLDM",
-        "title": "「無垢なる獣」",
-        "kind": "ショート"
-      },
-      {
         "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=33s",
         "title": "TOMA LIVE「WHITEBURN」③ Digest",
         "kind": "動画",
@@ -1016,6 +1200,12 @@
         "title": "[528Hz] TOMA LIVE「響新共命」⑦ Digest",
         "kind": "動画",
         "start": 6
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KJL8EHZ5muQ&t=241s",
+        "title": "超次元トリッパー☆イシュタール「Connect a New World」ダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 241
       }
     ]
   },
@@ -1066,6 +1256,12 @@
         "title": "TOMA LIVE 2025「響新共命」① Digest 01",
         "kind": "動画",
         "start": 329
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KJL8EHZ5muQ&t=290s",
+        "title": "超次元トリッパー☆イシュタール「Connect a New World」ダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 290
       }
     ]
   },
@@ -1122,6 +1318,12 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 01",
         "kind": "動画",
         "start": 391
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KJL8EHZ5muQ&t=333s",
+        "title": "超次元トリッパー☆イシュタール「Connect a New World」ダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 333
       }
     ]
   },
@@ -1160,7 +1362,13 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画"
+      }
+    ]
   },
   {
     "id": "song-2310409",
@@ -1199,15 +1407,20 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/000DNLRfv6E",
+        "title": "「静熱」",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/shorts/i3jGC2CHzJM",
+        "title": "「静熱」",
+        "kind": "ショート"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=-a9za8mLsXs&t=773s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」④（TOMA's choice edition）",
         "kind": "動画",
         "start": 773
-      },
-      {
-        "url": "https://www.youtube.com/shorts/000DNLRfv6E",
-        "title": "「静熱」",
-        "kind": "ショート"
       },
       {
         "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=63s",
@@ -1216,9 +1429,10 @@
         "start": 63
       },
       {
-        "url": "https://www.youtube.com/shorts/i3jGC2CHzJM",
-        "title": "「静熱」",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=22s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 22
       }
     ]
   },
@@ -1262,6 +1476,12 @@
         "url": "https://www.youtube.com/shorts/o6ZE6Df4QMw",
         "title": "「天使の証明」",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=47s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 47
       }
     ]
   },
@@ -1305,6 +1525,12 @@
         "url": "https://www.youtube.com/shorts/zqrasf6X68E",
         "title": "「他人探し」",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=64s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 64
       }
     ]
   },
@@ -1343,7 +1569,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=87s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 87
+      }
+    ]
   },
   {
     "id": "song-2310419",
@@ -1380,7 +1613,19 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=zZ5UqNQzx_g",
+        "title": "TOMA Acoustic LIVE Digest (2024.09.02 中目黒FJ's)",
+        "kind": "動画"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=112s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 112
+      }
+    ]
   },
   {
     "id": "song-2310420",
@@ -1417,7 +1662,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=131s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 131
+      }
+    ]
   },
   {
     "id": "song-2310421",
@@ -1459,6 +1711,24 @@
         "url": "https://www.youtube.com/shorts/XuKhuHnPimM",
         "title": "「幸わう國」",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=pij0V_a5iM8&t=62s",
+        "title": "Eureka＜エウレカ＞ 2025.8.8 Digest",
+        "kind": "動画",
+        "start": 62
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=LnGRlje_uTw&t=171s",
+        "title": "TOMA Acoustic LIVE Digest (2024.06.16 銀座TACT)",
+        "kind": "動画",
+        "start": 171
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xWD6NoC1SxI&t=151s",
+        "title": "總水とおまPROJECT - Shinshoku -  2ndCD「松明」 ダイジェスト",
+        "kind": "動画",
+        "start": 151
       }
     ]
   },
@@ -1503,6 +1773,11 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」④（TOMA's choice edition）",
         "kind": "動画",
         "start": 5
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=vRktLDNAi6s",
+        "title": "總水とおまPROJECT -Shinshoku- 1stCD「逆針」 ダイジェスト",
+        "kind": "動画"
       }
     ]
   },
@@ -1541,7 +1816,26 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=4vzbfxUSBe4&t=243s",
+        "title": "TOMA Acoustic LIVE Digest (2024.10.27 中目黒FJ's)",
+        "kind": "動画",
+        "start": 243
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=1E3rDNkeyp0&t=40s",
+        "title": "TOMA Acoustic LIVE Digest (2024.08.05 中目黒FJ's)",
+        "kind": "動画",
+        "start": 40
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=vRktLDNAi6s&t=25s",
+        "title": "總水とおまPROJECT -Shinshoku- 1stCD「逆針」 ダイジェスト",
+        "kind": "動画",
+        "start": 25
+      }
+    ]
   },
   {
     "id": "song-2213374",
@@ -1580,15 +1874,21 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/COgpyxGlbtE",
+        "title": "「猫と浪漫」",
+        "kind": "ショート"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=-a9za8mLsXs&t=489s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」④（TOMA's choice edition）",
         "kind": "動画",
         "start": 489
       },
       {
-        "url": "https://www.youtube.com/shorts/COgpyxGlbtE",
-        "title": "「猫と浪漫」",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=vRktLDNAi6s&t=43s",
+        "title": "總水とおまPROJECT -Shinshoku- 1stCD「逆針」 ダイジェスト",
+        "kind": "動画",
+        "start": 43
       }
     ]
   },
@@ -1633,6 +1933,12 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」④（TOMA's choice edition）",
         "kind": "動画",
         "start": 236
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=vRktLDNAi6s&t=67s",
+        "title": "總水とおまPROJECT -Shinshoku- 1stCD「逆針」 ダイジェスト",
+        "kind": "動画",
+        "start": 67
       }
     ]
   },
@@ -1677,6 +1983,12 @@
         "title": "奉納演奏 in 佛法紹隆寺",
         "kind": "動画",
         "start": 30
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=8IizuZh-JO8&t=13s",
+        "title": "Eureka＜エウレカ＞ 2024.10.23 Digest",
+        "kind": "動画",
+        "start": 13
       }
     ]
   },
@@ -2119,7 +2431,13 @@
     "lyricist": [
       "Atsuo"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=yq-wFPLURY0",
+        "title": "カミムスヒ 第三弾CD「あめむすび」ダイジェスト",
+        "kind": "動画"
+      }
+    ]
   },
   {
     "id": "song-4943103",
@@ -2156,7 +2474,14 @@
     "lyricist": [
       "油川さゆり"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=yq-wFPLURY0&t=29s",
+        "title": "カミムスヒ 第三弾CD「あめむすび」ダイジェスト",
+        "kind": "動画",
+        "start": 29
+      }
+    ]
   },
   {
     "id": "song-4950000",
@@ -2193,7 +2518,14 @@
     "lyricist": [
       "油川さゆり"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=yq-wFPLURY0&t=54s",
+        "title": "カミムスヒ 第三弾CD「あめむすび」ダイジェスト",
+        "kind": "動画",
+        "start": 54
+      }
+    ]
   },
   {
     "id": "song-4950007",
@@ -2230,7 +2562,14 @@
     "lyricist": [
       "Atsuo"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=yq-wFPLURY0&t=85s",
+        "title": "カミムスヒ 第三弾CD「あめむすび」ダイジェスト",
+        "kind": "動画",
+        "start": 85
+      }
+    ]
   },
   {
     "id": "song-4950022",
@@ -2267,7 +2606,14 @@
     "lyricist": [
       "油川さゆり"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=yq-wFPLURY0&t=126s",
+        "title": "カミムスヒ 第三弾CD「あめむすび」ダイジェスト",
+        "kind": "動画",
+        "start": 126
+      }
+    ]
   },
   {
     "id": "song-4950049",
@@ -2304,7 +2650,14 @@
     "lyricist": [
       "カミムスヒ"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=yq-wFPLURY0&t=153s",
+        "title": "カミムスヒ 第三弾CD「あめむすび」ダイジェスト",
+        "kind": "動画",
+        "start": 153
+      }
+    ]
   },
   {
     "id": "song-1116329",
@@ -2347,12 +2700,6 @@
     ],
     "videos": [
       {
-        "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=157s",
-        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
-        "kind": "動画",
-        "start": 157
-      },
-      {
         "url": "https://www.youtube.com/shorts/DlZntUGNZcM",
         "title": "「誓い」（アコースティック）",
         "kind": "ショート"
@@ -2361,6 +2708,29 @@
         "url": "https://www.youtube.com/shorts/pJ6ZfPzTz90",
         "title": "「誓い」",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=pij0V_a5iM8&t=180s",
+        "title": "Eureka＜エウレカ＞ 2025.8.8 Digest",
+        "kind": "動画",
+        "start": 180
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Qe2ODNyQZAI&t=378s",
+        "title": "TOMA Acoustic LIVE Digest (2025.7.25 銀座TACT)",
+        "kind": "動画",
+        "start": 378
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=157s",
+        "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
+        "kind": "動画",
+        "start": 157
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=y_VxWutXeuY",
+        "title": "超次元トリッパー☆イシュタール「誓い」CDダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画"
       }
     ]
   },
@@ -2403,7 +2773,14 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=y_VxWutXeuY&t=17s",
+        "title": "超次元トリッパー☆イシュタール「誓い」CDダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 17
+      }
+    ]
   },
   {
     "id": "song-1116395",
@@ -2450,6 +2827,12 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 01",
         "kind": "動画",
         "start": 120
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=y_VxWutXeuY&t=37s",
+        "title": "超次元トリッパー☆イシュタール「誓い」CDダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 37
       }
     ]
   },
@@ -2494,6 +2877,11 @@
     ],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/d6njNkEMbfA",
+        "title": "「継がれる想い」",
+        "kind": "ショート"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=EFt4kBxZG08&t=1s",
         "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
         "kind": "動画",
@@ -2506,9 +2894,10 @@
         "start": 195
       },
       {
-        "url": "https://www.youtube.com/shorts/d6njNkEMbfA",
-        "title": "「継がれる想い」",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=y_VxWutXeuY&t=53s",
+        "title": "超次元トリッパー☆イシュタール「誓い」CDダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 53
       }
     ]
   },
@@ -2557,6 +2946,12 @@
         "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
         "kind": "動画",
         "start": 297
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=y_VxWutXeuY&t=70s",
+        "title": "超次元トリッパー☆イシュタール「誓い」CDダイジェスト/CHOJIGEN TRIPPER - ISHTAR",
+        "kind": "動画",
+        "start": 70
       }
     ]
   },
@@ -2649,15 +3044,15 @@
     "lyricist": [],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/HXiATxTcevw",
+        "title": "『芽ぐむ歌』TOMA LIVE 2026.10.10",
+        "kind": "ショート"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=182s",
         "title": "TOMA LIVE「WHITEBURN」③ Digest",
         "kind": "動画",
         "start": 182
-      },
-      {
-        "url": "https://www.youtube.com/shorts/HXiATxTcevw",
-        "title": "『芽ぐむ歌』TOMA LIVE 2026.10.10",
-        "kind": "ショート"
       },
       {
         "url": "https://www.youtube.com/watch?v=JsJOw_soyIc&t=32s",
@@ -2708,6 +3103,17 @@
     "lyricist": [],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/A8XJApOg8IM",
+        "title": "『踊る箱舟』TOMA LIVE 2025.12.21",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=oVEcPHsmNCc&t=562s",
+        "title": "COUNT DOWN TOMA 2025-2026！",
+        "kind": "動画",
+        "start": 562
+      },
+      {
         "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=439s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
         "kind": "動画",
@@ -2730,11 +3136,6 @@
         "title": "[528Hz] TOMA LIVE「響新共命」⑦ Digest",
         "kind": "動画",
         "start": 200
-      },
-      {
-        "url": "https://www.youtube.com/shorts/A8XJApOg8IM",
-        "title": "『踊る箱舟』TOMA LIVE 2025.12.21",
-        "kind": "ショート"
       }
     ]
   },
@@ -2773,15 +3174,15 @@
     "lyricist": [],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/nmsG0aTVSfM",
+        "title": "『鎮魂の地図』TOMA LIVE 2026.5.15",
+        "kind": "ショート"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=346s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」⑤ Digest",
         "kind": "動画",
         "start": 346
-      },
-      {
-        "url": "https://www.youtube.com/shorts/nmsG0aTVSfM",
-        "title": "『鎮魂の地図』TOMA LIVE 2026.5.15",
-        "kind": "ショート"
       },
       {
         "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=107s",
@@ -2835,6 +3236,12 @@
         "url": "https://www.youtube.com/shorts/mktGnhQ_Cf0",
         "title": "『星結ぶ言の葉』TOMA LIVE 2025.10.11",
         "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=oVEcPHsmNCc&t=3386s",
+        "title": "COUNT DOWN TOMA 2025-2026！",
+        "kind": "動画",
+        "start": 3386
       },
       {
         "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=179s",
@@ -3205,15 +3612,32 @@
         "kind": "ショート"
       },
       {
+        "url": "https://www.youtube.com/shorts/K2maTFA02x0",
+        "title": "「One with love」（アコースティック）",
+        "kind": "ショート"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=zZ5UqNQzx_g&t=100s",
+        "title": "TOMA Acoustic LIVE Digest (2024.09.02 中目黒FJ's)",
+        "kind": "動画",
+        "start": 100
+      },
+      {
         "url": "https://www.youtube.com/watch?v=bDSRfhUJFoM&t=178s",
         "title": "TOMA ACOUSTIC LIVE Digest（2026.9.19 神楽坂天窓）",
         "kind": "動画",
         "start": 178
       },
       {
-        "url": "https://www.youtube.com/shorts/K2maTFA02x0",
-        "title": "「One with love」（アコースティック）",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=LnGRlje_uTw",
+        "title": "TOMA Acoustic LIVE Digest (2024.06.16 銀座TACT)",
+        "kind": "動画"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=c6xkaQDxQcs&t=12s",
+        "title": "Eureka＜エウレカ＞ 2024.7.30 Digest",
+        "kind": "動画",
+        "start": 12
       }
     ]
   },
@@ -3256,6 +3680,12 @@
         "title": "TOMA ACOUSTIC LIVE Digest（2026.9.19 神楽坂天窓）",
         "kind": "動画",
         "start": 224
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=1E3rDNkeyp0&t=109s",
+        "title": "TOMA Acoustic LIVE Digest (2024.08.05 中目黒FJ's)",
+        "kind": "動画",
+        "start": 109
       }
     ]
   },
@@ -3294,10 +3724,40 @@
     "lyricist": [],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=Qe2ODNyQZAI&t=161s",
+        "title": "TOMA Acoustic LIVE Digest (2025.7.25 銀座TACT)",
+        "kind": "動画",
+        "start": 161
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4vzbfxUSBe4&t=312s",
+        "title": "TOMA Acoustic LIVE Digest (2024.10.27 中目黒FJ's)",
+        "kind": "動画",
+        "start": 312
+      },
+      {
         "url": "https://www.youtube.com/watch?v=bDSRfhUJFoM&t=299s",
         "title": "TOMA ACOUSTIC LIVE Digest（2026.9.19 神楽坂天窓）",
         "kind": "動画",
         "start": 299
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=LnGRlje_uTw&t=132s",
+        "title": "TOMA Acoustic LIVE Digest (2024.06.16 銀座TACT)",
+        "kind": "動画",
+        "start": 132
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=c6xkaQDxQcs&t=56s",
+        "title": "Eureka＜エウレカ＞ 2024.7.30 Digest",
+        "kind": "動画",
+        "start": 56
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=XjkmnS7eAXo&t=57s",
+        "title": "Eureka＜エウレカ＞ 2024.6.6 Digest",
+        "kind": "動画",
+        "start": 57
       }
     ]
   },
@@ -3336,9 +3796,27 @@
     "lyricist": [],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=Qe2ODNyQZAI&t=4s",
+        "title": "TOMA Acoustic LIVE Digest (2025.7.25 銀座TACT)",
+        "kind": "動画",
+        "start": 4
+      },
+      {
         "url": "https://www.youtube.com/watch?v=bDSRfhUJFoM",
         "title": "TOMA ACOUSTIC LIVE Digest（2026.9.19 神楽坂天窓）",
         "kind": "動画"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=zZ5UqNQzx_g&t=179s",
+        "title": "TOMA Acoustic LIVE Digest (2024.09.02 中目黒FJ's)",
+        "kind": "動画",
+        "start": 179
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=LnGRlje_uTw&t=44s",
+        "title": "TOMA Acoustic LIVE Digest (2024.06.16 銀座TACT)",
+        "kind": "動画",
+        "start": 44
       }
     ]
   },
@@ -3377,15 +3855,33 @@
     "lyricist": [],
     "videos": [
       {
+        "url": "https://www.youtube.com/shorts/a8d00ArCTvE",
+        "title": "Eureka＜エウレカ＞「Floating in sunlit haze」",
+        "kind": "ショート"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=bDSRfhUJFoM&t=343s",
         "title": "TOMA ACOUSTIC LIVE Digest（2026.9.19 神楽坂天窓）",
         "kind": "動画",
         "start": 343
       },
       {
-        "url": "https://www.youtube.com/shorts/a8d00ArCTvE",
-        "title": "Eureka＜エウレカ＞「Floating in sunlit haze」",
-        "kind": "ショート"
+        "url": "https://www.youtube.com/watch?v=8IizuZh-JO8&t=59s",
+        "title": "Eureka＜エウレカ＞ 2024.10.23 Digest",
+        "kind": "動画",
+        "start": 59
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=LnGRlje_uTw&t=104s",
+        "title": "TOMA Acoustic LIVE Digest (2024.06.16 銀座TACT)",
+        "kind": "動画",
+        "start": 104
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=XjkmnS7eAXo&t=78s",
+        "title": "Eureka＜エウレカ＞ 2024.6.6 Digest",
+        "kind": "動画",
+        "start": 78
       }
     ]
   },
@@ -3424,10 +3920,34 @@
     "lyricist": [],
     "videos": [
       {
+        "url": "https://www.youtube.com/watch?v=Qe2ODNyQZAI&t=81s",
+        "title": "TOMA Acoustic LIVE Digest (2025.7.25 銀座TACT)",
+        "kind": "動画",
+        "start": 81
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=LnGRlje_uTw&t=207s",
+        "title": "TOMA Acoustic LIVE Digest (2024.06.16 銀座TACT)",
+        "kind": "動画",
+        "start": 207
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=c6xkaQDxQcs&t=94s",
+        "title": "Eureka＜エウレカ＞ 2024.7.30 Digest",
+        "kind": "動画",
+        "start": 94
+      },
+      {
         "url": "https://www.youtube.com/watch?v=bDSRfhUJFoM&t=137s",
         "title": "TOMA ACOUSTIC LIVE Digest（2026.9.19 神楽坂天窓）",
         "kind": "動画",
         "start": 137
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=zZ5UqNQzx_g&t=59s",
+        "title": "TOMA Acoustic LIVE Digest (2024.09.02 中目黒FJ's)",
+        "kind": "動画",
+        "start": 59
       }
     ]
   },
@@ -3470,6 +3990,11 @@
         "title": "TOMA ACOUSTIC LIVE Digest（2026.9.19 神楽坂天窓）",
         "kind": "動画",
         "start": 71
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=1E3rDNkeyp0",
+        "title": "TOMA Acoustic LIVE Digest (2024.08.05 中目黒FJ's)",
+        "kind": "動画"
       }
     ]
   }

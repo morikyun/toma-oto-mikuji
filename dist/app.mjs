@@ -213,7 +213,8 @@ const timeLabel = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 6
 const VIDEO_KIND = { 'ショート': 'ショート動画', '動画': '動画' };
 const albumLine = (song) => song.album ? `『${escape(song.album)}』収録 · ${escape(song.year)}` : `アルバム未収録 · ${escape(song.year)}年に歌詞を公開`;
 const externalLink = (url, className, label, aria = '') => `<a${className ? ` class="${className}"` : ''} href="${safeURL(url)}" target="_blank" rel="noopener noreferrer"${aria ? ` aria-label="${escape(aria)}"` : ''}>${label} <span aria-hidden="true">↗</span></a>`;
-// 「聴く」のボタン：YouTubeで聴ける曲は、いちばん長く聴ける動画へのボタンを1つだけ（ほかの動画は「この曲が聴ける動画」に）。
+// 「聴く」のボタン：YouTubeで聴ける曲は、videos の先頭の動画（ライブ映像のショートがあればそれ、なければいちばん長く聴けるライブ映像）
+// へのボタンを1つだけ（ほかの動画は「この曲が聴ける動画」に）。
 // 配信中の曲は、その下に公式配信を添える。
 function listenMarkup(song) {
   const [main, ...rest] = listenLinks(song);
@@ -279,7 +280,7 @@ function renderSongNotes(song, notes) {
     <p class="deep-credit">${lyricist ? `<span>作詞：${escape(lyricist)}</span>` : ''}${song.lyricsUrl ? `<a href="${safeURL(song.lyricsUrl)}" target="_blank" rel="noopener noreferrer">${isReleased(song) ? '公式の歌詞ページ' : '歌詞が載っているブログ記事'} <span aria-hidden="true">↗</span></a>` : ''}</p>
     <p class="deep-note">${isReleased(song) ? '歌詞をもとにした、当サイトの読み解きです。' : 'まだアルバムに入っていない曲です。ブログで公開された歌詞をもとにした、当サイトの読み解きです。'}</p></div></details>`;
   else if (!isReleased(song) && song.lyricsUrl) markup += `<details class="deep-item" open>${summary('LYRICS', '歌詞')}<div class="deep-content"><p>まだアルバムに入っていない曲です。歌詞は、ブログで公開されています。</p><p class="deep-credit">${externalLink(song.lyricsUrl, '', '歌詞が載っているブログ記事')}</p><p class="deep-note">歌詞の解説は、まだありません。</p></div></details>`;
-  if (videos.length) markup += `<details class="deep-item">${summary('WATCH ON YOUTUBE', 'この曲が聴ける動画', videos.length)}<div class="deep-content"><ul class="deep-list deep-mentions">${videos.map(v => `<li><span class="deep-meta">${VIDEO_KIND[v.kind] || '動画'}${v.start ? ` · ${timeLabel(v.start)}から` : ''}</span>${externalLink(v.url, '', escape(v.title))}</li>`).join('')}</ul><p class="deep-note">總水とおまさんの公式YouTubeチャンネルの動画です。この曲を長く聴ける順に並べています。</p></div></details>`;
+  if (videos.length) markup += `<details class="deep-item">${summary('WATCH ON YOUTUBE', 'この曲が聴ける動画', videos.length)}<div class="deep-content"><ul class="deep-list deep-mentions">${videos.map(v => `<li><span class="deep-meta">${VIDEO_KIND[v.kind] || '動画'}${v.start ? ` · ${timeLabel(v.start)}から` : ''}</span>${externalLink(v.url, '', escape(v.title))}</li>`).join('')}</ul><p class="deep-note">總水とおまさんの公式YouTubeチャンネルの動画です。ライブの雰囲気が伝わるよう、ライブ映像のショート動画、ライブ映像の動画、CDのダイジェスト、そのほかのショート動画の順に、それぞれ長く聴ける順で並べています。</p></div></details>`;
   if (toma.length) markup += `<details class="deep-item">${summary('TOMA SAYS', 'とおまさんが語っていること', toma.length)}<div class="deep-content"><ul class="deep-list">${toma.map(t => `<li><p>${escape(t.text)}</p><p class="deep-source">${meta(t)}${source(t)}</p></li>`).join('')}</ul><p class="deep-note">ブログや配信の内容を、当サイトで要約しています。正確な言葉は、元の発信でご確認ください。</p></div></details>`;
   if (mentions.length) markup += `<details class="deep-item">${summary('ON AIR &amp; BLOG', 'この曲が出てくる発信', mentions.length)}<div class="deep-content"><ul class="deep-list deep-mentions">${mentions.map(m => `<li>${meta(m)}${source(m)}</li>`).join('')}</ul><p class="deep-note">曲名が書かれている・話されているブログと配信です。新しい順に並べています。</p></div></details>`;
   if (!toma.length && !mentions.length) markup += '<p class="deep-empty">この曲について話しているブログや配信は、<br>まだ見つかっていません。</p>';

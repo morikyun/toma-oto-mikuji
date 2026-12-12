@@ -44,14 +44,15 @@ test('the published catalog contains unique songs with usable official links and
   }
 });
 
-test('listen links lead to the longest YouTube video first, then official streaming, else the live shop', () => {
+test('listen links lead to the first YouTube video (a live short if any), then official streaming, else the live shop', () => {
   for (const song of songs) {
     const links = listenLinks(song);
     const videos = song.videos || [];
     assert.ok(links.every(link => new URL(link.url).protocol === 'https:'));
     const official = isReleased(song) ? [['official', song.url]] : [];
     if (videos.length) {
-      // songs.json の videos は聴ける長さの長い順。YouTubeのボタンは先頭の1本だけ。
+      // songs.json の videos は、ライブ映像のショート → ライブ映像の動画 → CDのダイジェスト → そのほかのショートの順
+      // （同じ種類の中では聴ける長さの長い順）。YouTubeのボタンは先頭の1本だけ。
       assert.deepEqual(links[0], { type: 'youtube', url: videos[0].url, video: videos[0] });
       assert.deepEqual(links.slice(1).map(link => [link.type, link.url]), official);
     } else if (isReleased(song)) {
@@ -65,11 +66,23 @@ test('listen links lead to the longest YouTube video first, then official stream
   assert.deepEqual(types('隠の劫火'), ['youtube', 'official']);
   assert.deepEqual(types('硝子の籠舎'), ['youtube']);
   assert.deepEqual(types('HAJIMARI'), ['live']);
-  assert.equal(listen('静熱')[0].url, 'https://www.youtube.com/watch?v=-a9za8mLsXs&t=773s');
+  // ライブ映像のショートがあれば、もっと長く聴けるダイジェストより先に（隠の劫火のダイジェストは143秒、ショートは48秒）
+  assert.equal(listen('隠の劫火')[0].url, 'https://www.youtube.com/shorts/pArR_O5q8nA');
+  assert.equal(listen('静熱')[0].url, 'https://www.youtube.com/shorts/000DNLRfv6E');
   assert.equal(listen('硝子の籠舎')[0].url, 'https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=275s');
+  assert.equal(listen('他人探し')[0].url, 'https://www.youtube.com/shorts/zqrasf6X68E');
   assert.equal(listen('幸わう國')[0].url, 'https://www.youtube.com/shorts/XuKhuHnPimM');
+  // ライブ映像でない告知のショートは、ダイジェストのあと（いちばん最後）
+  assert.equal(listen('謎と鍵')[0].url, 'https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=4s');
+  assert.equal(songs.find(song => song.title === '謎と鍵').videos.at(-1).url, 'https://www.youtube.com/shorts/CbEvsU_JBeI');
+  // ライブ映像の動画は、もっと長く聴けるCDのダイジェスト（ジャケットだけが映る動画）より先に
+  assert.deepEqual(songs.find(song => song.title === '凍りの盟約').videos.map(video => video.url), ['https://www.youtube.com/watch?v=EFt4kBxZG08&t=192s', 'https://www.youtube.com/watch?v=qoa8PuHwq80&t=9s', 'https://www.youtube.com/watch?v=KJL8EHZ5muQ']);
+  // ほかに動画がない曲は、CDのダイジェストへ
+  assert.equal(listen('十六夜')[0].url, 'https://www.youtube.com/watch?v=y_VxWutXeuY&t=17s');
+  assert.equal(listen('凍みる永遠')[0].url, 'https://www.youtube.com/watch?v=xWD6NoC1SxI');
+  assert.deepEqual(listen('未だ見ぬ夢').map(link => link.url), ['https://www.youtube.com/watch?v=4vzbfxUSBe4&t=243s', songs.find(song => song.title === '未だ見ぬ夢').url]);
   assert.deepEqual(listen('望郷').map(link => link.url), ['https://www.youtube.com/watch?v=C0WA3flLS0k&t=407s', songs.find(song => song.title === '望郷').url]);
-  assert.equal(songs.filter(song => song.url && listenLinks(song).length === 2).length, 34);
+  assert.equal(songs.filter(song => song.url && listenLinks(song).length === 2).length, 46);
   assert.equal(songs.filter(song => listenLinks(song)[0].type === 'live').length, 1);
 });
 
