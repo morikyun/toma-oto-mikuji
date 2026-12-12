@@ -58,36 +58,37 @@ const unreleased = [
 ];
 
 // Official videos on 總水とおま's YouTube channel, as paths after https://www.youtube.com/.
-// Each song lists them longest listening first: the first one is where 「YouTubeで聴く」 on the result screen goes.
+// Each song lists live-footage shorts first, then live videos, then jacket-only videos such as CD digests, then other shorts,
+// longest listening first within each group: the first one is where 「YouTubeで聴く」 on the result screen goes.
 const approvedVideos = new Map([
-  ['song-3274365', ['watch?v=4vzbfxUSBe4&t=40s', 'watch?v=Wn4g3jd9D8c&t=85s', 'watch?v=4aB51hMvLjQ&t=321s', 'watch?v=5kFaCaEXozU&t=9s', 'watch?v=waYfhPuSJ6A&t=13s', 'shorts/pArR_O5q8nA', 'shorts/ofys5u9d6dg', 'shorts/zAKTSYt9hwU', 'watch?v=wAI1tNwWLdo&t=52s', 'watch?v=AY4UO54mvi0&t=3s']], // 隠の劫火
-  ['song-3274369', ['watch?v=kSqdRK43uAA', 'watch?v=5kFaCaEXozU&t=75s', 'shorts/r149nmE2Xq8', 'shorts/VLznbIdmbLk', 'shorts/KmM5DKbEXpA', 'watch?v=EIWO1oCSVyw&t=88s', 'watch?v=wAI1tNwWLdo&t=8s']], // 旅する星
-  ['song-3274372', ['watch?v=kSqdRK43uAA&t=73s', 'watch?v=waYfhPuSJ6A&t=78s', 'watch?v=5kFaCaEXozU&t=140s', 'watch?v=Wn4g3jd9D8c&t=173s', 'shorts/LbQhX58ZRlY', 'shorts/b3lFrZ1UFpw', 'watch?v=wAI1tNwWLdo&t=91s', 'watch?v=AY4UO54mvi0&t=23s']], // 天つ空
-  ['song-3274374', ['watch?v=Wn4g3jd9D8c&t=4s', 'watch?v=5kFaCaEXozU&t=196s', 'watch?v=4aB51hMvLjQ&t=9s', 'watch?v=JsJOw_soyIc&t=100s', 'shorts/CbEvsU_JBeI', 'watch?v=EFt4kBxZG08&t=153s', 'watch?v=AY4UO54mvi0&t=11s']], // 謎と鍵
-  ['song-3274378', ['watch?v=GPpaOjy1iOk&t=128s', 'watch?v=EFt4kBxZG08&t=369s', 'watch?v=5kFaCaEXozU&t=235s', 'shorts/xDJDjGY2SNQ', 'shorts/_x56T85iDwg']], // 愛する虹へ
-  ['song-3274380', ['watch?v=4vzbfxUSBe4&t=183s', 'watch?v=GPpaOjy1iOk&t=70s', 'watch?v=Qe2ODNyQZAI&t=246s', 'watch?v=EFt4kBxZG08&t=314s', 'watch?v=5kFaCaEXozU&t=287s', 'shorts/rsLnZ7l45rc', 'watch?v=AY4UO54mvi0&t=31s']], // 双生の丘
-  ['song-3274384', ['watch?v=waYfhPuSJ6A&t=148s', 'watch?v=Qe2ODNyQZAI&t=303s', 'watch?v=5kFaCaEXozU&t=338s', 'watch?v=kSqdRK43uAA&t=205s', 'watch?v=4aB51hMvLjQ&t=48s', 'shorts/UN_bwkY9zfQ', 'shorts/BLLqrjWdlMY', 'shorts/Luoohrc-fUI', 'watch?v=wAI1tNwWLdo&t=21s']], // 片道の約束
-  ['song-3274386', ['watch?v=4aB51hMvLjQ&t=254s', 'shorts/RMqnrqUD__s', 'watch?v=pij0V_a5iM8&t=5s', 'watch?v=5kFaCaEXozU&t=411s', 'watch?v=GPpaOjy1iOk&t=14s', 'watch?v=EIWO1oCSVyw&t=327s', 'shorts/K3HEjgfPVSw', 'watch?v=Wn4g3jd9D8c&t=222s', 'watch?v=wAI1tNwWLdo&t=151s', 'watch?v=1E3rDNkeyp0&t=80s', 'shorts/0w9ja5u-IoM', 'watch?v=AY4UO54mvi0&t=43s']], // 青の予感
-  ['song-3274387', ['shorts/5r6FTxjSjto', 'watch?v=Ab7QY5eBeac&t=395s', 'shorts/ZyNxuN72Bq0']], // それでもぼくらは種をまく
-  ['song-1804387', ['watch?v=EFt4kBxZG08&t=192s', 'watch?v=qoa8PuHwq80&t=9s']], // 凍りの盟約
-  ['song-1804431', ['watch?v=qoa8PuHwq80&t=44s', 'shorts/ecMsd6cFQ94', 'watch?v=Ab7QY5eBeac&t=9s']], // 蕾
-  ['song-1804432', ['watch?v=kSqdRK43uAA&t=277s', 'watch?v=qoa8PuHwq80&t=92s', 'shorts/GFgNHCwjzuk', 'watch?v=Ab7QY5eBeac&t=111s', 'watch?v=wAI1tNwWLdo&t=34s']], // 澪標
-  ['song-1804436', ['watch?v=zZ5UqNQzx_g&t=246s', 'watch?v=qoa8PuHwq80&t=160s', 'watch?v=kSqdRK43uAA&t=148s', 'watch?v=Ab7QY5eBeac&t=56s']], // 輪廻の根
-  ['song-1804437', ['watch?v=EFt4kBxZG08&t=62s', 'watch?v=qoa8PuHwq80&t=218s', 'watch?v=wAI1tNwWLdo&t=75s']], // 幸せな羊達
-  ['song-1804439', ['watch?v=8IizuZh-JO8&t=131s', 'watch?v=Ab7QY5eBeac&t=331s', 'watch?v=qoa8PuHwq80&t=271s', 'watch?v=EFt4kBxZG08&t=260s', 'shorts/2smOU2OrLDM', 'watch?v=EIWO1oCSVyw&t=33s', 'watch?v=wAI1tNwWLdo&t=212s', 'watch?v=JsJOw_soyIc&t=6s']], // 無垢なる獣
-  ['song-1804440', ['watch?v=Ab7QY5eBeac&t=220s', 'watch?v=qoa8PuHwq80&t=329s']], // 薔薇の靴
-  ['song-1804442', ['watch?v=kSqdRK43uAA&t=379s', 'watch?v=qoa8PuHwq80&t=382s', 'watch?v=4aB51hMvLjQ&t=391s']], // 朝のために
+  ['song-3274365', ['shorts/pArR_O5q8nA', 'shorts/zAKTSYt9hwU', 'watch?v=4vzbfxUSBe4&t=40s', 'watch?v=Wn4g3jd9D8c&t=85s', 'watch?v=4aB51hMvLjQ&t=321s', 'watch?v=5kFaCaEXozU&t=9s', 'watch?v=waYfhPuSJ6A&t=13s', 'watch?v=wAI1tNwWLdo&t=52s', 'watch?v=AY4UO54mvi0&t=3s', 'watch?v=Jqbdb3MALZw', 'shorts/ofys5u9d6dg']], // 隠の劫火
+  ['song-3274369', ['shorts/r149nmE2Xq8', 'shorts/VLznbIdmbLk', 'watch?v=kSqdRK43uAA', 'watch?v=5kFaCaEXozU&t=75s', 'watch?v=EIWO1oCSVyw&t=88s', 'watch?v=wAI1tNwWLdo&t=8s', 'watch?v=Jqbdb3MALZw&t=45s', 'shorts/KmM5DKbEXpA']], // 旅する星
+  ['song-3274372', ['shorts/b3lFrZ1UFpw', 'watch?v=kSqdRK43uAA&t=73s', 'watch?v=waYfhPuSJ6A&t=78s', 'watch?v=5kFaCaEXozU&t=140s', 'watch?v=Wn4g3jd9D8c&t=173s', 'watch?v=wAI1tNwWLdo&t=91s', 'watch?v=AY4UO54mvi0&t=23s', 'watch?v=Jqbdb3MALZw&t=76s', 'shorts/LbQhX58ZRlY']], // 天つ空
+  ['song-3274374', ['watch?v=Wn4g3jd9D8c&t=4s', 'watch?v=5kFaCaEXozU&t=196s', 'watch?v=4aB51hMvLjQ&t=9s', 'watch?v=JsJOw_soyIc&t=100s', 'watch?v=EFt4kBxZG08&t=153s', 'watch?v=AY4UO54mvi0&t=11s', 'watch?v=Jqbdb3MALZw&t=95s', 'shorts/CbEvsU_JBeI']], // 謎と鍵
+  ['song-3274378', ['shorts/_x56T85iDwg', 'watch?v=GPpaOjy1iOk&t=128s', 'watch?v=EFt4kBxZG08&t=369s', 'watch?v=5kFaCaEXozU&t=235s', 'watch?v=Jqbdb3MALZw&t=133s', 'shorts/xDJDjGY2SNQ']], // 愛する虹へ
+  ['song-3274380', ['watch?v=4vzbfxUSBe4&t=183s', 'watch?v=GPpaOjy1iOk&t=70s', 'watch?v=Qe2ODNyQZAI&t=246s', 'watch?v=EFt4kBxZG08&t=314s', 'watch?v=5kFaCaEXozU&t=287s', 'watch?v=AY4UO54mvi0&t=31s', 'watch?v=Jqbdb3MALZw&t=180s', 'shorts/rsLnZ7l45rc']], // 双生の丘
+  ['song-3274384', ['shorts/UN_bwkY9zfQ', 'shorts/BLLqrjWdlMY', 'watch?v=waYfhPuSJ6A&t=148s', 'watch?v=oVEcPHsmNCc&t=2710s', 'watch?v=Qe2ODNyQZAI&t=303s', 'watch?v=5kFaCaEXozU&t=338s', 'watch?v=kSqdRK43uAA&t=205s', 'watch?v=4aB51hMvLjQ&t=48s', 'watch?v=wAI1tNwWLdo&t=21s', 'watch?v=Jqbdb3MALZw&t=207s', 'shorts/Luoohrc-fUI']], // 片道の約束
+  ['song-3274386', ['shorts/RMqnrqUD__s', 'shorts/K3HEjgfPVSw', 'watch?v=oVEcPHsmNCc&t=940s', 'watch?v=4aB51hMvLjQ&t=254s', 'watch?v=pij0V_a5iM8&t=5s', 'watch?v=5kFaCaEXozU&t=411s', 'watch?v=GPpaOjy1iOk&t=14s', 'watch?v=EIWO1oCSVyw&t=327s', 'watch?v=Wn4g3jd9D8c&t=222s', 'watch?v=wAI1tNwWLdo&t=151s', 'watch?v=1E3rDNkeyp0&t=80s', 'watch?v=AY4UO54mvi0&t=43s', 'watch?v=Jqbdb3MALZw&t=255s', 'shorts/0w9ja5u-IoM']], // 青の予感
+  ['song-3274387', ['shorts/5r6FTxjSjto', 'watch?v=oVEcPHsmNCc&t=1443s', 'watch?v=Ab7QY5eBeac&t=395s', 'watch?v=Jqbdb3MALZw&t=282s', 'shorts/ZyNxuN72Bq0']], // それでもぼくらは種をまく
+  ['song-1804387', ['watch?v=EFt4kBxZG08&t=192s', 'watch?v=qoa8PuHwq80&t=9s', 'watch?v=KJL8EHZ5muQ']], // 凍りの盟約
+  ['song-1804431', ['shorts/ecMsd6cFQ94', 'watch?v=qoa8PuHwq80&t=44s', 'watch?v=Ab7QY5eBeac&t=9s', 'watch?v=KJL8EHZ5muQ&t=48s']], // 蕾
+  ['song-1804432', ['shorts/GFgNHCwjzuk', 'watch?v=kSqdRK43uAA&t=277s', 'watch?v=qoa8PuHwq80&t=92s', 'watch?v=Ab7QY5eBeac&t=111s', 'watch?v=wAI1tNwWLdo&t=34s', 'watch?v=KJL8EHZ5muQ&t=81s']], // 澪標
+  ['song-1804436', ['watch?v=zZ5UqNQzx_g&t=246s', 'watch?v=qoa8PuHwq80&t=160s', 'watch?v=kSqdRK43uAA&t=148s', 'watch?v=Ab7QY5eBeac&t=56s', 'watch?v=KJL8EHZ5muQ&t=129s']], // 輪廻の根
+  ['song-1804437', ['watch?v=EFt4kBxZG08&t=62s', 'watch?v=qoa8PuHwq80&t=218s', 'watch?v=wAI1tNwWLdo&t=75s', 'watch?v=KJL8EHZ5muQ&t=191s']], // 幸せな羊達
+  ['song-1804439', ['shorts/2smOU2OrLDM', 'watch?v=8IizuZh-JO8&t=131s', 'watch?v=Ab7QY5eBeac&t=331s', 'watch?v=qoa8PuHwq80&t=271s', 'watch?v=EFt4kBxZG08&t=260s', 'watch?v=EIWO1oCSVyw&t=33s', 'watch?v=wAI1tNwWLdo&t=212s', 'watch?v=JsJOw_soyIc&t=6s', 'watch?v=KJL8EHZ5muQ&t=241s']], // 無垢なる獣
+  ['song-1804440', ['watch?v=Ab7QY5eBeac&t=220s', 'watch?v=qoa8PuHwq80&t=329s', 'watch?v=KJL8EHZ5muQ&t=290s']], // 薔薇の靴
+  ['song-1804442', ['watch?v=kSqdRK43uAA&t=379s', 'watch?v=qoa8PuHwq80&t=382s', 'watch?v=4aB51hMvLjQ&t=391s', 'watch?v=KJL8EHZ5muQ&t=333s']], // 朝のために
   ['song-2310402', ['watch?v=xWD6NoC1SxI']], // 凍みる永遠
-  ['song-2310409', ['watch?v=-a9za8mLsXs&t=773s', 'shorts/000DNLRfv6E', 'watch?v=EIWO1oCSVyw&t=63s', 'watch?v=xWD6NoC1SxI&t=22s', 'shorts/i3jGC2CHzJM']], // 静熱
+  ['song-2310409', ['shorts/000DNLRfv6E', 'shorts/i3jGC2CHzJM', 'watch?v=-a9za8mLsXs&t=773s', 'watch?v=EIWO1oCSVyw&t=63s', 'watch?v=xWD6NoC1SxI&t=22s']], // 静熱
   ['song-2310411', ['shorts/o6ZE6Df4QMw', 'watch?v=xWD6NoC1SxI&t=47s']], // 天使の証明
   ['song-2310416', ['shorts/zqrasf6X68E', 'watch?v=xWD6NoC1SxI&t=64s']], // 他人探し
   ['song-2310417', ['watch?v=xWD6NoC1SxI&t=87s']], // 日々礼賛
   ['song-2310419', ['watch?v=zZ5UqNQzx_g', 'watch?v=xWD6NoC1SxI&t=112s']], // 魂逢い
   ['song-2310420', ['watch?v=xWD6NoC1SxI&t=131s']], // 燈の道標
-  ['song-2310421', ['watch?v=pij0V_a5iM8&t=62s', 'watch?v=xWD6NoC1SxI&t=151s', 'watch?v=LnGRlje_uTw&t=171s', 'shorts/XuKhuHnPimM']], // 幸わう國
+  ['song-2310421', ['shorts/XuKhuHnPimM', 'watch?v=pij0V_a5iM8&t=62s', 'watch?v=LnGRlje_uTw&t=171s', 'watch?v=xWD6NoC1SxI&t=151s']], // 幸わう國
   ['song-2213371', ['watch?v=-a9za8mLsXs&t=5s', 'watch?v=vRktLDNAi6s']], // 大きな嘘
   ['song-2213372', ['watch?v=4vzbfxUSBe4&t=243s', 'watch?v=1E3rDNkeyp0&t=40s', 'watch?v=vRktLDNAi6s&t=25s']], // 未だ見ぬ夢
-  ['song-2213374', ['watch?v=-a9za8mLsXs&t=489s', 'shorts/COgpyxGlbtE', 'watch?v=vRktLDNAi6s&t=43s']], // 猫と浪漫
+  ['song-2213374', ['shorts/COgpyxGlbtE', 'watch?v=-a9za8mLsXs&t=489s', 'watch?v=vRktLDNAi6s&t=43s']], // 猫と浪漫
   ['song-2213377', ['watch?v=-a9za8mLsXs&t=236s', 'watch?v=vRktLDNAi6s&t=67s']], // 風が知っている
   ['song-1690518', ['watch?v=C0WA3flLS0k&t=30s', 'watch?v=8IizuZh-JO8&t=13s']], // アウラ
   ['song-1690541', ['watch?v=C0WA3flLS0k&t=722s']], // 夢浮時
@@ -95,26 +96,33 @@ const approvedVideos = new Map([
   ['song-1824962', ['watch?v=C0WA3flLS0k&t=407s']], // 望郷
   ['song-1824965', ['watch?v=C0WA3flLS0k&t=1239s']], // 双龍
   ['song-1824966', ['watch?v=C0WA3flLS0k&t=1485s']], // 相剋
-  ['song-1116329', ['watch?v=pij0V_a5iM8&t=180s', 'watch?v=Qe2ODNyQZAI&t=378s', 'watch?v=Ab7QY5eBeac&t=157s', 'shorts/DlZntUGNZcM', 'shorts/pJ6ZfPzTz90']], // 誓い
-  ['song-1116395', ['watch?v=4aB51hMvLjQ&t=120s']], // 薄暮を往く
-  ['song-1116399', ['watch?v=EFt4kBxZG08&t=1s', 'watch?v=4aB51hMvLjQ&t=195s', 'shorts/d6njNkEMbfA']], // 継がれる想い
-  ['song-1116405', ['watch?v=Ab7QY5eBeac&t=297s']], // 限り在るもの
+  ['song-4942742', ['watch?v=yq-wFPLURY0']], // ミクマリノカミ
+  ['song-4943103', ['watch?v=yq-wFPLURY0&t=29s']], // Kifune
+  ['song-4950000', ['watch?v=yq-wFPLURY0&t=54s']], // あふひ
+  ['song-4950007', ['watch?v=yq-wFPLURY0&t=85s']], // 天つ神へ
+  ['song-4950022', ['watch?v=yq-wFPLURY0&t=126s']], // さくやひめ
+  ['song-4950049', ['watch?v=yq-wFPLURY0&t=153s']], // 鎮魂華
+  ['song-1116329', ['shorts/DlZntUGNZcM', 'shorts/pJ6ZfPzTz90', 'watch?v=pij0V_a5iM8&t=180s', 'watch?v=Qe2ODNyQZAI&t=378s', 'watch?v=Ab7QY5eBeac&t=157s', 'watch?v=y_VxWutXeuY']], // 誓い
+  ['song-1116391', ['watch?v=y_VxWutXeuY&t=17s']], // 十六夜
+  ['song-1116395', ['watch?v=4aB51hMvLjQ&t=120s', 'watch?v=y_VxWutXeuY&t=37s']], // 薄暮を往く
+  ['song-1116399', ['shorts/d6njNkEMbfA', 'watch?v=EFt4kBxZG08&t=1s', 'watch?v=4aB51hMvLjQ&t=195s', 'watch?v=y_VxWutXeuY&t=53s']], // 継がれる想い
+  ['song-1116405', ['watch?v=Ab7QY5eBeac&t=297s', 'watch?v=y_VxWutXeuY&t=70s']], // 限り在るもの
   ['song-garasu-no-rousha', ['watch?v=Wn4g3jd9D8c&t=275s', 'watch?v=JsJOw_soyIc&t=64s', 'watch?v=AY4UO54mvi0&t=71s']], // 硝子の籠舎
-  ['song-megumu-uta', ['watch?v=EIWO1oCSVyw&t=182s', 'shorts/HXiATxTcevw', 'watch?v=JsJOw_soyIc&t=32s', 'watch?v=AY4UO54mvi0&t=55s']], // 芽ぐむ歌
-  ['song-odoru-hakobune', ['watch?v=Wn4g3jd9D8c&t=439s', 'watch?v=wAI1tNwWLdo&t=269s', 'watch?v=AY4UO54mvi0&t=134s', 'watch?v=JsJOw_soyIc&t=200s', 'shorts/A8XJApOg8IM']], // 踊る箱舟
-  ['song-chinkon-no-chizu', ['watch?v=Wn4g3jd9D8c&t=346s', 'shorts/nmsG0aTVSfM', 'watch?v=AY4UO54mvi0&t=107s', 'watch?v=wAI1tNwWLdo&t=125s']], // 鎮魂の地図
-  ['song-hoshi-musubu-kotonoha', ['shorts/mktGnhQ_Cf0', 'watch?v=AY4UO54mvi0&t=179s', 'watch?v=JsJOw_soyIc&t=171s', 'watch?v=wAI1tNwWLdo&t=240s', 'watch?v=Wn4g3jd9D8c&t=411s', 'watch?v=EIWO1oCSVyw&t=119s']], // 星結ぶ言の葉
+  ['song-megumu-uta', ['shorts/HXiATxTcevw', 'watch?v=EIWO1oCSVyw&t=182s', 'watch?v=JsJOw_soyIc&t=32s', 'watch?v=AY4UO54mvi0&t=55s']], // 芽ぐむ歌
+  ['song-odoru-hakobune', ['shorts/A8XJApOg8IM', 'watch?v=oVEcPHsmNCc&t=562s', 'watch?v=Wn4g3jd9D8c&t=439s', 'watch?v=wAI1tNwWLdo&t=269s', 'watch?v=AY4UO54mvi0&t=134s', 'watch?v=JsJOw_soyIc&t=200s']], // 踊る箱舟
+  ['song-chinkon-no-chizu', ['shorts/nmsG0aTVSfM', 'watch?v=Wn4g3jd9D8c&t=346s', 'watch?v=AY4UO54mvi0&t=107s', 'watch?v=wAI1tNwWLdo&t=125s']], // 鎮魂の地図
+  ['song-hoshi-musubu-kotonoha', ['shorts/mktGnhQ_Cf0', 'watch?v=oVEcPHsmNCc&t=3386s', 'watch?v=AY4UO54mvi0&t=179s', 'watch?v=JsJOw_soyIc&t=171s', 'watch?v=wAI1tNwWLdo&t=240s', 'watch?v=Wn4g3jd9D8c&t=411s', 'watch?v=EIWO1oCSVyw&t=119s']], // 星結ぶ言の葉
   ['song-hikari-no-yadorigi', ['watch?v=wAI1tNwWLdo&t=180s']], // 光の宿り木
   ['song-souju-no-inori', ['watch?v=wAI1tNwWLdo&t=110s']], // 蒼樹の祈り
   ['song-hoshiwatari-no-uta', ['watch?v=JsJOw_soyIc&t=139s']], // 星渡りの歌
   ['song-utsurou-minori-no-naka-de', ['watch?v=EIWO1oCSVyw&t=144s', 'watch?v=AY4UO54mvi0&t=89s']], // 移ろう実りの中で
   ['song-chi-no-kioku', ['shorts/GMOQs95QVq4', 'watch?v=EIWO1oCSVyw&t=244s']], // 地の記憶
   ['song-kanjin-kanwa', ['shorts/Y1ibwDaFHeI']], // 閑人閑話
-  ['song-one-with-love', ['watch?v=zZ5UqNQzx_g&t=100s', 'shorts/5EKxeY28nQc', 'watch?v=bDSRfhUJFoM&t=178s', 'watch?v=LnGRlje_uTw', 'watch?v=c6xkaQDxQcs&t=12s', 'shorts/K2maTFA02x0']], // One with love
+  ['song-one-with-love', ['shorts/5EKxeY28nQc', 'shorts/K2maTFA02x0', 'watch?v=zZ5UqNQzx_g&t=100s', 'watch?v=bDSRfhUJFoM&t=178s', 'watch?v=LnGRlje_uTw', 'watch?v=c6xkaQDxQcs&t=12s']], // One with love
   ['song-all-need-tough-soul', ['watch?v=bDSRfhUJFoM&t=224s', 'watch?v=1E3rDNkeyp0&t=109s']], // All need tough soul
   ['song-cute-and-thrill', ['watch?v=Qe2ODNyQZAI&t=161s', 'watch?v=4vzbfxUSBe4&t=312s', 'watch?v=bDSRfhUJFoM&t=299s', 'watch?v=LnGRlje_uTw&t=132s', 'watch?v=c6xkaQDxQcs&t=56s', 'watch?v=XjkmnS7eAXo&t=57s']], // Cute and thrill
   ['song-dancing-of-grace', ['watch?v=Qe2ODNyQZAI&t=4s', 'watch?v=bDSRfhUJFoM', 'watch?v=zZ5UqNQzx_g&t=179s', 'watch?v=LnGRlje_uTw&t=44s']], // Dancing of grace
-  ['song-floating-in-sunlit-haze', ['watch?v=bDSRfhUJFoM&t=343s', 'watch?v=8IizuZh-JO8&t=59s', 'shorts/a8d00ArCTvE', 'watch?v=LnGRlje_uTw&t=104s', 'watch?v=XjkmnS7eAXo&t=78s']], // Floating in sunlit haze
+  ['song-floating-in-sunlit-haze', ['shorts/a8d00ArCTvE', 'watch?v=bDSRfhUJFoM&t=343s', 'watch?v=8IizuZh-JO8&t=59s', 'watch?v=LnGRlje_uTw&t=104s', 'watch?v=XjkmnS7eAXo&t=78s']], // Floating in sunlit haze
   ['song-bask-in-radiant-dawn', ['watch?v=Qe2ODNyQZAI&t=81s', 'watch?v=LnGRlje_uTw&t=207s', 'watch?v=c6xkaQDxQcs&t=94s', 'watch?v=bDSRfhUJFoM&t=137s', 'watch?v=zZ5UqNQzx_g&t=59s']], // Bask in radiant dawn
   ['song-walk-on-lonely-forest', ['watch?v=bDSRfhUJFoM&t=71s', 'watch?v=1E3rDNkeyp0']] // Walk on lonely forest
 ]);

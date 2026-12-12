@@ -113,7 +113,8 @@ export function songTags(song) {
 // 聴ける場所がまだない曲は、ライブに出会える總水とおまオフィシャル オンラインショップのトップへ案内する。
 export const LIVE_SHOP = { url: 'https://pienipisara2.thebase.in/', name: '總水とおまオフィシャル オンラインショップ「PieniPisara」' };
 export const isReleased = (song) => Boolean(song?.url);
-// 「聴く」の案内：公式YouTubeで聴ける曲は、いちばん長く聴ける動画を先に（songs.json の videos は、聴ける長さの長い順）。
+// 「聴く」の案内：公式YouTubeで聴ける曲は、songs.json の videos の先頭の動画を先に（videos は、ライブ映像のショート → ライブ映像の動画 →
+// CDのダイジェスト → そのほかのショートの順。同じ種類の中では聴ける長さの長い順）。
 // 配信中の曲は公式配信を添える。動画も配信もない曲はライブ。
 export function listenLinks(song) {
   const videos = Array.isArray(song?.videos) ? song.videos : [];
@@ -150,7 +151,7 @@ export function topBackdrop(random = Math.random) {
   const { id, title } = TOP_VIDEOS[Math.min(TOP_VIDEOS.length - 1, Math.floor(random() * TOP_VIDEOS.length))];
   return { id, start: 0, portrait: false, title, url: `https://www.youtube.com/watch?v=${id}` };
 }
-// 結果画面の背景：「YouTubeで聴く」で案内している動画（いちばん長く聴ける動画）。動画がない曲は null。
+// 結果画面の背景：「YouTubeで聴く」で案内している動画（videos の先頭。ライブ映像のショートがあればそれ）。動画がない曲は null。
 export function songBackdrop(song) {
   const videos = Array.isArray(song?.videos) ? song.videos : [];
   const linked = listenLinks(song).find(link => link.video)?.video;
