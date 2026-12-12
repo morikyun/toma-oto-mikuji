@@ -19,7 +19,7 @@ test('the top page uses only the eight official videos chosen by the operator', 
 });
 
 test('results use the video they lead to, and songs without a video get no background', () => {
-  assert.deepEqual(songBackdrop(byTitle('隠の劫火')), { id: 'Wn4g3jd9D8c', start: 85, portrait: false, title: byTitle('隠の劫火').videos[0].title, url: 'https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=85s' });
+  assert.deepEqual(songBackdrop(byTitle('隠の劫火')), { id: '4vzbfxUSBe4', start: 40, portrait: false, title: byTitle('隠の劫火').videos[0].title, url: 'https://www.youtube.com/watch?v=4vzbfxUSBe4&t=40s' });
   assert.deepEqual({ ...songBackdrop(byTitle('硝子の籠舎')), title: '' }, { id: 'Wn4g3jd9D8c', start: 275, portrait: false, title: '', url: 'https://www.youtube.com/watch?v=Wn4g3jd9D8c&t=275s' });
   assert.deepEqual(songBackdrop(byTitle('他人探し')), { id: 'zqrasf6X68E', start: 0, portrait: true, title: byTitle('他人探し').videos[0].title, url: 'https://www.youtube.com/shorts/zqrasf6X68E' });
   assert.deepEqual({ ...songBackdrop(byTitle('幸わう國')), title: '' }, { id: 'pij0V_a5iM8', start: 62, portrait: false, title: '', url: 'https://www.youtube.com/watch?v=pij0V_a5iM8&t=62s' });
