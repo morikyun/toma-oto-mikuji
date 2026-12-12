@@ -122,6 +122,12 @@ export function listenLinks(song) {
   if (videos.length) return [{ type: 'youtube', url: videos[0].url, video: videos[0] }, ...official];
   return official.length ? official : [{ type: 'live', url: LIVE_SHOP.url }];
 }
+// 曲の一覧のリンク：配信中の曲は公式配信の「聴く」を先に。公式YouTubeで聴ける曲は「YouTube」も並べる（行き先は結果画面の
+// 「YouTubeで聴く」と同じ動画）。配信も動画もない曲はライブ。
+export function catalogLinks(song) {
+  const links = listenLinks(song);
+  return [...links.filter(link => link.type === 'official'), ...links.filter(link => link.type !== 'official')];
+}
 // 背景の映像：總水とおまさんの公式YouTubeの動画を、プライバシー強化モードで音を消して流す。
 export const EMBED_ORIGIN = 'https://www.youtube-nocookie.com';
 // トップページの背景（運営者が選んだライブのダイジェスト・バックステージ動画）。開くたびに1本を選ぶ。
@@ -173,4 +179,11 @@ export function makeShareURL(base, songId, theme, keyword = null) {
   url.hash = new URLSearchParams(params).toString();
   url.search = '';
   return url.href;
+}
+// 曲の一覧から開く、曲のページのアドレス（# のあと）。見出しにした歌詞のことばの番号を添える。
+// 音みくじの結果・共有リンク（#song=…）とは分けて、#detail=曲のID にする。
+export function songPageHash(songId, keyword = null) {
+  const params = { detail: songId };
+  if (Number.isInteger(keyword) && keyword >= 0) params.kw = String(keyword);
+  return new URLSearchParams(params).toString();
 }

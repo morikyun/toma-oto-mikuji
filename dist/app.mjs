@@ -1,4 +1,4 @@
-import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, drawSong, songTheme, songTags, makeShareURL, LIVE_SHOP, isReleased, listenLinks, EMBED_ORIGIN, topBackdrop, songBackdrop, embedURL } from './engine.mjs';
+import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, drawSong, songTheme, songTags, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks, EMBED_ORIGIN, topBackdrop, songBackdrop, embedURL } from './engine.mjs';
 import { icon, arrow, machine, talisman, moonPhases } from './art.mjs';
 import { renderNotebook } from './notebook.mjs';
 
@@ -12,7 +12,14 @@ const storage = {
 };
 const STORE_KEY = 'toma-oto-session-v1';
 let songs = [];
-let state = { view: 'home', step: 0, answers: emptyAnswers(), resultId: null, theme: null, shared: false, kw: null };
+// view が 'song' のときは、曲の一覧から開いた曲のページ。page に { id: 曲, kw: 見出しのことばの番号, from: 開く前の画面 } を持ち、
+// 音みくじの答えや結果（resultId・theme・kw）はそのまま残す（ブラウザーの「戻る」で、開く前の画面にもどれるように）。
+let state = { view: 'home', step: 0, answers: emptyAnswers(), resultId: null, theme: null, shared: false, kw: null, page: null };
+const PAGE_FROM = ['home', 'quiz', 'draw', 'result'];
+// いまアドレスに出している # のあと。「戻る」「進む」で同じ移動を二度扱わないために使う。
+let renderedHash = null;
+// 曲の一覧の検索語・テーマと、一覧から最後に開いた曲（一覧へもどったとき、その曲の位置から見せる）。
+let catalogView = { query: '', filter: 'all', song: null };
 let soundOn = storage.get('toma-oto-sound') === 'on';
 // 背景の映像は、動きを減らす設定・データ節約の設定がなければ最初からオン。選んだ設定は次回も使う。
 const VIDEO_KEY = 'toma-oto-video';
@@ -30,7 +37,11 @@ let focusBeforeModal;
 
 function save() { storage.set(STORE_KEY, JSON.stringify(state), true); }
 function isReducedMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-function setHash(value = '') { history.replaceState(null, '', `${location.pathname}${location.search}${value ? `#${value}` : ''}`); }
+// アドレスの # のあとを書き換える（履歴は増やさない）。「戻ったら一覧を開く」印（history.state）は残す。
+function setHash(value = '') {
+  renderedHash = value;
+  history.replaceState(history.state, '', `${location.pathname}${location.search}${value ? `#${value}` : ''}`);
+}
 function focusHeading() { const heading = main.querySelector('h1'); heading?.setAttribute('tabindex', '-1'); heading?.focus({ preventScroll: true }); }
 function showView(markup, focus = true) {
   main.innerHTML = markup;
@@ -59,10 +70,19 @@ function updateVideoButton() {
   button.setAttribute('aria-label', `背景の映像を${videoOn ? 'オフ' : 'オン'}にする`);
   button.querySelector('.sound-label').textContent = `映像 ${videoOn ? 'ON' : 'OFF'}`;
 }
-// 結果画面は曲の動画、それ以外の画面はトップの動画。オフのときはYouTubeを読み込まない。
+// 結果画面と曲のページは曲の動画、それ以外の画面はトップの動画。オフのときはYouTubeを読み込まない。
 function syncBackdrop() {
-  const song = state.view === 'result' ? songs.find(s => s.id === state.resultId) : null;
-  setBackdrop(state.view === 'result' ? songBackdrop(song) : homeBackdrop);
+  const songView = state.view === 'result' || state.view === 'song';
+  setBackdrop(songView ? songBackdrop(shownSong()?.song) : homeBackdrop);
+}
+// いま画面に出している曲：曲のページの曲か、音みくじの結果の曲。
+function shownSong() {
+  if (state.view === 'song') {
+    const song = songs.find(s => s.id === state.page?.id);
+    return song ? { song, theme: songTheme(song), kw: state.page.kw, page: true } : null;
+  }
+  const song = songs.find(s => s.id === state.resultId);
+  return song ? { song, theme: state.theme, kw: state.kw, page: false } : null;
 }
 function setBackdrop(video) {
   const layer = $('#backdrop');
@@ -136,7 +156,7 @@ function stopSpin() {
 function startQuiz() {
   stopSpin();
   setHash();
-  state = { view: 'quiz', step: 0, answers: emptyAnswers(), resultId: null, theme: null, shared: false, kw: null };
+  state = { view: 'quiz', step: 0, answers: emptyAnswers(), resultId: null, theme: null, shared: false, kw: null, page: null };
   renderQuiz();
 }
 function renderHome(focus = true) {
@@ -234,6 +254,11 @@ function listenMarkup(song) {
   const primary = main.type === 'youtube' ? `<div class="listen-youtube">${button}<span class="like-bubble">いいねで、とおまさんを応援</span></div>` : button;
   return `${primary}<p class="listen-note">${note}</p>${official ? externalLink(official.url, 'button-secondary result-sublink', '公式配信で聴く', `${song.title}の収録作品を公式配信で聴く`) : ''}`;
 }
+// 見出しにする歌詞のことばの番号。決まっていなければ、曲のキーワードから1つを選ぶ。
+function keywordIndex(song, kw) {
+  const words = Array.isArray(song.keywords) ? song.keywords : [];
+  return Number.isInteger(kw) && kw >= 0 && kw < words.length ? kw : words.length ? Math.floor(Math.random() * words.length) : null;
+}
 function renderResult() {
   const song = songs.find(s => s.id === state.resultId);
   if (!song) return renderHome();
@@ -241,28 +266,54 @@ function renderResult() {
   const themeKey = THEMES[state.theme] && song.themes[state.theme] > 0 ? state.theme : songTheme(song, state.answers);
   state.theme = themeKey;
   const theme = THEMES[themeKey];
-  const words = Array.isArray(song.keywords) ? song.keywords : [];
-  if (!(Number.isInteger(state.kw) && state.kw >= 0 && state.kw < words.length)) state.kw = words.length ? Math.floor(Math.random() * words.length) : null;
-  const pickWord = state.kw === null ? '' : words[state.kw];
-  const resultHeading = pickWord
-    ? `<h1 class="result-word"><span class="word-source">「${escape(song.title)}」の歌詞から</span><span class="word-line"><span class="word-quote">「</span>${escape(pickWord)}<span class="word-quote">」</span></span></h1><button class="word-jump" data-action="jump-keyword">このことばの解説へ <span aria-hidden="true">↓</span></button>`
-    : `<h1>${theme.phrase}</h1>`;
-  const deepSection = `<section class="song-deep" aria-labelledby="song-deep-heading"><span class="eyebrow">MORE ABOUT THIS SONG</span><h2 id="song-deep-heading">この曲を、もう少し深く。</h2><div class="song-deep-body" id="song-deep-body" aria-live="polite"><p class="song-deep-status">解説を読み込んでいます…</p></div></section>`;
+  state.kw = keywordIndex(song, state.kw);
   const shareURL = makeShareURL(location.href, song.id, themeKey, state.kw);
   setHash(new URL(shareURL).hash.slice(1));
-  document.title = `${song.title} — とおまの音みくじ`;
   const desire = QUESTIONS[1].options.find(o => o.id === state.answers[1]);
   const keyword = QUESTIONS[3].options.find(o => o.id === state.answers[3]);
   const chosen = [desire?.label, keyword?.label].filter(Boolean);
   const reason = chosen.length
     ? `${chosen.map(t => `「${t}」`).join('、')}。選んだ気持ちを手がかりに、${theme.label}というテーマで出会った一曲です。`
     : `${theme.label}というテーマから、今日の一曲をお届けします。`;
-  showView(`<section class="result-screen view-enter"><div class="result-top">${resultHeading}${moonPhases()}</div><div class="result-content">${talisman(theme, String(songs.indexOf(song) + 1).padStart(2, '0'))}<div class="song-copy"><p class="song-overline">${state.shared ? 'この音みくじで出会った一曲' : '今日、あなたに届いた一曲'}</p><h2 class="result-title">${escape(song.title)}</h2><p class="song-artist">${escape(song.artist)}</p><p class="song-album">${song.project !== song.artist ? `${escape(song.project)}<br>` : ''}${albumLine(song)}</p><div class="song-tags">${songTags(song).map(key => `<span>${THEMES[key].label}</span>`).join('')}</div><p class="song-description">${escape(song.description)}</p>${listenMarkup(song)}${state.shared ? `<p class="shared-note">あなたの気分でも、一曲を探してみませんか。</p><button class="button-secondary shared-start" data-action="start">私の一曲を探す ${arrow}</button>` : `<div class="result-reason"><p class="reason-label">この曲と出会った理由</p><p>${escape(reason)}</p></div>`}</div></div><div class="result-actions">${!state.shared ? '<button class="button-secondary" data-action="redraw"><span aria-hidden="true">↻</span> もう一曲、出会う</button>' : ''}<button class="button-secondary" data-action="share">${icon('spark')} 結果をシェア</button></div><div class="result-restart"><button class="text-button" data-action="start">${arrow}気分を変えて、はじめから</button></div>${deepSection}</section>${renderNotebook()}`);
+  renderSongScreen(song, themeKey, state.kw, state.shared ? 'shared' : 'result', reason);
+}
+// 曲の一覧から開く、曲のページ。テーマは曲のいちばん強いテーマにする。
+function renderSongPage() {
+  const song = songs.find(s => s.id === state.page?.id);
+  if (!song) return renderHome();
+  state.view = 'song';
+  state.page.kw = keywordIndex(song, state.page.kw);
+  setHash(songPageHash(song.id, state.page.kw));
+  renderSongScreen(song, songTheme(song), state.page.kw, 'page');
+}
+// 結果画面と曲のページの共通の作り。mode は result（音みくじの結果）・shared（共有リンクで開いた結果）・page（曲のページ）。
+// 曲のページは音みくじを引いていないので、「出会った理由」「もう一曲、出会う」「気分を変えて、はじめから」の代わりに、
+// 音みくじへの誘いと、一覧へもどるボタンを置く。
+function renderSongScreen(song, themeKey, kw, mode, reason = '') {
+  const theme = THEMES[themeKey];
+  const page = mode === 'page';
+  const words = Array.isArray(song.keywords) ? song.keywords : [];
+  const pickWord = kw === null ? '' : words[kw];
+  const resultHeading = pickWord
+    ? `<h1 class="result-word"><span class="word-source">「${escape(song.title)}」の歌詞から</span><span class="word-line"><span class="word-quote">「</span>${escape(pickWord)}<span class="word-quote">」</span></span></h1><button class="word-jump" data-action="jump-keyword">このことばの解説へ <span aria-hidden="true">↓</span></button>`
+    : `<h1>${theme.phrase}</h1>`;
+  const deepSection = `<section class="song-deep" aria-labelledby="song-deep-heading"><span class="eyebrow">MORE ABOUT THIS SONG</span><h2 id="song-deep-heading">この曲を、もう少し深く。</h2><div class="song-deep-body" id="song-deep-body" aria-live="polite"><p class="song-deep-status">解説を読み込んでいます…</p></div></section>`;
+  document.title = `${song.title} — とおまの音みくじ`;
+  const overline = { result: '今日、あなたに届いた一曲', shared: 'この音みくじで出会った一曲', page: '曲の一覧から選んだ一曲' }[mode];
+  const closing = {
+    result: `<div class="result-reason"><p class="reason-label">この曲と出会った理由</p><p>${escape(reason)}</p></div>`,
+    shared: `<p class="shared-note">あなたの気分でも、一曲を探してみませんか。</p><button class="button-secondary shared-start" data-action="start">私の一曲を探す ${arrow}</button>`,
+    page: `<p class="shared-note">今の気分から、音みくじで一曲を探してみませんか。</p><button class="button-secondary shared-start" data-action="start">今日の一曲を探す ${arrow}</button>`
+  }[mode];
+  const back = page ? `<button class="text-button song-page-back" data-action="back-to-list">${arrow}曲の一覧へもどる</button>` : '';
+  const redraw = mode === 'result' ? '<button class="button-secondary" data-action="redraw"><span aria-hidden="true">↻</span> もう一曲、出会う</button>' : '';
+  const restart = page ? '' : `<div class="result-restart"><button class="text-button" data-action="start">${arrow}気分を変えて、はじめから</button></div>`;
+  showView(`<section class="result-screen${page ? ' song-page' : ''} view-enter">${back}<div class="result-top">${resultHeading}${moonPhases()}</div><div class="result-content">${talisman(theme, String(songs.indexOf(song) + 1).padStart(2, '0'))}<div class="song-copy"><p class="song-overline">${overline}</p><h2 class="result-title">${escape(song.title)}</h2><p class="song-artist">${escape(song.artist)}</p><p class="song-album">${song.project !== song.artist ? `${escape(song.project)}<br>` : ''}${albumLine(song)}</p><div class="song-tags">${songTags(song).map(key => `<span>${THEMES[key].label}</span>`).join('')}</div><p class="song-description">${escape(song.description)}</p>${listenMarkup(song)}${closing}</div></div><div class="result-actions">${redraw}<button class="button-secondary" data-action="share">${icon('spark')} ${page ? 'この曲をシェア' : '結果をシェア'}</button></div>${restart}${deepSection}</section>${renderNotebook()}`);
   void loadSongNotes(song);
 }
 
 const notesCache = new Map();
-function renderSongNotes(song, notes) {
+function renderSongNotes(song, notes, kw) {
   const keywords = notes.keywords || [];
   const overview = notes.overview || [];
   const toma = notes.toma || [];
@@ -272,7 +323,7 @@ function renderSongNotes(song, notes) {
   const meta = (item) => `<span class="deep-meta">${escape(String(item.date || '').replaceAll('-', '.'))} · ${escape(item.kind)}</span>`;
   const source = (item) => item.url ? `<a href="${safeURL(item.url)}" target="_blank" rel="noopener noreferrer">${escape(item.title)} <span aria-hidden="true">↗</span></a>` : `<span>${escape(item.title)}</span>`;
   const summary = (en, title, count) => `<summary><span class="deep-summary-en">${en}</span><span class="deep-summary-title">${title}</span>${count ? `<span class="deep-count">${count}件</span>` : ''}</summary>`;
-  const keyword = (k, i) => `<div id="kw-note-${i}" class="${i === state.kw ? 'is-picked' : ''}"><dt>「${escape(k.word)}」${i === state.kw ? '<span class="picked-badge">今回のことば</span>' : ''}</dt><dd>${escape(k.text)}</dd></div>`;
+  const keyword = (k, i) => `<div id="kw-note-${i}" class="${i === kw ? 'is-picked' : ''}"><dt>「${escape(k.word)}」${i === kw ? '<span class="picked-badge">今回のことば</span>' : ''}</dt><dd>${escape(k.text)}</dd></div>`;
   let markup = '';
   if (notes.headline || overview.length || keywords.length) markup += `<details class="deep-item" open>${summary('LYRICS NOTE', '歌詞の解説')}<div class="deep-content">
     ${notes.headline ? `<p class="deep-lead">${escape(notes.headline)}</p>` : ''}${overview.map(p => `<p>${escape(p)}</p>`).join('')}
@@ -296,14 +347,15 @@ async function loadSongNotes(song) {
       notesCache.set(song.id, notes);
     }
     const body = $('#song-deep-body');
-    if (body && state.view === 'result' && state.resultId === song.id) body.innerHTML = renderSongNotes(song, notes);
+    const shown = shownSong();
+    if (body && (state.view === 'result' || state.view === 'song') && shown?.song.id === song.id) body.innerHTML = renderSongNotes(song, notes, shown.kw);
   } catch {
     const body = $('#song-deep-body');
-    if (body && state.resultId === song.id) body.innerHTML = '<p class="song-deep-status">解説を読み込めませんでした。時間をおいて、もう一度お試しください。</p>';
+    if (body && shownSong()?.song.id === song.id) body.innerHTML = '<p class="song-deep-status">解説を読み込めませんでした。時間をおいて、もう一度お試しください。</p>';
   }
 }
 function jumpToKeyword() {
-  const target = document.getElementById(`kw-note-${state.kw}`) || $('.song-deep');
+  const target = document.getElementById(`kw-note-${shownSong()?.kw}`) || $('.song-deep');
   if (!target) return;
   target.closest('details')?.setAttribute('open', '');
   target.setAttribute('tabindex', '-1');
@@ -316,36 +368,69 @@ function openModal(content) {
   if (!modal.open) modal.showModal();
 }
 function closeModal() { if (modal.open) modal.close(); }
+// 画面を移るときにモーダルを閉じる。開く前の場所へはフォーカスを戻さない（移った先の見出しへ）。
+function dismissModal() { focusBeforeModal = null; closeModal(); }
 function showAbout() {
   openModal(`<span class="eyebrow">ABOUT THIS LITTLE JOURNEY</span><h2 class="modal-heading" id="modal-title">音との出会いに、<br>少しの偶然を。</h2><div class="modal-prose"><p>いつも聴いている曲にも、まだ知らない曲にも。<br>今のあなたの気持ちから、とおまさんの音楽に出会うための、小さな音みくじです。</p><div class="about-how"><span>心にたずねる<small>5つの問いに答える</small></span><span>光をまわす<small>ひと粒の偶然を楽しむ</small></span><span>音に出会う<small>配信や動画で聴く</small></span></div><p>公式歌詞や作品紹介、ご本人の楽曲解説を手がかりに、それぞれの曲のテーマを読み解きました。回答に近い曲の中から、ひとつの音を選びます。「もう一曲」で、新しい出会いも楽しめます。</p><p>イシュタールの「誓い」「Connect a New World」「響新共命」、Shinshokuの「逆針」「松明」、カミムスヒの「ひかりむすび」「こころむすび」「あめむすび」の8作品${songs.filter(isReleased).length}曲と、アルバム未収録の新曲${songs.filter(song => !isReleased(song)).length}曲、あわせて${songs.length}曲を収録しています。アルバム未収録の曲は、ブログで公開された歌詞からテーマを読み解き、公式YouTubeの動画やライブの案内へつないでいます。</p><p class="about-small">本サイトは總水とおまさんの音楽を紹介する非公式ファンサイトです。曲の紹介文とテーマ、結果画面の「歌詞の解説」は、制作側の解釈によるものです。「とおまさんが語っていること」は、ブログや配信の内容を当サイトで要約したものです。いずれも、ご本人の言葉そのもの・公式の推薦ではありません。</p><p class="about-small">回答はこのブラウザー内に保存されます。回答をサーバーへ送信することはありません。音のボタンで切り替えられるのは抽選の演出音です。映像のボタンでは、背景に音を消して流している公式YouTubeの映像をオン・オフできます。</p><p><a href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">總水とおま 公式配信一覧 ↗</a><br><a href="https://www.tunecore.co.jp/artists/kamimusuhi" target="_blank" rel="noopener noreferrer">カミムスヒ 公式配信一覧 ↗</a></p></div>`);
 }
-function showCatalog() {
-  openModal(`<span class="eyebrow">THE SONG COLLECTION</span><h2 class="modal-heading" id="modal-title">まだ出会っていない音へ。</h2><p class="modal-prose">気になる一曲から、聴いてみるのも。</p><div class="catalog-tools"><input class="search-input" id="song-search" type="search" placeholder="曲名・作品名で探す" aria-label="曲名・作品名で探す" autocomplete="off"><select class="catalog-filter" id="song-filter" aria-label="テーマで絞り込む"><option value="all">すべてのテーマ</option>${Object.entries(THEMES).map(([key, theme]) => `<option value="${key}">${theme.label}</option>`).join('')}</select></div><p class="catalog-count" id="catalog-count" role="status"></p><div class="catalog-list" id="catalog-list"></div>`);
+// 曲の一覧。restore のときは（曲のページからもどったとき）、前の検索語・テーマと、開いていた曲の位置で見せる。
+function showCatalog(restore = false) {
+  const { query, filter, song } = restore ? catalogView : { query: '', filter: 'all', song: null };
+  openModal(`<span class="eyebrow">THE SONG COLLECTION</span><h2 class="modal-heading" id="modal-title">まだ出会っていない音へ。</h2><p class="modal-prose">気になる一曲から、聴いてみるのも。</p><div class="catalog-tools"><input class="search-input" id="song-search" type="search" placeholder="曲名・作品名で探す" aria-label="曲名・作品名で探す" autocomplete="off" value="${escape(query)}"><select class="catalog-filter" id="song-filter" aria-label="テーマで絞り込む"><option value="all">すべてのテーマ</option>${Object.entries(THEMES).map(([key, theme]) => `<option value="${key}"${key === filter ? ' selected' : ''}>${theme.label}</option>`).join('')}</select></div><p class="catalog-count" id="catalog-count" role="status"></p><div class="catalog-list" id="catalog-list"></div>`);
   updateCatalog();
+  const list = $('#catalog-list');
+  const link = song && list?.querySelector(`[data-song-page="${CSS.escape(song)}"]`);
+  if (!link) return;
+  const item = link.closest('.catalog-item');
+  list.scrollTop = item.offsetTop - list.offsetTop - (list.clientHeight - item.offsetHeight) / 2;
+  link.focus({ preventScroll: true });
 }
 function updateCatalog() {
-  const query = ($('#song-search')?.value || '').normalize('NFKC').trim().toLowerCase();
-  const filter = $('#song-filter')?.value || 'all';
+  catalogView.query = $('#song-search')?.value || '';
+  catalogView.filter = $('#song-filter')?.value || 'all';
+  const query = catalogView.query.normalize('NFKC').trim().toLowerCase();
+  const filter = catalogView.filter;
   const visible = songs.filter(song => `${song.title} ${song.album || 'アルバム未収録 新曲'} ${song.project}`.normalize('NFKC').toLowerCase().includes(query) && (filter === 'all' || song.themes[filter] >= 2));
   $('#catalog-count').textContent = `${visible.length} 曲 / 全 ${songs.length} 曲`;
-  $('#catalog-list').innerHTML = visible.length ? visible.map(song => `<article class="catalog-item">${icon(THEMES[songTheme(song)].glyph)}<div><h3 class="catalog-title">${escape(song.title)}</h3><p class="catalog-album">${escape(song.project)}<br>${song.album ? `『${escape(song.album)}』` : 'アルバム未収録'} · ${escape(song.year)}</p></div>${catalogLink(song)}</article>`).join('') : '<p class="catalog-empty">見つかりませんでした。<br>別の言葉やテーマで探してみてください。</p>';
+  $('#catalog-list').innerHTML = visible.length ? visible.map(song => `<article class="catalog-item">${icon(THEMES[songTheme(song)].glyph)}<div class="catalog-text"><h3 class="catalog-title"><a href="#${songPageHash(song.id)}" data-song-page="${escape(song.id)}">${escape(song.title)}</a></h3><p class="catalog-album">${escape(song.project)}<br>${song.album ? `『${escape(song.album)}』` : 'アルバム未収録'} · ${escape(song.year)}</p></div><div class="catalog-links">${catalogLinkMarkup(song)}</div></article>`).join('') : '<p class="catalog-empty">見つかりませんでした。<br>別の言葉やテーマで探してみてください。</p>';
 }
-// 曲の一覧では、これまでどおり配信中の曲は公式配信へ（YouTubeの動画を先にするのは結果画面だけ）。
-function catalogLink(song) {
-  const links = listenLinks(song);
-  const main = links.find(link => link.type === 'official') || links[0];
-  const [label, aria] = {
-    official: ['聴く', `${song.title}の収録作品を公式配信で聴く`],
-    youtube: ['YouTube', `${song.title}を公式YouTubeで聴く`],
-    live: ['ライブ', `${song.title}に出会えるライブの案内（${LIVE_SHOP.name}）`]
-  }[main.type];
-  return externalLink(main.url, '', label, aria);
+// 曲の一覧のリンク：配信中の曲は公式配信の「聴く」、公式YouTubeで聴ける曲は「YouTube」も（結果画面の「YouTubeで聴く」と同じ動画）。
+function catalogLinkMarkup(song) {
+  return catalogLinks(song).map(link => {
+    const [label, aria] = {
+      official: ['聴く', `${song.title}の収録作品を公式配信で聴く`],
+      youtube: ['YouTube', `${song.title}を公式YouTubeで聴く`],
+      live: ['ライブ', `${song.title}に出会えるライブの案内（${LIVE_SHOP.name}）`]
+    }[link.type];
+    return externalLink(link.url, '', label, aria);
+  }).join('');
 }
-function showShare() {
-  const song = songs.find(s => s.id === state.resultId);
+// 一覧を開く前の画面（曲のページから「戻る」で、ここへもどる）。曲のページから別の曲へ移っても、最初の画面を覚えておく。
+function pageOrigin() {
+  const from = state.view === 'song' ? state.page?.from : state.view;
+  return PAGE_FROM.includes(from) ? from : 'home';
+}
+// 曲の一覧から曲のページへ。履歴を1つ増やし、いまの画面には「戻ったら一覧を開く」印を付ける。
+function openSongPage(id) {
+  const song = songs.find(s => s.id === id);
   if (!song) return;
-  const url = makeShareURL(location.href, song.id, state.theme, state.kw);
-  openModal(`<span class="eyebrow">PASS THE MUSIC ON</span><h2 class="modal-heading" id="modal-title">出会った音を、<br>おすそわけ。</h2><p class="modal-prose">カードを保存したり、リンクを送ったり。<br>今日の一曲を、大切な人にも。</p><div class="share-preview"><h3>${escape(song.title)}</h3><p>${escape(song.artist)} · とおまの音みくじ</p></div><div class="share-actions"><button class="button-primary" data-action="copy-link">リンクをコピー ${arrow}</button><button class="button-secondary" data-action="save-card">カード画像を保存 <span aria-hidden="true">↓</span></button></div><input class="share-url" aria-label="この一曲の共有リンク" value="${escape(url)}" readonly><p class="listen-note">リンクを開くと、同じ一曲が表示されます。</p>`);
+  catalogView.song = song.id;
+  dismissModal();
+  if (state.view === 'song' && state.page?.id === song.id) return;
+  stopSpin();
+  const from = pageOrigin();
+  history.replaceState({ ...(history.state && typeof history.state === 'object' ? history.state : {}), otoList: true }, '');
+  history.pushState(null, '', `#${songPageHash(song.id)}`);
+  state.page = { id: song.id, kw: null, from };
+  renderSongPage();
+}
+// 共有リンクは、曲のページからでも結果と同じ形（#song=…）。開いた人には、音みくじへの誘いが付いた画面を見せる。
+function showShare() {
+  const shown = shownSong();
+  if (!shown) return;
+  const { song } = shown;
+  const url = makeShareURL(location.href, song.id, shown.theme, shown.kw);
+  openModal(`<span class="eyebrow">PASS THE MUSIC ON</span><h2 class="modal-heading" id="modal-title">出会った音を、<br>おすそわけ。</h2><p class="modal-prose">カードを保存したり、リンクを送ったり。<br>${shown.page ? 'この一曲' : '今日の一曲'}を、大切な人にも。</p><div class="share-preview"><h3>${escape(song.title)}</h3><p>${escape(song.artist)} · とおまの音みくじ</p></div><div class="share-actions"><button class="button-primary" data-action="copy-link">リンクをコピー ${arrow}</button><button class="button-secondary" data-action="save-card">カード画像を保存 <span aria-hidden="true">↓</span></button></div><input class="share-url" aria-label="この一曲の共有リンク" value="${escape(url)}" readonly><p class="listen-note">リンクを開くと、同じ一曲が表示されます。</p>`);
 }
 async function copyLink() {
   const input = $('.share-url');
@@ -372,14 +457,15 @@ function wrapText(ctx, text, width) {
   return lines;
 }
 async function saveCard() {
-  const song = songs.find(s => s.id === state.resultId);
-  if (!song) return;
+  const shown = shownSong();
+  if (!shown) return;
+  const { song } = shown;
   const button = $('[data-action="save-card"]');
   button.disabled = true;
   button.textContent = 'カードを用意しています…';
   try {
     await document.fonts.ready;
-    const theme = THEMES[state.theme];
+    const theme = THEMES[shown.theme];
     const canvas = document.createElement('canvas');
     canvas.width = 1200;
     canvas.height = 1500;
@@ -442,6 +528,14 @@ async function saveCard() {
 document.addEventListener('click', event => {
   const brand = event.target.closest('.brand');
   if (brand) { event.preventDefault(); stopSpin(); renderHome(); return; }
+  // 曲の一覧の曲名：その曲のページへ。新しいタブで開くとき（Ctrl・⌘を押しながら など）は、ブラウザーにまかせる。
+  const songLink = event.target.closest('a[data-song-page]');
+  if (songLink) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openSongPage(songLink.dataset.songPage);
+    return;
+  }
   const button = event.target.closest('[data-action]');
   if (!button || button.disabled) return;
   switch (button.dataset.action) {
@@ -455,6 +549,7 @@ document.addEventListener('click', event => {
     case 'redraw': renderDraw(); beginSpin(); break;
     case 'about': showAbout(); break;
     case 'catalog': showCatalog(); break;
+    case 'back-to-list': showCatalog(true); break;
     case 'close-modal': closeModal(); break;
     case 'share': showShare(); break;
     case 'jump-keyword': jumpToKeyword(); break;
@@ -476,12 +571,46 @@ document.addEventListener('change', event => {
 document.addEventListener('input', event => { if (event.target.id === 'song-search') updateCatalog(); });
 modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
 modal.addEventListener('close', () => { if (focusBeforeModal?.isConnected) focusBeforeModal.focus({ preventScroll: true }); });
-window.addEventListener('hashchange', () => {
-  const hash = new URLSearchParams(location.hash.slice(1));
-  const song = songs.find(s => s.id === hash.get('song'));
-  if (song) { stopSpin(); state.resultId = song.id; state.theme = hash.get('tone'); state.kw = Number.parseInt(hash.get('kw'), 10); state.shared = true; state.answers = emptyAnswers(); renderResult(); }
-  else if (!location.hash) renderHome();
-});
+// アドレスの # のあとから画面を決める（ページを開いたとき・ブラウザーの「戻る」「進む」・# を書き換えたとき）。
+//   #detail=曲 … 曲の一覧から開いた曲のページ
+//   #song=曲   … 音みくじの結果（自分の結果でなければ、共有リンクで開いた画面）
+//   なし       … 曲のページからもどったときは、開く前の画面。それ以外はトップ（開いたときは、続きの画面）
+function route(initial = false) {
+  const hash = location.hash.slice(1);
+  const params = new URLSearchParams(hash);
+  const pageSong = songs.find(song => song.id === params.get('detail'));
+  const sharedSong = songs.find(song => song.id === params.get('song'));
+  const keyword = Number.parseInt(params.get('kw'), 10);
+  // ページの中のリンク（「本文へ」の #main など）では、画面を変えない。
+  if (!initial && hash && !pageSong && !sharedSong) { renderedHash = hash; return; }
+  if (!initial) { stopSpin(); dismissModal(); }
+  if (pageSong) {
+    const kw = Number.isInteger(keyword) ? keyword : state.view === 'song' && state.page?.id === pageSong.id ? state.page.kw : null;
+    state.page = { id: pageSong.id, kw, from: pageOrigin() };
+    renderSongPage();
+  } else {
+    const leavingPage = state.view === 'song';
+    if (leavingPage) state.view = pageOrigin();
+    state.page = null;
+    if (sharedSong) {
+      if (state.resultId !== sharedSong.id) { state.shared = true; state.answers = emptyAnswers(); state.kw = null; }
+      if (Number.isInteger(keyword)) state.kw = keyword;
+      state.resultId = sharedSong.id;
+      state.theme = params.get('tone');
+      renderResult();
+    } else if (initial || leavingPage) {
+      if (state.view === 'quiz') renderQuiz();
+      else if (state.view === 'draw') renderDraw();
+      else if (state.view === 'result' && state.resultId) renderResult();
+      else renderHome(!initial);
+    } else renderHome();
+  }
+  renderedHash = location.hash.slice(1);
+  // 曲の一覧から曲のページへ移った画面にもどったときは、一覧を開き直す。
+  if (!initial && history.state?.otoList) showCatalog(true);
+}
+window.addEventListener('popstate', () => { if (songs.length) route(); });
+window.addEventListener('hashchange', () => { if (songs.length && location.hash.slice(1) !== renderedHash) route(); });
 
 async function init() {
   updateSoundButton();
@@ -494,23 +623,14 @@ async function init() {
     songs = catalog;
     try {
       const cached = JSON.parse(storage.get(STORE_KEY, true));
-      if (cached && ['home', 'quiz', 'draw', 'result'].includes(cached.view)) {
-        state = { ...state, ...cached, answers: normalizeAnswers(cached.answers), step: Math.min(4, Math.max(0, Number(cached.step) || 0)) };
+      if (cached && [...PAGE_FROM, 'song'].includes(cached.view)) {
+        const page = cached.page && typeof cached.page.id === 'string'
+          ? { id: cached.page.id, kw: Number.isInteger(cached.page.kw) ? cached.page.kw : null, from: PAGE_FROM.includes(cached.page.from) ? cached.page.from : 'home' }
+          : null;
+        state = { ...state, ...cached, answers: normalizeAnswers(cached.answers), step: Math.min(4, Math.max(0, Number(cached.step) || 0)), page };
       }
     } catch { /* Start a fresh session if browser state is invalid. */ }
-    const params = new URLSearchParams(location.hash.slice(1));
-    const sharedSong = songs.find(song => song.id === params.get('song'));
-    if (sharedSong) {
-      if (state.resultId !== sharedSong.id) { state.shared = true; state.answers = emptyAnswers(); state.kw = null; }
-      const sharedKeyword = Number.parseInt(params.get('kw'), 10);
-      if (Number.isInteger(sharedKeyword)) state.kw = sharedKeyword;
-      state.resultId = sharedSong.id;
-      state.theme = params.get('tone');
-      renderResult();
-    } else if (state.view === 'quiz') renderQuiz();
-    else if (state.view === 'draw') renderDraw();
-    else if (state.view === 'result' && state.resultId) renderResult();
-    else renderHome(false);
+    route(true);
   } catch {
     main.innerHTML = `<section class="loading-screen"><span class="eyebrow">A LITTLE PAUSE</span><h1>音の準備が、うまくできませんでした。</h1><p>通信環境を確認して、もう一度お試しください。</p><button class="button-primary" data-action="retry">もう一度読み込む ${arrow}</button><a class="text-button" href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">公式配信一覧を開く ↗</a></section>`;
   }
