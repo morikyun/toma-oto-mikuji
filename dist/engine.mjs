@@ -128,6 +128,51 @@ export function catalogLinks(song) {
   const links = listenLinks(song);
   return [...links.filter(link => link.type === 'official'), ...links.filter(link => link.type !== 'official')];
 }
+// とおまさんがブログで連載した「超次元トリッパー☆イシュタール」の物語のうち、1話ごとに1つの曲と結びついている2つの連載
+// （発信アーカイブの 11_物語 と同じ）。結果画面と曲のページの「この曲の物語」から、元のブログ記事へ案内する（本文は載せない）。
+// entry はとおまさんの公式ブログ（アメブロ tomasource）の記事番号、date は公開日。
+export const ISHTAR_STORY = '超次元トリッパー☆イシュタール';
+export const ISHTAR_SERIES = [
+  {
+    title: '新章が始まる',
+    episodes: [
+      { song: 'song-megumu-uta', part: '第1話', title: '芽ぐむ歌', date: '2025-09-23', entry: '12932817630' },
+      { song: 'song-hoshiwatari-no-uta', part: '外伝', title: '星渡りの歌', date: '2025-09-24', entry: '12933011129' },
+      { song: 'song-souju-no-inori', part: '第2話', title: '蒼樹の祈り', date: '2025-09-25', entry: '12933331301' },
+      { song: 'song-hikari-no-yadorigi', part: '第3話', title: '光の宿り木', date: '2025-09-26', entry: '12933476243' },
+      { song: 'song-garasu-no-rousha', part: '第4話', title: '硝子の籠舎', date: '2025-09-27', entry: '12933946680' },
+      { song: 'song-hoshi-musubu-kotonoha', part: '第5話', title: '星結ぶ言の葉', date: '2025-09-28', entry: '12934158479' },
+      { song: 'song-utsurou-minori-no-naka-de', part: '第6話', title: '移ろう実りの中で', date: '2025-09-29', entry: '12934420668' },
+      { song: 'song-odoru-hakobune', part: '第7話', title: '踊る箱舟', date: '2025-09-30', entry: '12934874691' },
+      { song: 'song-chinkon-no-chizu', part: '外伝2', title: '鎮魂の地図', date: '2025-10-01', entry: '12935192840' }
+    ]
+  },
+  {
+    title: '新しい命の響きが始まる',
+    episodes: [
+      { song: 'song-3274365', part: '第1話', title: '隠の劫火', date: '2025-10-02', entry: '12935691754' },
+      { song: 'song-3274369', part: '第2話', title: '旅する星', date: '2025-10-03', entry: '12935798853' },
+      { song: 'song-3274374', part: '第3話', title: '謎と鍵', date: '2025-10-04', entry: '12935942970' },
+      { song: 'song-3274372', part: '第4話', title: '天つ空', date: '2025-10-05', entry: '12936104157' },
+      { song: 'song-3274384', part: '第5話', title: '片道の約束', date: '2025-10-06', entry: '12936314057' },
+      { song: 'song-3274378', part: '第6話', title: '愛する虹へ', date: '2025-10-07', entry: '12936889939' },
+      { song: 'song-3274380', part: '第7話', title: '双生の丘', date: '2025-10-08', entry: '12937336737' },
+      { song: 'song-3274386', part: '第8話', title: '青の予感', date: '2025-10-09', entry: '12937630921' },
+      { song: 'song-3274387', part: '第9話', title: 'それでもぼくらは種をまく', date: '2025-10-10', entry: '12937703678' }
+    ]
+  }
+];
+// 曲と結びついた物語の話：{ series, part, title, date, url }。物語と結びついていない曲は null。
+export function songStory(song) {
+  for (const series of ISHTAR_SERIES) {
+    const episode = series.episodes.find(item => item.song === song?.id);
+    if (episode) {
+      const { part, title, date, entry } = episode;
+      return { series: series.title, part, title, date, url: `https://ameblo.jp/tomasource/entry-${entry}.html` };
+    }
+  }
+  return null;
+}
 // 背景の映像：總水とおまさんの公式YouTubeの動画を、プライバシー強化モードで音を消して流す。
 export const EMBED_ORIGIN = 'https://www.youtube-nocookie.com';
 // トップページの背景（運営者が選んだライブのダイジェスト・バックステージ動画）。開くたびに1本を選ぶ。

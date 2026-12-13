@@ -213,3 +213,9 @@ dialog{width:min(780px,calc(100vw - 32px));max-height:85svh;border:1px solid #8d
 .song-page-back{display:flex;margin:-14px 0 4px 24px}
 @media(max-width:800px){.song-page-back{margin-left:12px}}
 @media(max-width:600px){.song-page-back{margin:-16px 0 10px}}
+/* 物語と結びついた曲の「この曲の物語」（結果画面と曲のページ）。連載と話、元のブログ記事へのボタン */
+.song-story{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.story-label{font-size:9px;color:var(--gold);letter-spacing:.1em;margin-bottom:6px}
+.story-title{font-family:var(--serif);font-size:15px;line-height:1.8;letter-spacing:.04em;color:#e3e0d4;overflow-wrap:anywhere}
+.story-note{font-size:10px;line-height:1.8;color:#9caaaa;margin-top:4px}
+@media(max-width:600px){.song-story{text-align:left;padding-top:16px;margin-top:21px}.story-title{font-size:14px}.story-note{font-size:9px}}
