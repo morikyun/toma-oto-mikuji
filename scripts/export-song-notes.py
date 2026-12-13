@@ -2,7 +2,8 @@
 """歌詞のことば・歌詞の解説・とおまさんが語っていること・この曲が出てくる発信を、
 発信アーカイブ（toma-blog-archive）から音みくじ用に書き出します。
 
-  research/catalog.json ＋ アーカイブ → dist/songs.json（keywords・lyricist・videos を追加。ファンの動画がある曲は fanVideos も）
+  research/catalog.json ＋ アーカイブ → dist/songs.json（keywords・lyricist・videos を追加。ボタンに使わない動画がある曲は moreVideos、
+                                      ファンの動画がある曲は fanVideos も）
                                       → dist/notes/<曲ID>.json（結果画面の「この曲を、もう少し深く。」）
 
 アーカイブ側の元データ：
@@ -10,7 +11,11 @@
   _システム/歌詞/index.json         … 作詞者
   _システム/歌詞/聴ける動画.json     … 曲が聴ける公式YouTubeの動画（結果画面の「聴く」ボタンと「この曲が聴ける動画」）。
                                      fan が true のもの（ファンの方が公開している動画）は videos に入れず、
-                                     fanVideos（url・title・channel）として「ファンのみなさんの動画」に分ける
+                                     fanVideos（url・title・channel）として「ファンのみなさんの動画」に分ける。
+                                     button が false のもの（以前のライブ映像・短い告知・振り付けの紹介など）も videos に入れず、
+                                     moreVideos（url・title・kind・live・start・公式でなければ channel）として
+                                     「この曲が聴ける動画」の「そのほかの動画」に分ける。公式チャンネルでない動画（channel）は、
+                                     どちらかでなければ書き出さずに止める
   08_歌詞/曲/♪<曲名>.md            … 「この曲が出てくる発信」の一覧（リブログは除外）
   ブログ・YouTube・新月満月配信の各ノート … リンク先URL（frontmatter の url）
 
@@ -80,12 +85,23 @@ def main():
         for song in release['songs']:
             lyricists[str(song['id'])] = [name for role, name in song.get('credits', []) if role == '作詞者']
 
-    videos, fan_videos = {}, {}
+    videos, more_videos, fan_videos = {}, {}, {}
     for video in json.loads((lyrics / '聴ける動画.json').read_text(encoding='utf-8'))['videos']:
         if video.get('fan'):
             # ファンの方が公開している動画は、公式の動画（videos）と分ける。「YouTubeで聴く」や背景には使わない
             fan_videos.setdefault(video['song'], []).append({'url': video['url'], 'title': video['title'], 'channel': video['channel']})
             continue
+        if video.get('button') is False:
+            # 「YouTubeで聴く」や背景、曲の一覧のリンクには使わず、曲のページの「そのほかの動画」にだけ載せる動画
+            item = {'url': video['url'], 'title': video['title'], 'kind': video['kind'], 'live': video['live']}
+            if video.get('start'):
+                item['start'] = video['start']
+            if video.get('channel'):
+                item['channel'] = video['channel']
+            more_videos.setdefault(video['song'], []).append(item)
+            continue
+        if video.get('channel'):
+            raise SystemExit(f'公式チャンネルでない動画が、ボタンに使う動画になっています：{video["song"]} {video["url"]}')
         item = {'url': video['url'], 'title': video['title'], 'kind': video['kind']}
         if video.get('start'):
             item['start'] = video['start']
@@ -101,7 +117,7 @@ def main():
 
     catalog = json.loads(CATALOG.read_text(encoding='utf-8'))
     NOTES.mkdir(parents=True, exist_ok=True)
-    songs, totals = [], {'keywords': 0, 'toma': 0, 'mentions': 0, 'videos': 0, 'fanVideos': 0, 'unreleased': 0}
+    songs, totals = [], {'keywords': 0, 'toma': 0, 'mentions': 0, 'videos': 0, 'moreVideos': 0, 'fanVideos': 0, 'unreleased': 0}
     for item in catalog:
         song = dict(item)
         number = song['id'].removeprefix('song-')
@@ -116,6 +132,8 @@ def main():
         song['keywords'] = [k['word'] for k in keywords]
         song['lyricist'] = lyricists.get(number, [])
         song['videos'] = videos.get(song['title'], [])
+        if more_videos.get(song['title']):
+            song['moreVideos'] = more_videos[song['title']]
         if fan_videos.get(song['title']):
             song['fanVideos'] = fan_videos[song['title']]
 
@@ -148,6 +166,7 @@ def main():
         totals['toma'] += len(toma)
         totals['mentions'] += len(mentions)
         totals['videos'] += len(song['videos'])
+        totals['moreVideos'] += len(song.get('moreVideos', []))
         totals['fanVideos'] += len(song.get('fanVideos', []))
 
     ids = {song['id'] for song in songs}
@@ -158,9 +177,9 @@ def main():
 
     print(f'{len(songs)}曲（うちアルバム未収録{totals["unreleased"]}曲）を書き出しました：キーワード{totals["keywords"]}件、'
           f'とおまさんの話{totals["toma"]}件、この曲が出てくる発信{totals["mentions"]}件、聴ける動画{totals["videos"]}本、'
-          f'ファンの動画{totals["fanVideos"]}本')
+          f'そのほかの動画{totals["moreVideos"]}本、ファンの動画{totals["fanVideos"]}本')
     titles = {song['title'] for song in songs}
-    others = [name for name in dict.fromkeys([*videos, *fan_videos]) if name not in titles]
+    others = [name for name in dict.fromkeys([*videos, *more_videos, *fan_videos]) if name not in titles]
     if others:
         print(f'  カタログに無い曲の動画は書き出していません：{"、".join(others)}')
     print(f'  {SONGS.relative_to(ROOT)}')

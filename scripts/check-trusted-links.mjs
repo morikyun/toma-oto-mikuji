@@ -93,9 +93,12 @@ const approvedVideos = new Map([
   ['song-1690518', ['watch?v=C0WA3flLS0k&t=30s', 'watch?v=8IizuZh-JO8&t=13s']], // アウラ
   ['song-1690541', ['watch?v=C0WA3flLS0k&t=722s']], // 夢浮時
   ['song-1690548', ['watch?v=C0WA3flLS0k&t=1930s']], // 万華鏡
-  ['song-1824962', ['watch?v=C0WA3flLS0k&t=407s']], // 望郷
-  ['song-1824965', ['watch?v=C0WA3flLS0k&t=1239s']], // 双龍
-  ['song-1824966', ['watch?v=C0WA3flLS0k&t=1485s']], // 相剋
+  ['song-1824960', ['watch?v=kaos0cyQWyM']], // 一二三
+  ['song-1824962', ['watch?v=C0WA3flLS0k&t=407s', 'watch?v=kaos0cyQWyM&t=20s']], // 望郷
+  ['song-1824965', ['watch?v=C0WA3flLS0k&t=1239s', 'watch?v=kaos0cyQWyM&t=39s']], // 双龍
+  ['song-1824966', ['watch?v=C0WA3flLS0k&t=1485s', 'watch?v=kaos0cyQWyM&t=55s']], // 相剋
+  ['song-1824968', ['watch?v=kaos0cyQWyM&t=74s']], // Kushinada
+  ['song-1824970', ['watch?v=kaos0cyQWyM&t=90s']], // あわうた
   ['song-4942742', ['watch?v=yq-wFPLURY0']], // ミクマリノカミ
   ['song-4943103', ['watch?v=yq-wFPLURY0&t=29s']], // Kifune
   ['song-4950000', ['watch?v=yq-wFPLURY0&t=54s']], // あふひ
@@ -130,6 +133,22 @@ const approvedVideos = new Map([
 // never the 「YouTubeで聴く」 button, the background or the song list links. Song ID → [path after https://www.youtube.com/, channel name].
 const approvedFanVideos = new Map([
   ['song-kanjin-kanwa', [['watch?v=IJaPJ7LB1Uc', '黒川宇宙研究所']]] // 閑人閑話（【みんなで詠ってみました】、2023年11月11日の燈詠祭りに向けて）
+]);
+// Videos introduced only under 「そのほかの動画」 in 「この曲が聴ける動画」 (older live footage, short CD trailers, choreography lessons):
+// never the 「YouTubeで聴く」 button, the background or the song list links. Song ID → [path after https://www.youtube.com/,
+// channel name for videos that are not on 總水とおま's official channel, or '' for official ones].
+const approvedMoreVideos = new Map([
+  ['song-1690518', [['watch?v=PrK10P5XrEE&t=1340s', 'ちいさいまつりアースファミリー'], ['watch?v=--Yb7R9x2Js&t=13s', '']]], // アウラ
+  ['song-1690541', [['watch?v=PrK10P5XrEE&t=3097s', 'ちいさいまつりアースファミリー'], ['watch?v=--Yb7R9x2Js&t=17s', '']]], // 夢浮時
+  ['song-1690542', [['watch?v=--Yb7R9x2Js&t=22s', '']]], // Tsukuyomi
+  ['song-1690546', [['watch?v=PrK10P5XrEE&t=1944s', 'ちいさいまつりアースファミリー'], ['watch?v=--Yb7R9x2Js&t=28s', '']]], // 結び
+  ['song-1690548', [['watch?v=--Yb7R9x2Js&t=32s', '']]], // 万華鏡
+  ['song-1824960', [['watch?v=PrK10P5XrEE&t=407s', 'ちいさいまつりアースファミリー'], ['watch?v=PyUXYowt1jo', 'HEART SHARE PARK'], ['watch?v=3qTSn7xwY7g', 'HEART SHARE PARK']]], // 一二三
+  ['song-1824966', [['watch?v=PrK10P5XrEE&t=2589s', 'ちいさいまつりアースファミリー']]], // 相剋
+  ['song-1824970', [['watch?v=PrK10P5XrEE&t=1470s', 'ちいさいまつりアースファミリー']]], // あわうた
+  ['song-4950049', [['watch?v=PrK10P5XrEE&t=821s', 'ちいさいまつりアースファミリー']]], // 鎮魂華
+  ['song-odoru-hakobune', [['watch?v=_tUKJk2iYNM&t=276s', '']]], // 踊る箱舟
+  ['song-hoshi-musubu-kotonoha', [['watch?v=_tUKJk2iYNM&t=96s', '']]] // 星結ぶ言の葉
 ]);
 const approvedSongs = new Map([
   ...releases.flatMap(([release, ids, lyrics = true]) => ids.map(id => [
@@ -207,6 +226,11 @@ export function checkTrustedLinks({index, privacy, notFound, feedback, notebook,
     assert.deepEqual(fanVideos.map(video => [video?.url, video?.channel]),
       (approvedFanVideos.get(song.id) || []).map(([path, channel]) => [`https://www.youtube.com/${path}`, channel]),
       `${song.id}: ファンの動画の変更には運営者の確認が必要です。`);
+    const moreVideos = song.moreVideos ?? [];
+    assert.ok(Array.isArray(moreVideos), `${song.id}: そのほかの動画の一覧が配列ではありません。`);
+    assert.deepEqual(moreVideos.map(video => [video?.url, video?.channel ?? '']),
+      (approvedMoreVideos.get(song.id) || []).map(([path, channel]) => [`https://www.youtube.com/${path}`, channel]),
+      `${song.id}: そのほかの動画（「YouTubeで聴く」に使わない動画）の変更には運営者の確認が必要です。`);
   }
   return {songs: songs.length};
 }
