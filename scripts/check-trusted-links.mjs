@@ -61,10 +61,10 @@ const unreleased = [
 // Each song lists live-footage shorts first, then live videos, then jacket-only videos such as CD digests, then other shorts,
 // longest listening first within each group: the first one is where 「YouTubeで聴く」 on the result screen goes.
 const approvedVideos = new Map([
-  ['song-3274365', ['shorts/pArR_O5q8nA', 'shorts/zAKTSYt9hwU', 'watch?v=4vzbfxUSBe4&t=40s', 'watch?v=Wn4g3jd9D8c&t=85s', 'watch?v=4aB51hMvLjQ&t=321s', 'watch?v=5kFaCaEXozU&t=9s', 'watch?v=waYfhPuSJ6A&t=13s', 'watch?v=wAI1tNwWLdo&t=52s', 'watch?v=AY4UO54mvi0&t=3s', 'watch?v=Jqbdb3MALZw', 'shorts/ofys5u9d6dg']], // 隠の劫火
+  ['song-3274365', ['shorts/pArR_O5q8nA', 'shorts/zAKTSYt9hwU', 'watch?v=4vzbfxUSBe4&t=40s', 'watch?v=Wn4g3jd9D8c&t=85s', 'watch?v=4aB51hMvLjQ&t=321s', 'watch?v=5kFaCaEXozU&t=9s', 'watch?v=waYfhPuSJ6A&t=13s', 'watch?v=tKrLZ7mfVF8&t=340s', 'watch?v=wAI1tNwWLdo&t=52s', 'watch?v=AY4UO54mvi0&t=3s', 'watch?v=Jqbdb3MALZw', 'shorts/ofys5u9d6dg']], // 隠の劫火
   ['song-3274369', ['shorts/r149nmE2Xq8', 'shorts/VLznbIdmbLk', 'watch?v=kSqdRK43uAA', 'watch?v=5kFaCaEXozU&t=75s', 'watch?v=EIWO1oCSVyw&t=88s', 'watch?v=wAI1tNwWLdo&t=8s', 'watch?v=Jqbdb3MALZw&t=45s', 'shorts/KmM5DKbEXpA']], // 旅する星
   ['song-3274372', ['shorts/b3lFrZ1UFpw', 'watch?v=kSqdRK43uAA&t=73s', 'watch?v=waYfhPuSJ6A&t=78s', 'watch?v=5kFaCaEXozU&t=140s', 'watch?v=Wn4g3jd9D8c&t=173s', 'watch?v=wAI1tNwWLdo&t=91s', 'watch?v=AY4UO54mvi0&t=23s', 'watch?v=Jqbdb3MALZw&t=76s', 'shorts/LbQhX58ZRlY']], // 天つ空
-  ['song-3274374', ['watch?v=Wn4g3jd9D8c&t=4s', 'watch?v=5kFaCaEXozU&t=196s', 'watch?v=4aB51hMvLjQ&t=9s', 'watch?v=JsJOw_soyIc&t=100s', 'watch?v=EFt4kBxZG08&t=153s', 'watch?v=AY4UO54mvi0&t=11s', 'watch?v=Jqbdb3MALZw&t=95s', 'shorts/CbEvsU_JBeI']], // 謎と鍵
+  ['song-3274374', ['watch?v=Wn4g3jd9D8c&t=4s', 'watch?v=5kFaCaEXozU&t=196s', 'watch?v=4aB51hMvLjQ&t=9s', 'watch?v=JsJOw_soyIc&t=100s', 'watch?v=EFt4kBxZG08&t=153s', 'watch?v=tKrLZ7mfVF8&t=48s', 'watch?v=AY4UO54mvi0&t=11s', 'watch?v=Jqbdb3MALZw&t=95s', 'shorts/CbEvsU_JBeI']], // 謎と鍵
   ['song-3274378', ['shorts/_x56T85iDwg', 'watch?v=GPpaOjy1iOk&t=128s', 'watch?v=EFt4kBxZG08&t=369s', 'watch?v=5kFaCaEXozU&t=235s', 'watch?v=Jqbdb3MALZw&t=133s', 'shorts/xDJDjGY2SNQ']], // 愛する虹へ
   ['song-3274380', ['watch?v=4vzbfxUSBe4&t=183s', 'watch?v=GPpaOjy1iOk&t=70s', 'watch?v=Qe2ODNyQZAI&t=246s', 'watch?v=EFt4kBxZG08&t=314s', 'watch?v=5kFaCaEXozU&t=287s', 'watch?v=AY4UO54mvi0&t=31s', 'watch?v=Jqbdb3MALZw&t=180s', 'shorts/rsLnZ7l45rc']], // 双生の丘
   ['song-3274384', ['shorts/UN_bwkY9zfQ', 'shorts/BLLqrjWdlMY', 'watch?v=waYfhPuSJ6A&t=148s', 'watch?v=oVEcPHsmNCc&t=2710s', 'watch?v=Qe2ODNyQZAI&t=303s', 'watch?v=5kFaCaEXozU&t=338s', 'watch?v=kSqdRK43uAA&t=205s', 'watch?v=4aB51hMvLjQ&t=48s', 'watch?v=wAI1tNwWLdo&t=21s', 'watch?v=Jqbdb3MALZw&t=207s', 'shorts/Luoohrc-fUI']], // 片道の約束
@@ -72,11 +72,11 @@ const approvedVideos = new Map([
   ['song-3274387', ['shorts/5r6FTxjSjto', 'watch?v=oVEcPHsmNCc&t=1443s', 'watch?v=Ab7QY5eBeac&t=395s', 'watch?v=Jqbdb3MALZw&t=282s', 'shorts/ZyNxuN72Bq0']], // それでもぼくらは種をまく
   ['song-1804387', ['watch?v=EFt4kBxZG08&t=192s', 'watch?v=qoa8PuHwq80&t=9s', 'watch?v=KJL8EHZ5muQ']], // 凍りの盟約
   ['song-1804431', ['shorts/ecMsd6cFQ94', 'watch?v=qoa8PuHwq80&t=44s', 'watch?v=Ab7QY5eBeac&t=9s', 'watch?v=KJL8EHZ5muQ&t=48s']], // 蕾
-  ['song-1804432', ['shorts/GFgNHCwjzuk', 'watch?v=kSqdRK43uAA&t=277s', 'watch?v=qoa8PuHwq80&t=92s', 'watch?v=Ab7QY5eBeac&t=111s', 'watch?v=wAI1tNwWLdo&t=34s', 'watch?v=KJL8EHZ5muQ&t=81s']], // 澪標
+  ['song-1804432', ['shorts/GFgNHCwjzuk', 'watch?v=kSqdRK43uAA&t=277s', 'watch?v=qoa8PuHwq80&t=92s', 'watch?v=tKrLZ7mfVF8&t=118s', 'watch?v=Ab7QY5eBeac&t=111s', 'watch?v=wAI1tNwWLdo&t=34s', 'watch?v=KJL8EHZ5muQ&t=81s']], // 澪標
   ['song-1804436', ['watch?v=zZ5UqNQzx_g&t=246s', 'watch?v=qoa8PuHwq80&t=160s', 'watch?v=kSqdRK43uAA&t=148s', 'watch?v=Ab7QY5eBeac&t=56s', 'watch?v=KJL8EHZ5muQ&t=129s']], // 輪廻の根
-  ['song-1804437', ['watch?v=EFt4kBxZG08&t=62s', 'watch?v=qoa8PuHwq80&t=218s', 'watch?v=wAI1tNwWLdo&t=75s', 'watch?v=KJL8EHZ5muQ&t=191s']], // 幸せな羊達
+  ['song-1804437', ['watch?v=EFt4kBxZG08&t=62s', 'watch?v=qoa8PuHwq80&t=218s', 'watch?v=wAI1tNwWLdo&t=75s', 'watch?v=tKrLZ7mfVF8&t=33s', 'watch?v=KJL8EHZ5muQ&t=191s']], // 幸せな羊達
   ['song-1804439', ['shorts/2smOU2OrLDM', 'watch?v=8IizuZh-JO8&t=131s', 'watch?v=Ab7QY5eBeac&t=331s', 'watch?v=qoa8PuHwq80&t=271s', 'watch?v=EFt4kBxZG08&t=260s', 'watch?v=EIWO1oCSVyw&t=33s', 'watch?v=wAI1tNwWLdo&t=212s', 'watch?v=JsJOw_soyIc&t=6s', 'watch?v=KJL8EHZ5muQ&t=241s']], // 無垢なる獣
-  ['song-1804440', ['watch?v=Ab7QY5eBeac&t=220s', 'watch?v=qoa8PuHwq80&t=329s', 'watch?v=KJL8EHZ5muQ&t=290s']], // 薔薇の靴
+  ['song-1804440', ['watch?v=Ab7QY5eBeac&t=220s', 'watch?v=qoa8PuHwq80&t=329s', 'watch?v=tKrLZ7mfVF8&t=71s', 'watch?v=KJL8EHZ5muQ&t=290s']], // 薔薇の靴
   ['song-1804442', ['watch?v=kSqdRK43uAA&t=379s', 'watch?v=qoa8PuHwq80&t=382s', 'watch?v=4aB51hMvLjQ&t=391s', 'watch?v=KJL8EHZ5muQ&t=333s']], // 朝のために
   ['song-2310402', ['watch?v=xWD6NoC1SxI']], // 凍みる永遠
   ['song-2310409', ['shorts/000DNLRfv6E', 'shorts/i3jGC2CHzJM', 'watch?v=-a9za8mLsXs&t=773s', 'watch?v=EIWO1oCSVyw&t=63s', 'watch?v=xWD6NoC1SxI&t=22s']], // 静熱
@@ -107,15 +107,15 @@ const approvedVideos = new Map([
   ['song-1116395', ['watch?v=4aB51hMvLjQ&t=120s', 'watch?v=y_VxWutXeuY&t=37s']], // 薄暮を往く
   ['song-1116399', ['shorts/d6njNkEMbfA', 'watch?v=EFt4kBxZG08&t=1s', 'watch?v=4aB51hMvLjQ&t=195s', 'watch?v=y_VxWutXeuY&t=53s']], // 継がれる想い
   ['song-1116405', ['watch?v=Ab7QY5eBeac&t=297s', 'watch?v=y_VxWutXeuY&t=70s']], // 限り在るもの
-  ['song-garasu-no-rousha', ['watch?v=Wn4g3jd9D8c&t=275s', 'watch?v=JsJOw_soyIc&t=64s', 'watch?v=AY4UO54mvi0&t=71s']], // 硝子の籠舎
-  ['song-megumu-uta', ['shorts/HXiATxTcevw', 'watch?v=EIWO1oCSVyw&t=182s', 'watch?v=JsJOw_soyIc&t=32s', 'watch?v=AY4UO54mvi0&t=55s']], // 芽ぐむ歌
+  ['song-garasu-no-rousha', ['watch?v=Wn4g3jd9D8c&t=275s', 'watch?v=tKrLZ7mfVF8&t=175s', 'watch?v=JsJOw_soyIc&t=64s', 'watch?v=AY4UO54mvi0&t=71s']], // 硝子の籠舎
+  ['song-megumu-uta', ['shorts/HXiATxTcevw', 'watch?v=EIWO1oCSVyw&t=182s', 'watch?v=JsJOw_soyIc&t=32s', 'watch?v=tKrLZ7mfVF8&t=254s', 'watch?v=AY4UO54mvi0&t=55s']], // 芽ぐむ歌
   ['song-odoru-hakobune', ['shorts/A8XJApOg8IM', 'watch?v=oVEcPHsmNCc&t=562s', 'watch?v=Wn4g3jd9D8c&t=439s', 'watch?v=wAI1tNwWLdo&t=269s', 'watch?v=AY4UO54mvi0&t=134s', 'watch?v=JsJOw_soyIc&t=200s']], // 踊る箱舟
-  ['song-chinkon-no-chizu', ['shorts/nmsG0aTVSfM', 'watch?v=Wn4g3jd9D8c&t=346s', 'watch?v=AY4UO54mvi0&t=107s', 'watch?v=wAI1tNwWLdo&t=125s']], // 鎮魂の地図
-  ['song-hoshi-musubu-kotonoha', ['shorts/mktGnhQ_Cf0', 'watch?v=oVEcPHsmNCc&t=3386s', 'watch?v=AY4UO54mvi0&t=179s', 'watch?v=JsJOw_soyIc&t=171s', 'watch?v=wAI1tNwWLdo&t=240s', 'watch?v=Wn4g3jd9D8c&t=411s', 'watch?v=EIWO1oCSVyw&t=119s']], // 星結ぶ言の葉
+  ['song-chinkon-no-chizu', ['shorts/nmsG0aTVSfM', 'watch?v=Wn4g3jd9D8c&t=346s', 'watch?v=AY4UO54mvi0&t=107s', 'watch?v=tKrLZ7mfVF8&t=227s', 'watch?v=wAI1tNwWLdo&t=125s']], // 鎮魂の地図
+  ['song-hoshi-musubu-kotonoha', ['shorts/mktGnhQ_Cf0', 'watch?v=oVEcPHsmNCc&t=3386s', 'watch?v=tKrLZ7mfVF8&t=286s', 'watch?v=AY4UO54mvi0&t=179s', 'watch?v=JsJOw_soyIc&t=171s', 'watch?v=wAI1tNwWLdo&t=240s', 'watch?v=Wn4g3jd9D8c&t=411s', 'watch?v=EIWO1oCSVyw&t=119s']], // 星結ぶ言の葉
   ['song-hikari-no-yadorigi', ['watch?v=wAI1tNwWLdo&t=180s']], // 光の宿り木
   ['song-souju-no-inori', ['watch?v=wAI1tNwWLdo&t=110s']], // 蒼樹の祈り
   ['song-hoshiwatari-no-uta', ['watch?v=JsJOw_soyIc&t=139s']], // 星渡りの歌
-  ['song-utsurou-minori-no-naka-de', ['watch?v=EIWO1oCSVyw&t=144s', 'watch?v=AY4UO54mvi0&t=89s']], // 移ろう実りの中で
+  ['song-utsurou-minori-no-naka-de', ['watch?v=EIWO1oCSVyw&t=144s', 'watch?v=tKrLZ7mfVF8&t=6s', 'watch?v=AY4UO54mvi0&t=89s']], // 移ろう実りの中で
   ['song-chi-no-kioku', ['shorts/GMOQs95QVq4', 'watch?v=EIWO1oCSVyw&t=244s']], // 地の記憶
   ['song-kanjin-kanwa', ['shorts/Y1ibwDaFHeI']], // 閑人閑話
   ['song-one-with-love', ['shorts/5EKxeY28nQc', 'shorts/K2maTFA02x0', 'watch?v=zZ5UqNQzx_g&t=100s', 'watch?v=bDSRfhUJFoM&t=178s', 'watch?v=LnGRlje_uTw', 'watch?v=c6xkaQDxQcs&t=12s']], // One with love
@@ -125,6 +125,11 @@ const approvedVideos = new Map([
   ['song-floating-in-sunlit-haze', ['shorts/a8d00ArCTvE', 'watch?v=bDSRfhUJFoM&t=343s', 'watch?v=8IizuZh-JO8&t=59s', 'watch?v=LnGRlje_uTw&t=104s', 'watch?v=XjkmnS7eAXo&t=78s']], // Floating in sunlit haze
   ['song-bask-in-radiant-dawn', ['watch?v=Qe2ODNyQZAI&t=81s', 'watch?v=LnGRlje_uTw&t=207s', 'watch?v=c6xkaQDxQcs&t=94s', 'watch?v=bDSRfhUJFoM&t=137s', 'watch?v=zZ5UqNQzx_g&t=59s']], // Bask in radiant dawn
   ['song-walk-on-lonely-forest', ['watch?v=bDSRfhUJFoM&t=71s', 'watch?v=1E3rDNkeyp0']] // Walk on lonely forest
+]);
+// Videos that fans published on their own YouTube channels (not official), introduced only in 「ファンのみなさんの動画」:
+// never the 「YouTubeで聴く」 button, the background or the song list links. Song ID → [path after https://www.youtube.com/, channel name].
+const approvedFanVideos = new Map([
+  ['song-kanjin-kanwa', [['watch?v=IJaPJ7LB1Uc', '黒川宇宙研究所']]] // 閑人閑話（【みんなで詠ってみました】、2023年11月11日の燈詠祭りに向けて）
 ]);
 const approvedSongs = new Map([
   ...releases.flatMap(([release, ids, lyrics = true]) => ids.map(id => [
@@ -197,6 +202,11 @@ export function checkTrustedLinks({index, privacy, notFound, feedback, notebook,
     assert.ok(Array.isArray(videos), `${song.id}: 動画の一覧が配列ではありません。`);
     assert.deepEqual(videos.map(video => video?.url), (approvedVideos.get(song.id) || []).map(path => `https://www.youtube.com/${path}`),
       `${song.id}: 公式YouTubeの動画の変更には運営者の確認が必要です。`);
+    const fanVideos = song.fanVideos ?? [];
+    assert.ok(Array.isArray(fanVideos), `${song.id}: ファンの動画の一覧が配列ではありません。`);
+    assert.deepEqual(fanVideos.map(video => [video?.url, video?.channel]),
+      (approvedFanVideos.get(song.id) || []).map(([path, channel]) => [`https://www.youtube.com/${path}`, channel]),
+      `${song.id}: ファンの動画の変更には運営者の確認が必要です。`);
   }
   return {songs: songs.length};
 }

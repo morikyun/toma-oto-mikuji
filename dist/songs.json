@@ -76,6 +76,12 @@
         "start": 13
       },
       {
+        "url": "https://www.youtube.com/watch?v=tKrLZ7mfVF8&t=340s",
+        "title": "TOMA LIVE「WHITEBURN」④ Digest",
+        "kind": "動画",
+        "start": 340
+      },
+      {
         "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=52s",
         "title": "TOMA LIVE「WHITEBURN」① Digest",
         "kind": "動画",
@@ -336,6 +342,12 @@
         "title": "「世界にあなたというスパイスを」~ ６粒目 ~ ダイジェスト②",
         "kind": "動画",
         "start": 153
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=tKrLZ7mfVF8&t=48s",
+        "title": "TOMA LIVE「WHITEBURN」④ Digest",
+        "kind": "動画",
+        "start": 48
       },
       {
         "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=11s",
@@ -969,6 +981,12 @@
         "start": 92
       },
       {
+        "url": "https://www.youtube.com/watch?v=tKrLZ7mfVF8&t=118s",
+        "title": "TOMA LIVE「WHITEBURN」④ Digest",
+        "kind": "動画",
+        "start": 118
+      },
+      {
         "url": "https://www.youtube.com/watch?v=Ab7QY5eBeac&t=111s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」② Digest 02",
         "kind": "動画",
@@ -1109,6 +1127,12 @@
         "title": "TOMA LIVE「WHITEBURN」① Digest",
         "kind": "動画",
         "start": 75
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=tKrLZ7mfVF8&t=33s",
+        "title": "TOMA LIVE「WHITEBURN」④ Digest",
+        "kind": "動画",
+        "start": 33
       },
       {
         "url": "https://www.youtube.com/watch?v=KJL8EHZ5muQ&t=191s",
@@ -1256,6 +1280,12 @@
         "title": "TOMA LIVE 2025「響新共命」① Digest 01",
         "kind": "動画",
         "start": 329
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=tKrLZ7mfVF8&t=71s",
+        "title": "TOMA LIVE「WHITEBURN」④ Digest",
+        "kind": "動画",
+        "start": 71
       },
       {
         "url": "https://www.youtube.com/watch?v=KJL8EHZ5muQ&t=290s",
@@ -2996,6 +3026,12 @@
         "start": 275
       },
       {
+        "url": "https://www.youtube.com/watch?v=tKrLZ7mfVF8&t=175s",
+        "title": "TOMA LIVE「WHITEBURN」④ Digest",
+        "kind": "動画",
+        "start": 175
+      },
+      {
         "url": "https://www.youtube.com/watch?v=JsJOw_soyIc&t=64s",
         "title": "[528Hz] TOMA LIVE「響新共命」⑦ Digest",
         "kind": "動画",
@@ -3059,6 +3095,12 @@
         "title": "[528Hz] TOMA LIVE「響新共命」⑦ Digest",
         "kind": "動画",
         "start": 32
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=tKrLZ7mfVF8&t=254s",
+        "title": "TOMA LIVE「WHITEBURN」④ Digest",
+        "kind": "動画",
+        "start": 254
       },
       {
         "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=55s",
@@ -3191,6 +3233,12 @@
         "start": 107
       },
       {
+        "url": "https://www.youtube.com/watch?v=tKrLZ7mfVF8&t=227s",
+        "title": "TOMA LIVE「WHITEBURN」④ Digest",
+        "kind": "動画",
+        "start": 227
+      },
+      {
         "url": "https://www.youtube.com/watch?v=wAI1tNwWLdo&t=125s",
         "title": "TOMA LIVE「WHITEBURN」① Digest",
         "kind": "動画",
@@ -3242,6 +3290,12 @@
         "title": "COUNT DOWN TOMA 2025-2026！",
         "kind": "動画",
         "start": 3386
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=tKrLZ7mfVF8&t=286s",
+        "title": "TOMA LIVE「WHITEBURN」④ Digest",
+        "kind": "動画",
+        "start": 286
       },
       {
         "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=179s",
@@ -3442,6 +3496,12 @@
         "start": 144
       },
       {
+        "url": "https://www.youtube.com/watch?v=tKrLZ7mfVF8&t=6s",
+        "title": "TOMA LIVE「WHITEBURN」④ Digest",
+        "kind": "動画",
+        "start": 6
+      },
+      {
         "url": "https://www.youtube.com/watch?v=AY4UO54mvi0&t=89s",
         "title": "[528Hz] TOMA LIVE 2025「響新共命」⑥ Digest",
         "kind": "動画",
@@ -3534,6 +3594,13 @@
         "url": "https://www.youtube.com/shorts/Y1ibwDaFHeI",
         "title": "「閑人閑話」",
         "kind": "ショート"
+      }
+    ],
+    "fanVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=IJaPJ7LB1Uc",
+        "title": "【みんなで詠ってみました】總水とおま:Shinshoku「閑人閑話」",
+        "channel": "黒川宇宙研究所"
       }
     ]
   },
