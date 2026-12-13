@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
-// Approved public destinations as of 2026-12-12. Updating these requires the
+// Approved public destinations as of 2026-12-14. Updating these requires the
 // operator's confirmation; this check complements review, not access control.
 const approved = {
   contact: 'https://forms.gle/Mmrmu9xTuYpot9Dz6',
@@ -15,7 +15,9 @@ const approved = {
   kamimusuhi: 'https://www.tunecore.co.jp/artists/kamimusuhi',
   cloudflarePrivacy: 'https://www.cloudflare.com/privacypolicy/',
   cloudflareCookies: 'https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/',
-  googlePrivacy: 'https://policies.google.com/privacy?hl=ja'
+  googlePrivacy: 'https://policies.google.com/privacy?hl=ja',
+  // Google's page on how it uses data from sites that use Google Analytics (linked from the privacy policy).
+  googlePartnerSites: 'https://policies.google.com/technologies/partner-sites?hl=ja'
 };
 const approvedFeedbackForms = [
   '01-change.yml', '02-new-page.yml', '03-problem.yml',
@@ -205,7 +207,7 @@ export function checkTrustedLinks({index, privacy, notFound, feedback, notebook,
   }
   checkStaticLinks(index, [approved.operator, approved.toma], 'トップ');
   checkStaticLinks(app, [approved.toma, approved.kamimusuhi], '音みくじ');
-  checkStaticLinks(privacy, [approved.contact, approved.operator, approved.cloudflarePrivacy, approved.cloudflareCookies, approved.googlePrivacy], 'プライバシー');
+  checkStaticLinks(privacy, [approved.contact, approved.operator, approved.cloudflarePrivacy, approved.cloudflareCookies, approved.googlePrivacy, approved.googlePartnerSites], 'プライバシー');
   checkStaticLinks(notFound, [approved.operator], '404');
   checkStaticLinks(feedback, [approved.operator, approved.feedbackReadme, approved.feedbackIssues, ...approvedFeedbackForms], 'ご要望');
   checkStaticLinks(notebook, [approved.live, approved.start], 'ライブ・はじめての方へ');

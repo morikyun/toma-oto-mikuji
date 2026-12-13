@@ -1,6 +1,7 @@
 import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, drawSong, songTheme, songTags, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks, ISHTAR_STORY, songStory, EMBED_ORIGIN, topBackdrop, songBackdrop, embedURL } from './engine.mjs';
 import { icon, arrow, machine, talisman, moonPhases } from './art.mjs';
 import { renderNotebook } from './notebook.mjs';
+import { startAnalytics, trackScreen, trackEvent } from './analytics.mjs';
 
 const $ = (selector) => document.querySelector(selector);
 const main = $('#main');
@@ -159,10 +160,17 @@ function startQuiz() {
   state = { view: 'quiz', step: 0, answers: emptyAnswers(), resultId: null, theme: null, shared: false, kw: null, page: null };
   renderQuiz();
 }
+// アクセス解析（analytics.mjs）で使う、いまの画面の名前。リンクやボタンが押された場所として送る。
+function currentPlace() {
+  if (state.view === 'song') return '曲のページ';
+  if (state.view === 'result') return state.shared ? '共有された結果' : '結果';
+  return { quiz: '質問', draw: '抽選' }[state.view] || 'トップ';
+}
 function renderHome(focus = true) {
   state.view = 'home';
   setHash();
   document.title = 'とおまの音みくじ — いまのあなたに、響く一曲を。';
+  trackScreen('トップ');
   const startButton = `<button class="button-primary" data-action="start">今日の一曲を探す ${arrow}</button><span class="hero-time"><span>✧</span> 5つの質問 · 約1分</span>`;
   showView(`<section class="hero view-enter">
     <div class="hero-copy"><span class="eyebrow">A SONG UNDER THE MOON</span><h1>いまのあなたに、<br><em>響く一曲</em>を。</h1><p class="hero-intro">月の光に、ひと息ついて。<br>心に、5つの小さな問いかけ。<br>とおまの音楽と出会う、小さな旅へ。</p><div class="hero-action">${startButton}</div></div>
@@ -177,6 +185,8 @@ function renderQuiz() {
   const question = QUESTIONS[state.step];
   const selected = state.answers[state.step];
   const enabled = question.options.some(option => option.id === selected);
+  // 何問目かだけを送る（選んだ答えは送らない）。
+  trackScreen(`質問${state.step + 1}`);
   showView(`<section class="quiz view-enter">
     <div class="quiz-top"><button class="text-button" data-action="back">${arrow}${state.step ? 'ひとつ前の問いへ' : 'はじめの画面へ'}</button><span class="quiz-count"><strong>${String(state.step + 1).padStart(2, '0')}</strong> / 05</span></div>
     <div class="progress-track" role="progressbar" aria-label="質問の進み具合" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${state.step + 1}">${QUESTIONS.map((_, i) => `<span class="${i < state.step ? 'done' : i === state.step ? 'current' : ''}"></span>`).join('')}</div>
@@ -196,6 +206,7 @@ function nextQuestion(skip = false) {
 function renderDraw() {
   state.view = 'draw';
   setHash();
+  trackScreen('抽選');
   showView(`<section class="draw-screen view-enter"><button class="text-button" data-action="edit-answers">${arrow}問いにもどる</button><span class="eyebrow">A LITTLE MOMENT OF CHANCE</span><h1>さあ、光をひとまわし。</h1><p class="draw-intro">あなたの言葉が、光になりました。<br>どんな一曲に、出会えるでしょう。</p><div class="draw-machine-wrap"><button class="machine-button" data-action="spin" aria-label="ハンドルを回して一曲を引く">${machine('draw')}</button></div><button class="button-primary" data-action="spin">光のガラガラをまわす ${arrow}</button><p class="draw-hint" id="draw-status" role="status">ハンドル、またはボタンを押してください。</p><button class="skip-spin" data-action="skip-spin" hidden>演出をスキップ</button></section>`);
 }
 function beginSpin() {
@@ -232,7 +243,10 @@ const safeURL = (value) => /^https:\/\//.test(value || '') ? escape(value) : '';
 const timeLabel = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 const VIDEO_KIND = { 'ショート': 'ショート動画', '動画': '動画' };
 const albumLine = (song) => song.album ? `『${escape(song.album)}』収録 · ${escape(song.year)}` : `アルバム未収録 · ${escape(song.year)}年に歌詞を公開`;
-const externalLink = (url, className, label, aria = '') => `<a${className ? ` class="${className}"` : ''} href="${safeURL(url)}" target="_blank" rel="noopener noreferrer"${aria ? ` aria-label="${escape(aria)}"` : ''}>${label} <span aria-hidden="true">↗</span></a>`;
+// track は、アクセス解析で数えるリンクのとき [できごとの名前（analytics.mjs の EVENTS）, 曲]。押されたときに送る。
+const externalLink = (url, className, label, aria = '', track = null) => `<a${className ? ` class="${className}"` : ''} href="${safeURL(url)}" target="_blank" rel="noopener noreferrer"${aria ? ` aria-label="${escape(aria)}"` : ''}${track ? ` data-track="${track[0]}" data-song="${escape(track[1].id)}"` : ''}>${label} <span aria-hidden="true">↗</span></a>`;
+// 「聴く」のリンクの種類ごとの、アクセス解析のできごとの名前。
+const LISTEN_EVENT = { official: 'listen_official', youtube: 'listen_youtube', live: 'go_live' };
 // 「聴く」のボタン：YouTubeで聴ける曲は、videos の先頭の動画（ライブ映像のショートがあればそれ、なければいちばん長く聴けるライブ映像）
 // へのボタンを1つだけ（ほかの動画は「この曲が聴ける動画」に）。
 // 配信中の曲は、その下に公式配信を添える。
@@ -253,9 +267,9 @@ function listenMarkup(song) {
     live: `${more ? `まだ配信されていない曲です。この曲が流れる動画は、${below}` : 'まだ配信も動画もない曲です。'}ライブで出会えるかもしれません。チケットは${escape(LIVE_SHOP.name)}で。`
   }[main.type];
   const label = { official: '公式配信で聴く', youtube: 'YouTubeで聴く', live: 'ライブに行く' }[main.type];
-  const button = externalLink(main.url, 'button-primary result-link', label);
+  const button = externalLink(main.url, 'button-primary result-link', label, '', [LISTEN_EVENT[main.type], song]);
   const primary = main.type === 'youtube' ? `<div class="listen-youtube">${button}<span class="like-bubble">いいねで、とおまさんを応援</span></div>` : button;
-  return `${primary}<p class="listen-note">${note}</p>${official ? externalLink(official.url, 'button-secondary result-sublink', '公式配信で聴く', `${song.title}の収録作品を公式配信で聴く`) : ''}`;
+  return `${primary}<p class="listen-note">${note}</p>${official ? externalLink(official.url, 'button-secondary result-sublink', '公式配信で聴く', `${song.title}の収録作品を公式配信で聴く`, ['listen_official', song]) : ''}`;
 }
 // 物語と結びついた曲（「超次元トリッパー☆イシュタール」の連載で、1話ごとに1つの曲と結びついているもの）：
 // 「聴く」の下に「この曲の物語」を置き、元のブログ記事へ案内する。物語の本文はサイトに載せない。
@@ -266,9 +280,9 @@ function storyMarkup(song) {
   const [year, month, day] = story.date.split('-').map(Number);
   const episode = `「${story.series}」${story.part}「${story.title}」`;
   const video = story.video
-    ? `<div class="story-fan"><div class="story-fan-text"><p class="story-fan-label">ファンの方の映像</p><p class="story-fan-note">${escape(story.video.channel)}さんが、この話をAIで映像にした動画です。音声が物語を読み上げます。總水とおまさんの公式チャンネルの動画ではありません。</p></div>${externalLink(story.video.url, 'story-video', '映像で見る', `${episode}の映像を、${story.video.channel}さんのYouTubeチャンネルで見る`)}</div>`
+    ? `<div class="story-fan"><div class="story-fan-text"><p class="story-fan-label">ファンの方の映像</p><p class="story-fan-note">${escape(story.video.channel)}さんが、この話をAIで映像にした動画です。音声が物語を読み上げます。總水とおまさんの公式チャンネルの動画ではありません。</p></div>${externalLink(story.video.url, 'story-video', '映像で見る', `${episode}の映像を、${story.video.channel}さんのYouTubeチャンネルで見る`, ['watch_story_video', song])}</div>`
     : '';
-  return `<div class="song-story"><p class="story-label">この曲の物語</p><p class="story-title">${escape(episode)}</p><p class="story-note">${escape(ISHTAR_STORY)}の物語。${year}年${month}月${day}日に、とおまさんのブログで公開されました。</p>${externalLink(story.url, 'button-secondary result-sublink story-link', '物語を読む', `${episode}を、とおまさんのブログで読む`)}${video}</div>`;
+  return `<div class="song-story"><p class="story-label">この曲の物語</p><p class="story-title">${escape(episode)}</p><p class="story-note">${escape(ISHTAR_STORY)}の物語。${year}年${month}月${day}日に、とおまさんのブログで公開されました。</p>${externalLink(story.url, 'button-secondary result-sublink story-link', '物語を読む', `${episode}を、とおまさんのブログで読む`, ['read_story', song])}${video}</div>`;
 }
 // 見出しにする歌詞のことばの番号。決まっていなければ、曲のキーワードから1つを選ぶ。
 function keywordIndex(song, kw) {
@@ -315,7 +329,9 @@ function renderSongScreen(song, themeKey, kw, mode, reason = '') {
     : `<h1>${theme.phrase}</h1>`;
   const deepSection = `<section class="song-deep" aria-labelledby="song-deep-heading"><span class="eyebrow">MORE ABOUT THIS SONG</span><h2 id="song-deep-heading">この曲を、もう少し深く。</h2><div class="song-deep-body" id="song-deep-body" aria-live="polite"><p class="song-deep-status">解説を読み込んでいます…</p></div></section>`;
   document.title = `${song.title} — とおまの音みくじ`;
-  const overline = { result: '今日、あなたに届いた一曲', shared: 'この音みくじで出会った一曲', page: '曲の一覧から選んだ一曲' }[mode];
+  // 画面の種類と曲だけを送る（出会った理由・テーマ・ことばの番号は送らない）。
+  trackScreen(`${{ result: '結果', shared: '共有された結果', page: '曲のページ' }[mode]}：${song.title}`, song);
+  const overline ={ result: '今日、あなたに届いた一曲', shared: 'この音みくじで出会った一曲', page: '曲の一覧から選んだ一曲' }[mode];
   const closing = {
     result: `<div class="result-reason"><p class="reason-label">この曲と出会った理由</p><p>${escape(reason)}</p></div>`,
     shared: `<p class="shared-note">あなたの気分でも、一曲を探してみませんか。</p><button class="button-secondary shared-start" data-action="start">私の一曲を探す ${arrow}</button>`,
@@ -396,7 +412,7 @@ function closeModal() { if (modal.open) modal.close(); }
 // 画面を移るときにモーダルを閉じる。開く前の場所へはフォーカスを戻さない（移った先の見出しへ）。
 function dismissModal() { focusBeforeModal = null; closeModal(); }
 function showAbout() {
-  openModal(`<span class="eyebrow">ABOUT THIS LITTLE JOURNEY</span><h2 class="modal-heading" id="modal-title">音との出会いに、<br>少しの偶然を。</h2><div class="modal-prose"><p>いつも聴いている曲にも、まだ知らない曲にも。<br>今のあなたの気持ちから、とおまさんの音楽に出会うための、小さな音みくじです。</p><div class="about-how"><span>心にたずねる<small>5つの問いに答える</small></span><span>光をまわす<small>ひと粒の偶然を楽しむ</small></span><span>音に出会う<small>配信や動画で聴く</small></span></div><p>公式歌詞や作品紹介、ご本人の楽曲解説を手がかりに、それぞれの曲のテーマを読み解きました。回答に近い曲の中から、ひとつの音を選びます。「もう一曲」で、新しい出会いも楽しめます。</p><p>イシュタールの「誓い」「Connect a New World」「響新共命」、Shinshokuの「逆針」「松明」、カミムスヒの「ひかりむすび」「こころむすび」「あめむすび」の8作品${songs.filter(isReleased).length}曲と、アルバム未収録の新曲${songs.filter(song => !isReleased(song)).length}曲、あわせて${songs.length}曲を収録しています。アルバム未収録の曲は、ブログで公開された歌詞からテーマを読み解き、公式YouTubeの動画やライブの案内へつないでいます。</p><p class="about-small">本サイトは總水とおまさんの音楽を紹介する非公式ファンサイトです。曲の紹介文とテーマ、結果画面の「歌詞の解説」は、制作側の解釈によるものです。「とおまさんが語っていること」は、ブログや配信の内容を当サイトで要約したものです。いずれも、ご本人の言葉そのもの・公式の推薦ではありません。</p><p class="about-small">回答はこのブラウザー内に保存されます。回答をサーバーへ送信することはありません。音のボタンで切り替えられるのは抽選の演出音です。映像のボタンでは、背景に音を消して流している公式YouTubeの映像をオン・オフできます。</p><p><a href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">總水とおま 公式配信一覧 ↗</a><br><a href="https://www.tunecore.co.jp/artists/kamimusuhi" target="_blank" rel="noopener noreferrer">カミムスヒ 公式配信一覧 ↗</a></p></div>`);
+  openModal(`<span class="eyebrow">ABOUT THIS LITTLE JOURNEY</span><h2 class="modal-heading" id="modal-title">音との出会いに、<br>少しの偶然を。</h2><div class="modal-prose"><p>いつも聴いている曲にも、まだ知らない曲にも。<br>今のあなたの気持ちから、とおまさんの音楽に出会うための、小さな音みくじです。</p><div class="about-how"><span>心にたずねる<small>5つの問いに答える</small></span><span>光をまわす<small>ひと粒の偶然を楽しむ</small></span><span>音に出会う<small>配信や動画で聴く</small></span></div><p>公式歌詞や作品紹介、ご本人の楽曲解説を手がかりに、それぞれの曲のテーマを読み解きました。回答に近い曲の中から、ひとつの音を選びます。「もう一曲」で、新しい出会いも楽しめます。</p><p>イシュタールの「誓い」「Connect a New World」「響新共命」、Shinshokuの「逆針」「松明」、カミムスヒの「ひかりむすび」「こころむすび」「あめむすび」の8作品${songs.filter(isReleased).length}曲と、アルバム未収録の新曲${songs.filter(song => !isReleased(song)).length}曲、あわせて${songs.length}曲を収録しています。アルバム未収録の曲は、ブログで公開された歌詞からテーマを読み解き、公式YouTubeの動画やライブの案内へつないでいます。</p><p class="about-small">本サイトは總水とおまさんの音楽を紹介する非公式ファンサイトです。曲の紹介文とテーマ、結果画面の「歌詞の解説」は、制作側の解釈によるものです。「とおまさんが語っていること」は、ブログや配信の内容を当サイトで要約したものです。いずれも、ご本人の言葉そのもの・公式の推薦ではありません。</p><p class="about-small">回答はこのブラウザー内に保存されます。回答をサーバーへ送信することはありません。音のボタンで切り替えられるのは抽選の演出音です。映像のボタンでは、背景に音を消して流している公式YouTubeの映像をオン・オフできます。</p><p class="about-small">サイトをよりよくするため、アクセス解析（Google アナリティクス）で、開いた画面や押したボタンを数えています。回答は送りません。<a href="/privacy/#analytics">プライバシーポリシー</a>で、いつでもオフにできます。</p><p><a href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">總水とおま 公式配信一覧 ↗</a><br><a href="https://www.tunecore.co.jp/artists/kamimusuhi" target="_blank" rel="noopener noreferrer">カミムスヒ 公式配信一覧 ↗</a></p></div>`);
 }
 // 曲の一覧。restore のときは（曲のページからもどったとき）、前の検索語・テーマと、開いていた曲の位置で見せる。
 function showCatalog(restore = false) {
@@ -427,7 +443,7 @@ function catalogLinkMarkup(song) {
       youtube: ['YouTube', `${song.title}を公式YouTubeで聴く`],
       live: ['ライブ', `${song.title}に出会えるライブの案内（${LIVE_SHOP.name}）`]
     }[link.type];
-    return externalLink(link.url, '', label, aria);
+    return externalLink(link.url, '', label, aria, [LISTEN_EVENT[link.type], song]);
   }).join('');
 }
 // 一覧を開く前の画面（曲のページから「戻る」で、ここへもどる）。曲のページから別の曲へ移っても、最初の画面を覚えておく。
@@ -465,6 +481,7 @@ async function copyLink() {
     await navigator.clipboard.writeText(input.value);
     $('[data-action="copy-link"]').textContent = 'コピーしました ✓';
     toast('この一曲へのリンクをコピーしました。');
+    trackEvent('share', { song: shownSong()?.song, place: currentPlace(), method: 'リンクをコピー' });
   } catch {
     input.focus();
     input.select();
@@ -546,11 +563,18 @@ async function saveCard() {
     link.href = url; link.download = `とおまの音みくじ-${song.title}.png`; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
     toast('カード画像を保存しました。');
+    trackEvent('share', { song, place: currentPlace(), method: 'カード画像を保存' });
   } catch { toast('画像を保存できませんでした。リンクのコピーをお使いください。'); }
   finally { button.disabled = false; button.textContent = 'カード画像を保存 ↓'; }
 }
 
 document.addEventListener('click', event => {
+  // アクセス解析で数えるリンク（data-track）。曲の一覧の中なら「曲の一覧」、それ以外は、いまの画面で押されたものとして送る。
+  const tracked = event.target.closest('a[data-track]');
+  if (tracked) {
+    const song = songs.find(s => s.id === tracked.dataset.song) || shownSong()?.song;
+    trackEvent(tracked.dataset.track, { song, place: tracked.closest('#modal') ? '曲の一覧' : currentPlace() });
+  }
   const brand = event.target.closest('.brand');
   if (brand) { event.preventDefault(); stopSpin(); renderHome(); return; }
   // 曲の一覧の曲名：その曲のページへ。新しいタブで開くとき（Ctrl・⌘を押しながら など）は、ブラウザーにまかせる。
@@ -573,7 +597,7 @@ document.addEventListener('click', event => {
     case 'skip-spin': finishSpin(); break;
     case 'redraw': renderDraw(); beginSpin(); break;
     case 'about': showAbout(); break;
-    case 'catalog': showCatalog(); break;
+    case 'catalog': showCatalog(); trackEvent('view_song_list', { place: currentPlace() }); break;
     case 'back-to-list': showCatalog(true); break;
     case 'close-modal': closeModal(); break;
     case 'share': showShare(); break;
@@ -660,4 +684,5 @@ async function init() {
     main.innerHTML = `<section class="loading-screen"><span class="eyebrow">A LITTLE PAUSE</span><h1>音の準備が、うまくできませんでした。</h1><p>通信環境を確認して、もう一度お試しください。</p><button class="button-primary" data-action="retry">もう一度読み込む ${arrow}</button><a class="text-button" href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">公式配信一覧を開く ↗</a></section>`;
   }
 }
+startAnalytics();
 void init();
