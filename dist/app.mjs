@@ -259,12 +259,16 @@ function listenMarkup(song) {
 }
 // 物語と結びついた曲（「超次元トリッパー☆イシュタール」の連載で、1話ごとに1つの曲と結びついているもの）：
 // 「聴く」の下に「この曲の物語」を置き、元のブログ記事へ案内する。物語の本文はサイトに載せない。
+// ファンの方がその話を映像にした動画があれば、公式の動画ではないことを添えて、その下で紹介する。
 function storyMarkup(song) {
   const story = songStory(song);
   if (!story) return '';
   const [year, month, day] = story.date.split('-').map(Number);
   const episode = `「${story.series}」${story.part}「${story.title}」`;
-  return `<div class="song-story"><p class="story-label">この曲の物語</p><p class="story-title">${escape(episode)}</p><p class="story-note">${escape(ISHTAR_STORY)}の物語。${year}年${month}月${day}日に、とおまさんのブログで公開されました。</p>${externalLink(story.url, 'button-secondary result-sublink story-link', '物語を読む', `${episode}を、とおまさんのブログで読む`)}</div>`;
+  const video = story.video
+    ? `<div class="story-fan"><div class="story-fan-text"><p class="story-fan-label">ファンの方の映像</p><p class="story-fan-note">${escape(story.video.channel)}さんが、この話をAIで映像にした動画です。音声が物語を読み上げます。總水とおまさんの公式チャンネルの動画ではありません。</p></div>${externalLink(story.video.url, 'story-video', '映像で見る', `${episode}の映像を、${story.video.channel}さんのYouTubeチャンネルで見る`)}</div>`
+    : '';
+  return `<div class="song-story"><p class="story-label">この曲の物語</p><p class="story-title">${escape(episode)}</p><p class="story-note">${escape(ISHTAR_STORY)}の物語。${year}年${month}月${day}日に、とおまさんのブログで公開されました。</p>${externalLink(story.url, 'button-secondary result-sublink story-link', '物語を読む', `${episode}を、とおまさんのブログで読む`)}${video}</div>`;
 }
 // 見出しにする歌詞のことばの番号。決まっていなければ、曲のキーワードから1つを選ぶ。
 function keywordIndex(song, kw) {

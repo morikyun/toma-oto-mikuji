@@ -216,6 +216,16 @@ dialog{width:min(780px,calc(100vw - 32px));max-height:85svh;border:1px solid #8d
 /* 物語と結びついた曲の「この曲の物語」（結果画面と曲のページ）。連載と話、元のブログ記事へのボタン */
 .song-story{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
 .story-label{font-size:9px;color:var(--gold);letter-spacing:.1em;margin-bottom:6px}
-.story-title{font-family:var(--serif);font-size:15px;line-height:1.8;letter-spacing:.04em;color:#e3e0d4;overflow-wrap:anywhere}
+.story-title{font-family:var(--serif);font-size:15px;line-height:1.8;letter-spacing:.04em;color:#e3e0d4;overflow-wrap:anywhere;text-wrap:balance}
 .story-note{font-size:10px;line-height:1.8;color:#9caaaa;margin-top:4px}
 @media(max-width:600px){.song-story{text-align:left;padding-top:16px;margin-top:21px}.story-title{font-size:14px}.story-note{font-size:9px}}
+/* 「この曲の物語」の下の、ファンの方が話を映像にした動画（公式の動画ではない） */
+.story-fan{display:flex;align-items:center;gap:16px;margin-top:14px}
+.story-fan-text{flex:1;min-width:0}
+.story-fan-label{font-size:9px;color:var(--gold);letter-spacing:.1em;margin-bottom:3px}
+.story-fan-note{font-size:9px;line-height:1.8;color:#8f9f9f;letter-spacing:.03em}
+.story-video{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 2px 8px 6px;font-size:11px;letter-spacing:.05em;color:var(--gold-light);text-decoration:none}
+.story-video:hover,.story-video:focus-visible{color:#fff4d6}
+/* 曲のページ・共有リンクの結果では、物語の欄のあとに音みくじへの誘いが続くので、少し間をあける */
+.song-story+.shared-note{margin-top:26px}
+@media(max-width:600px){.story-fan{gap:12px}.story-video{font-size:10px}}

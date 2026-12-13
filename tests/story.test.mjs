@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { ISHTAR_STORY, ISHTAR_SERIES, songStory } from '../dist/engine.mjs';
+import { ISHTAR_STORY, ISHTAR_SERIES, songStory, listenLinks, catalogLinks, songBackdrop } from '../dist/engine.mjs';
 
 const songs = JSON.parse(fs.readFileSync(new URL('../dist/songs.json', import.meta.url), 'utf8'));
 
@@ -28,6 +28,18 @@ const approvedStories = new Map([
   ['song-3274380', '12937336737'], // 第7話 双生の丘
   ['song-3274386', '12937630921'], // 第8話 青の予感
   ['song-3274387', '12937703678'] // 第9話 それでもぼくらは種をまく
+]);
+// ファンのカオス屋みやさんが「新章が始まる」をAIで映像にした動画（公式チャンネルではない）。曲のID → YouTubeの動画ID。
+// 外伝2「鎮魂の地図」と「新しい命の響きが始まる」の話には映像がない。
+const approvedStoryVideos = new Map([
+  ['song-megumu-uta', 'K82pBrtkjfk'], // 第1話
+  ['song-hoshiwatari-no-uta', 'kadkHvd-85g'], // 外伝
+  ['song-souju-no-inori', 'Gmgq-Z21lGg'], // 第2話
+  ['song-hikari-no-yadorigi', 'TcSGPMWn0wo'], // 第3話
+  ['song-garasu-no-rousha', '1vux6-MbBfs'], // 第4話
+  ['song-hoshi-musubu-kotonoha', 'cyapKLyAadQ'], // 第5話
+  ['song-utsurou-minori-no-naka-de', 'i32U8_ebFP4'], // 第6話
+  ['song-odoru-hakobune', 'fvtz4N-rgfc'] // 第7話
 ]);
 
 test('songs tied to the Ishtar story lead only to their episode on the official blog', () => {
@@ -61,6 +73,27 @@ test('the story block covers the whole album 響新共命 and the nine new songs
   assert.equal(songStory(null), null);
   assert.deepEqual(songStory(songs.find(song => song.id === 'song-garasu-no-rousha')), {
     series: '新章が始まる', part: '第4話', title: '硝子の籠舎', date: '2025-09-27',
-    url: 'https://ameblo.jp/tomasource/entry-12933946680.html'
+    url: 'https://ameblo.jp/tomasource/entry-12933946680.html',
+    video: { url: 'https://www.youtube.com/watch?v=1vux6-MbBfs', channel: 'カオス屋みや' }
   });
+});
+
+test('fan videos of the story are shown only in the story block, never as the listen button, the song list link or the background', () => {
+  const withVideo = songs.filter(song => songStory(song)?.video);
+  assert.deepEqual(withVideo.map(song => [song.id, songStory(song).video]),
+    [...approvedStoryVideos].map(([id, video]) => [id, { url: `https://www.youtube.com/watch?v=${video}`, channel: 'カオス屋みや' }])
+      .sort(([a], [b]) => songs.findIndex(song => song.id === a) - songs.findIndex(song => song.id === b)));
+  for (const id of ['song-chinkon-no-chizu', 'song-3274365', 'song-3274387']) {
+    const story = songStory(songs.find(song => song.id === id));
+    assert.ok(story, id);
+    assert.equal(story.video, null, id);
+  }
+  const fanIds = [...approvedStoryVideos.values()];
+  const mentions = (url) => fanIds.some(id => String(url || '').includes(id));
+  for (const song of songs) {
+    assert.ok(!(song.videos || []).some(video => mentions(video.url)), `${song.id}: 公式の動画の一覧に入っている`);
+    assert.ok(!listenLinks(song).some(link => mentions(link.url)), `${song.id}: 「YouTubeで聴く」に使われている`);
+    assert.ok(!catalogLinks(song).some(link => mentions(link.url)), `${song.id}: 曲の一覧のリンクに使われている`);
+    assert.ok(!fanIds.includes(songBackdrop(song)?.id), `${song.id}: 背景に使われている`);
+  }
 });
