@@ -113,6 +113,26 @@ test('videos must be the approved official videos of each song', () => {
   assert.throws(() => checkTrustedLinks(removed), /公式YouTubeの動画/);
 });
 
+test('fan videos must be the approved fan videos of each song', () => {
+  const songIndex = (id) => original.songs.findIndex(song => song.id === id);
+  const kanjin = songIndex('song-kanjin-kanwa');
+  const another = copy();
+  another.songs[kanjin].fanVideos[0].url = 'https://www.youtube.com/watch?v=aaaaaaaaaaa';
+  assert.throws(() => checkTrustedLinks(another), /ファンの動画/);
+  const renamed = copy();
+  renamed.songs[kanjin].fanVideos[0].channel = '別のチャンネル';
+  assert.throws(() => checkTrustedLinks(renamed), /ファンの動画/);
+  const moved = copy();
+  moved.songs[songIndex('song-3274365')].fanVideos = structuredClone(original.songs[kanjin].fanVideos);
+  assert.throws(() => checkTrustedLinks(moved), /ファンの動画/);
+  const removed = copy();
+  delete removed.songs[kanjin].fanVideos;
+  assert.throws(() => checkTrustedLinks(removed), /ファンの動画/);
+  const promoted = copy();
+  promoted.songs[kanjin].videos.unshift({...original.songs[kanjin].fanVideos[0], kind: '動画'});
+  assert.throws(() => checkTrustedLinks(promoted), /公式YouTubeの動画/);
+});
+
 test('the live shop for songs with nowhere to listen yet must stay the approved shop', () => {
   for (const replacement of ['https://pienipisara2.thebase.in/items/123456', 'https://another-shop.thebase.in/']) {
     const input = copy();

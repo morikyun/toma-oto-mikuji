@@ -23,7 +23,7 @@ const released = (song) => Boolean(song.url);
 test('the published catalog is the editing catalog plus generated keywords, lyricists and videos', () => {
   assert.equal(songs.length, catalog.length);
   songs.forEach((song, i) => {
-    const { keywords, lyricist, videos, ...rest } = song;
+    const { keywords, lyricist, videos, fanVideos, ...rest } = song;
     assert.deepEqual(rest, catalog[i]);
     assert.ok(Array.isArray(keywords) && keywords.length <= 5, `${song.title}: keywords`);
     assert.ok(keywords.every(word => typeof word === 'string' && word.trim() && word.length <= 20), `${song.title}: keyword text`);
@@ -51,9 +51,22 @@ test('the published catalog is the editing catalog plus generated keywords, lyri
         assert.equal(url.searchParams.get('t'), start ? `${start}s` : null);
       }
     }
+    // Videos fans published on their own channels are kept apart from the official videos, only for songs that have them.
+    if (fanVideos !== undefined) {
+      assert.ok(Array.isArray(fanVideos) && fanVideos.length, `${song.title}: fanVideos`);
+      for (const video of fanVideos) {
+        assert.deepEqual(Object.keys(video), ['url', 'title', 'channel'], `${song.title}: fan video fields`);
+        const url = new URL(video.url);
+        assert.equal(url.origin, 'https://www.youtube.com');
+        assert.match(`${url.pathname}${url.search}`, /^\/(watch\?v=|shorts\/)[\w-]{11}$/);
+        assert.ok(video.title.trim() && video.channel.trim(), `${song.title}: fan video title and channel`);
+        assert.ok(!videos.some(official => official.url === video.url), `${song.title}: a fan video is not an official video`);
+      }
+    }
   });
   assert.equal(songs.reduce((sum, song) => sum + song.videos.length, 0), 246);
   assert.equal(songs.filter(song => !released(song) && song.videos.length).length, 18);
+  assert.deepEqual(songs.filter(song => song.fanVideos).map(song => [song.title, song.fanVideos.length]), [['閑人閑話', 1]]);
 });
 
 test('every song has one notes file whose keywords, commentary and links are usable', () => {

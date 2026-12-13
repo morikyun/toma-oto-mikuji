@@ -126,6 +126,11 @@ const approvedVideos = new Map([
   ['song-bask-in-radiant-dawn', ['watch?v=Qe2ODNyQZAI&t=81s', 'watch?v=LnGRlje_uTw&t=207s', 'watch?v=c6xkaQDxQcs&t=94s', 'watch?v=bDSRfhUJFoM&t=137s', 'watch?v=zZ5UqNQzx_g&t=59s']], // Bask in radiant dawn
   ['song-walk-on-lonely-forest', ['watch?v=bDSRfhUJFoM&t=71s', 'watch?v=1E3rDNkeyp0']] // Walk on lonely forest
 ]);
+// Videos that fans published on their own YouTube channels (not official), introduced only in 「ファンのみなさんの動画」:
+// never the 「YouTubeで聴く」 button, the background or the song list links. Song ID → [path after https://www.youtube.com/, channel name].
+const approvedFanVideos = new Map([
+  ['song-kanjin-kanwa', [['watch?v=IJaPJ7LB1Uc', '黒川宇宙研究所']]] // 閑人閑話（【みんなで詠ってみました】、2023年11月11日の燈詠祭りに向けて）
+]);
 const approvedSongs = new Map([
   ...releases.flatMap(([release, ids, lyrics = true]) => ids.map(id => [
     `song-${id}`, {
@@ -197,6 +202,11 @@ export function checkTrustedLinks({index, privacy, notFound, feedback, notebook,
     assert.ok(Array.isArray(videos), `${song.id}: 動画の一覧が配列ではありません。`);
     assert.deepEqual(videos.map(video => video?.url), (approvedVideos.get(song.id) || []).map(path => `https://www.youtube.com/${path}`),
       `${song.id}: 公式YouTubeの動画の変更には運営者の確認が必要です。`);
+    const fanVideos = song.fanVideos ?? [];
+    assert.ok(Array.isArray(fanVideos), `${song.id}: ファンの動画の一覧が配列ではありません。`);
+    assert.deepEqual(fanVideos.map(video => [video?.url, video?.channel]),
+      (approvedFanVideos.get(song.id) || []).map(([path, channel]) => [`https://www.youtube.com/${path}`, channel]),
+      `${song.id}: ファンの動画の変更には運営者の確認が必要です。`);
   }
   return {songs: songs.length};
 }

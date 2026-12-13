@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { THEMES, QUESTIONS, normalizeAnswers, getProfile, getCandidates, drawSong, songTheme, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks } from '../dist/engine.mjs';
+import { THEMES, QUESTIONS, normalizeAnswers, getProfile, getCandidates, drawSong, songTheme, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks, songBackdrop } from '../dist/engine.mjs';
 
 const songs = JSON.parse(fs.readFileSync(new URL('../dist/songs.json', import.meta.url), 'utf8'));
 const keys = Object.keys(THEMES).sort();
@@ -104,6 +104,20 @@ test('the song list keeps official streaming first and adds the same YouTube vid
   assert.equal(count('live'), 1);
   assert.equal(types(songs.find(song => song.title === '隠の劫火')), 'official youtube');
   assert.equal(catalogLinks(songs.find(song => song.title === '隠の劫火'))[1].url, 'https://www.youtube.com/shorts/pArR_O5q8nA');
+});
+
+test('fan videos are introduced only in their own section, never as the listen button, the song list link or the background', () => {
+  const fans = songs.filter(song => song.fanVideos?.length);
+  assert.deepEqual(fans.map(song => song.title), ['閑人閑話']);
+  for (const song of fans) {
+    const fanURLs = new Set(song.fanVideos.map(video => video.url));
+    for (const link of [...listenLinks(song), ...catalogLinks(song)]) assert.ok(!fanURLs.has(link.url), song.title);
+    const backdrop = songBackdrop(song);
+    assert.ok(!backdrop || !fanURLs.has(backdrop.url), song.title);
+  }
+  const kanjin = songs.find(song => song.title === '閑人閑話');
+  assert.equal(listenLinks(kanjin)[0].url, 'https://www.youtube.com/shorts/Y1ibwDaFHeI');
+  assert.equal(songBackdrop(kanjin).id, 'Y1ibwDaFHeI');
 });
 
 test('all 960 answer combinations draw from the intended candidate set, avoid the previous song and reach every song', () => {
