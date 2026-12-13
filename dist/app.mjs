@@ -1,4 +1,4 @@
-import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, drawSong, songTheme, songTags, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks, EMBED_ORIGIN, topBackdrop, songBackdrop, embedURL } from './engine.mjs';
+import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, drawSong, songTheme, songTags, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks, ISHTAR_STORY, songStory, EMBED_ORIGIN, topBackdrop, songBackdrop, embedURL } from './engine.mjs';
 import { icon, arrow, machine, talisman, moonPhases } from './art.mjs';
 import { renderNotebook } from './notebook.mjs';
 
@@ -257,6 +257,19 @@ function listenMarkup(song) {
   const primary = main.type === 'youtube' ? `<div class="listen-youtube">${button}<span class="like-bubble">いいねで、とおまさんを応援</span></div>` : button;
   return `${primary}<p class="listen-note">${note}</p>${official ? externalLink(official.url, 'button-secondary result-sublink', '公式配信で聴く', `${song.title}の収録作品を公式配信で聴く`) : ''}`;
 }
+// 物語と結びついた曲（「超次元トリッパー☆イシュタール」の連載で、1話ごとに1つの曲と結びついているもの）：
+// 「聴く」の下に「この曲の物語」を置き、元のブログ記事へ案内する。物語の本文はサイトに載せない。
+// ファンの方がその話を映像にした動画があれば、公式の動画ではないことを添えて、その下で紹介する。
+function storyMarkup(song) {
+  const story = songStory(song);
+  if (!story) return '';
+  const [year, month, day] = story.date.split('-').map(Number);
+  const episode = `「${story.series}」${story.part}「${story.title}」`;
+  const video = story.video
+    ? `<div class="story-fan"><div class="story-fan-text"><p class="story-fan-label">ファンの方の映像</p><p class="story-fan-note">${escape(story.video.channel)}さんが、この話をAIで映像にした動画です。音声が物語を読み上げます。總水とおまさんの公式チャンネルの動画ではありません。</p></div>${externalLink(story.video.url, 'story-video', '映像で見る', `${episode}の映像を、${story.video.channel}さんのYouTubeチャンネルで見る`)}</div>`
+    : '';
+  return `<div class="song-story"><p class="story-label">この曲の物語</p><p class="story-title">${escape(episode)}</p><p class="story-note">${escape(ISHTAR_STORY)}の物語。${year}年${month}月${day}日に、とおまさんのブログで公開されました。</p>${externalLink(story.url, 'button-secondary result-sublink story-link', '物語を読む', `${episode}を、とおまさんのブログで読む`)}${video}</div>`;
+}
 // 見出しにする歌詞のことばの番号。決まっていなければ、曲のキーワードから1つを選ぶ。
 function keywordIndex(song, kw) {
   const words = Array.isArray(song.keywords) ? song.keywords : [];
@@ -311,7 +324,7 @@ function renderSongScreen(song, themeKey, kw, mode, reason = '') {
   const back = page ? `<button class="text-button song-page-back" data-action="back-to-list">${arrow}曲の一覧へもどる</button>` : '';
   const redraw = mode === 'result' ? '<button class="button-secondary" data-action="redraw"><span aria-hidden="true">↻</span> もう一曲、出会う</button>' : '';
   const restart = page ? '' : `<div class="result-restart"><button class="text-button" data-action="start">${arrow}気分を変えて、はじめから</button></div>`;
-  showView(`<section class="result-screen${page ? ' song-page' : ''} view-enter">${back}<div class="result-top">${resultHeading}${moonPhases()}</div><div class="result-content">${talisman(theme, String(songs.indexOf(song) + 1).padStart(2, '0'))}<div class="song-copy"><p class="song-overline">${overline}</p><h2 class="result-title">${escape(song.title)}</h2><p class="song-artist">${escape(song.artist)}</p><p class="song-album">${song.project !== song.artist ? `${escape(song.project)}<br>` : ''}${albumLine(song)}</p><div class="song-tags">${songTags(song).map(key => `<span>${THEMES[key].label}</span>`).join('')}</div><p class="song-description">${escape(song.description)}</p>${listenMarkup(song)}${closing}</div></div><div class="result-actions">${redraw}<button class="button-secondary" data-action="share">${icon('spark')} ${page ? 'この曲をシェア' : '結果をシェア'}</button></div>${restart}${deepSection}</section>${renderNotebook()}`);
+  showView(`<section class="result-screen${page ? ' song-page' : ''} view-enter">${back}<div class="result-top">${resultHeading}${moonPhases()}</div><div class="result-content">${talisman(theme, String(songs.indexOf(song) + 1).padStart(2, '0'))}<div class="song-copy"><p class="song-overline">${overline}</p><h2 class="result-title">${escape(song.title)}</h2><p class="song-artist">${escape(song.artist)}</p><p class="song-album">${song.project !== song.artist ? `${escape(song.project)}<br>` : ''}${albumLine(song)}</p><div class="song-tags">${songTags(song).map(key => `<span>${THEMES[key].label}</span>`).join('')}</div><p class="song-description">${escape(song.description)}</p>${listenMarkup(song)}${storyMarkup(song)}${closing}</div></div><div class="result-actions">${redraw}<button class="button-secondary" data-action="share">${icon('spark')} ${page ? 'この曲をシェア' : '結果をシェア'}</button></div>${restart}${deepSection}</section>${renderNotebook()}`);
   void loadSongNotes(song);
 }
 
