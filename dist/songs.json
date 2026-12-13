@@ -2020,6 +2020,23 @@
         "kind": "動画",
         "start": 13
       }
+    ],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=PrK10P5XrEE&t=1340s",
+        "title": "3 カミムスヒ",
+        "kind": "動画",
+        "live": true,
+        "start": 1340,
+        "channel": "ちいさいまつりアースファミリー"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=--Yb7R9x2Js&t=13s",
+        "title": "カミムスヒCD「ひかりむすび」 7月7日発売！",
+        "kind": "動画",
+        "live": false,
+        "start": 13
+      }
     ]
   },
   {
@@ -2064,6 +2081,23 @@
         "kind": "動画",
         "start": 722
       }
+    ],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=PrK10P5XrEE&t=3097s",
+        "title": "3 カミムスヒ",
+        "kind": "動画",
+        "live": true,
+        "start": 3097,
+        "channel": "ちいさいまつりアースファミリー"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=--Yb7R9x2Js&t=17s",
+        "title": "カミムスヒCD「ひかりむすび」 7月7日発売！",
+        "kind": "動画",
+        "live": false,
+        "start": 17
+      }
     ]
   },
   {
@@ -2101,7 +2135,16 @@
     "lyricist": [
       "油川さゆり"
     ],
-    "videos": []
+    "videos": [],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=--Yb7R9x2Js&t=22s",
+        "title": "カミムスヒCD「ひかりむすび」 7月7日発売！",
+        "kind": "動画",
+        "live": false,
+        "start": 22
+      }
+    ]
   },
   {
     "id": "song-1690546",
@@ -2138,7 +2181,24 @@
     "lyricist": [
       "ともかず"
     ],
-    "videos": []
+    "videos": [],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=PrK10P5XrEE&t=1944s",
+        "title": "3 カミムスヒ",
+        "kind": "動画",
+        "live": true,
+        "start": 1944,
+        "channel": "ちいさいまつりアースファミリー"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=--Yb7R9x2Js&t=28s",
+        "title": "カミムスヒCD「ひかりむすび」 7月7日発売！",
+        "kind": "動画",
+        "live": false,
+        "start": 28
+      }
+    ]
   },
   {
     "id": "song-1690548",
@@ -2182,6 +2242,15 @@
         "kind": "動画",
         "start": 1930
       }
+    ],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=--Yb7R9x2Js&t=32s",
+        "title": "カミムスヒCD「ひかりむすび」 7月7日発売！",
+        "kind": "動画",
+        "live": false,
+        "start": 32
+      }
     ]
   },
   {
@@ -2219,7 +2288,37 @@
     "lyricist": [
       "總水とおま"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=kaos0cyQWyM",
+        "title": "カミムスヒ「こころむすび」",
+        "kind": "動画"
+      }
+    ],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=PrK10P5XrEE&t=407s",
+        "title": "3 カミムスヒ",
+        "kind": "動画",
+        "live": true,
+        "start": 407,
+        "channel": "ちいさいまつりアースファミリー"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=PyUXYowt1jo",
+        "title": "カミムスヒライブ2019/11/26",
+        "kind": "動画",
+        "live": true,
+        "channel": "HEART SHARE PARK"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3qTSn7xwY7g",
+        "title": "カミムスヒライブ2 2019/11/26",
+        "kind": "動画",
+        "live": true,
+        "channel": "HEART SHARE PARK"
+      }
+    ]
   },
   {
     "id": "song-1824962",
@@ -2262,6 +2361,12 @@
         "title": "奉納演奏 in 佛法紹隆寺",
         "kind": "動画",
         "start": 407
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kaos0cyQWyM&t=20s",
+        "title": "カミムスヒ「こころむすび」",
+        "kind": "動画",
+        "start": 20
       }
     ]
   },
@@ -2306,6 +2411,12 @@
         "title": "奉納演奏 in 佛法紹隆寺",
         "kind": "動画",
         "start": 1239
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kaos0cyQWyM&t=39s",
+        "title": "カミムスヒ「こころむすび」",
+        "kind": "動画",
+        "start": 39
       }
     ]
   },
@@ -2350,6 +2461,22 @@
         "title": "奉納演奏 in 佛法紹隆寺",
         "kind": "動画",
         "start": 1485
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kaos0cyQWyM&t=55s",
+        "title": "カミムスヒ「こころむすび」",
+        "kind": "動画",
+        "start": 55
+      }
+    ],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=PrK10P5XrEE&t=2589s",
+        "title": "3 カミムスヒ",
+        "kind": "動画",
+        "live": true,
+        "start": 2589,
+        "channel": "ちいさいまつりアースファミリー"
       }
     ]
   },
@@ -2388,7 +2515,14 @@
     "lyricist": [
       "油川さゆり"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=kaos0cyQWyM&t=74s",
+        "title": "カミムスヒ「こころむすび」",
+        "kind": "動画",
+        "start": 74
+      }
+    ]
   },
   {
     "id": "song-1824970",
@@ -2424,7 +2558,24 @@
     "lyricist": [
       "總水とおま"
     ],
-    "videos": []
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=kaos0cyQWyM&t=90s",
+        "title": "カミムスヒ「こころむすび」",
+        "kind": "動画",
+        "start": 90
+      }
+    ],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=PrK10P5XrEE&t=1470s",
+        "title": "3 カミムスヒ",
+        "kind": "動画",
+        "live": true,
+        "start": 1470,
+        "channel": "ちいさいまつりアースファミリー"
+      }
+    ]
   },
   {
     "id": "song-4942742",
@@ -2686,6 +2837,16 @@
         "title": "カミムスヒ 第三弾CD「あめむすび」ダイジェスト",
         "kind": "動画",
         "start": 153
+      }
+    ],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=PrK10P5XrEE&t=821s",
+        "title": "3 カミムスヒ",
+        "kind": "動画",
+        "live": true,
+        "start": 821,
+        "channel": "ちいさいまつりアースファミリー"
       }
     ]
   },
@@ -3179,6 +3340,15 @@
         "kind": "動画",
         "start": 200
       }
+    ],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=_tUKJk2iYNM&t=276s",
+        "title": "一緒におどろう♪「超次元トリッパー☆イシュタール」",
+        "kind": "動画",
+        "live": false,
+        "start": 276
+      }
     ]
   },
   {
@@ -3326,6 +3496,15 @@
         "title": "TOMA LIVE「WHITEBURN」③ Digest",
         "kind": "動画",
         "start": 119
+      }
+    ],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=_tUKJk2iYNM&t=96s",
+        "title": "一緒におどろう♪「超次元トリッパー☆イシュタール」",
+        "kind": "動画",
+        "live": false,
+        "start": 96
       }
     ]
   },

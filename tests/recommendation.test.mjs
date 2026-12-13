@@ -82,7 +82,7 @@ test('listen links lead to the first YouTube video (a live short if any), then o
   assert.equal(listen('凍みる永遠')[0].url, 'https://www.youtube.com/watch?v=xWD6NoC1SxI');
   assert.deepEqual(listen('未だ見ぬ夢').map(link => link.url), ['https://www.youtube.com/watch?v=4vzbfxUSBe4&t=243s', songs.find(song => song.title === '未だ見ぬ夢').url]);
   assert.deepEqual(listen('望郷').map(link => link.url), ['https://www.youtube.com/watch?v=C0WA3flLS0k&t=407s', songs.find(song => song.title === '望郷').url]);
-  assert.equal(songs.filter(song => song.url && listenLinks(song).length === 2).length, 46);
+  assert.equal(songs.filter(song => song.url && listenLinks(song).length === 2).length, 49);
   assert.equal(songs.filter(song => listenLinks(song)[0].type === 'live').length, 1);
 });
 
@@ -98,8 +98,8 @@ test('the song list keeps official streaming first and adds the same YouTube vid
   }
   const types = (song) => catalogLinks(song).map(link => link.type).join(' ');
   const count = (kinds) => songs.filter(song => types(song) === kinds).length;
-  assert.equal(count('official youtube'), 46);
-  assert.equal(count('official'), 5);
+  assert.equal(count('official youtube'), 49);
+  assert.equal(count('official'), 2);
   assert.equal(count('youtube'), 18);
   assert.equal(count('live'), 1);
   assert.equal(types(songs.find(song => song.title === '隠の劫火')), 'official youtube');
@@ -118,6 +118,24 @@ test('fan videos are introduced only in their own section, never as the listen b
   const kanjin = songs.find(song => song.title === '閑人閑話');
   assert.equal(listenLinks(kanjin)[0].url, 'https://www.youtube.com/shorts/Y1ibwDaFHeI');
   assert.equal(songBackdrop(kanjin).id, 'Y1ibwDaFHeI');
+});
+
+test('videos listed only on the song page are never the listen button, the song list link or the background', () => {
+  const listed = songs.filter(song => song.moreVideos?.length);
+  assert.equal(listed.length, 11);
+  for (const song of listed) {
+    const urls = new Set(song.moreVideos.map(video => video.url));
+    for (const link of [...listenLinks(song), ...catalogLinks(song)]) assert.ok(!urls.has(link.url), song.title);
+    const backdrop = songBackdrop(song);
+    assert.ok(!backdrop || !urls.has(backdrop.url), song.title);
+  }
+  // Songs with only such videos keep official streaming as their listen button and get no background.
+  for (const title of ['Tsukuyomi', '結び']) {
+    const song = songs.find(item => item.title === title);
+    assert.deepEqual(song.videos, []);
+    assert.deepEqual(listenLinks(song).map(link => link.type), ['official']);
+    assert.equal(songBackdrop(song), null);
+  }
 });
 
 test('all 960 answer combinations draw from the intended candidate set, avoid the previous song and reach every song', () => {

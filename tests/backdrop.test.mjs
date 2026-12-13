@@ -33,7 +33,7 @@ test('results use the video they lead to, and songs without a video get no backg
       assert.equal(backdrop.url, new URL((linked?.video || song.videos[0]).url).href, song.title);
     }
   }
-  assert.equal(songs.filter(song => songBackdrop(song)).length, 64);
+  assert.equal(songs.filter(song => songBackdrop(song)).length, 67);
 });
 
 test('only official YouTube video URLs become a background', () => {

@@ -20,10 +20,29 @@ const assertSourceLink = (url) => {
 // the lyricists of songs not released yet are not published, so none may be shown for them.
 const released = (song) => Boolean(song.url);
 
+// A YouTube link with the start position it names (shorts play from the beginning).
+function checkVideo(song, video) {
+  const url = new URL(video.url);
+  assert.equal(url.origin, 'https://www.youtube.com');
+  assert.ok(typeof video.title === 'string' && video.title.trim(), `${song.title}: video title`);
+  if (video.kind === 'ショート') {
+    assert.match(url.pathname, /^\/shorts\/[\w-]{11}$/);
+    assert.equal(url.search, '');
+    assert.equal(video.start, undefined);
+  } else {
+    assert.equal(video.kind, '動画');
+    assert.equal(url.pathname, '/watch');
+    assert.match(url.searchParams.get('v'), /^[\w-]{11}$/);
+    const start = video.start ?? 0;
+    assert.ok(Number.isInteger(start) && start >= 0, `${song.title}: video start`);
+    assert.equal(url.searchParams.get('t'), start ? `${start}s` : null);
+  }
+}
+
 test('the published catalog is the editing catalog plus generated keywords, lyricists and videos', () => {
   assert.equal(songs.length, catalog.length);
   songs.forEach((song, i) => {
-    const { keywords, lyricist, videos, fanVideos, ...rest } = song;
+    const { keywords, lyricist, videos, moreVideos, fanVideos, ...rest } = song;
     assert.deepEqual(rest, catalog[i]);
     assert.ok(Array.isArray(keywords) && keywords.length <= 5, `${song.title}: keywords`);
     assert.ok(keywords.every(word => typeof word === 'string' && word.trim() && word.length <= 20), `${song.title}: keyword text`);
@@ -34,23 +53,7 @@ test('the published catalog is the editing catalog plus generated keywords, lyri
     else assert.deepEqual(lyricist, [], `${song.title}: no lyricist is published`);
     assert.ok(Array.isArray(videos), `${song.title}: videos`);
     assert.equal(new Set(videos.map(video => video.url)).size, videos.length);
-    for (const video of videos) {
-      const url = new URL(video.url);
-      assert.equal(url.origin, 'https://www.youtube.com');
-      assert.ok(typeof video.title === 'string' && video.title.trim(), `${song.title}: video title`);
-      if (video.kind === 'ショート') {
-        assert.match(url.pathname, /^\/shorts\/[\w-]{11}$/);
-        assert.equal(url.search, '');
-        assert.equal(video.start, undefined);
-      } else {
-        assert.equal(video.kind, '動画');
-        assert.equal(url.pathname, '/watch');
-        assert.match(url.searchParams.get('v'), /^[\w-]{11}$/);
-        const start = video.start ?? 0;
-        assert.ok(Number.isInteger(start) && start >= 0, `${song.title}: video start`);
-        assert.equal(url.searchParams.get('t'), start ? `${start}s` : null);
-      }
-    }
+    for (const video of videos) checkVideo(song, video);
     // Videos fans published on their own channels are kept apart from the official videos, only for songs that have them.
     if (fanVideos !== undefined) {
       assert.ok(Array.isArray(fanVideos) && fanVideos.length, `${song.title}: fanVideos`);
@@ -63,8 +66,23 @@ test('the published catalog is the editing catalog plus generated keywords, lyri
         assert.ok(!videos.some(official => official.url === video.url), `${song.title}: a fan video is not an official video`);
       }
     }
+    // Videos listed only under 「そのほかの動画」 (never the listen button): the same link rules as the official videos, whether
+    // they are live footage and, for videos on channels other than 總水とおま's, the channel name.
+    if (moreVideos !== undefined) {
+      assert.ok(Array.isArray(moreVideos) && moreVideos.length, `${song.title}: moreVideos`);
+      for (const video of moreVideos) {
+        const fields = ['url', 'title', 'kind', 'live', ...('start' in video ? ['start'] : []), ...('channel' in video ? ['channel'] : [])];
+        assert.deepEqual(Object.keys(video), fields, `${song.title}: more video fields`);
+        assert.equal(typeof video.live, 'boolean');
+        if ('channel' in video) assert.ok(typeof video.channel === 'string' && video.channel.trim(), `${song.title}: channel`);
+        checkVideo(song, video);
+        assert.ok(!videos.some(official => official.url === video.url), `${song.title}: listed once`);
+      }
+    }
   });
-  assert.equal(songs.reduce((sum, song) => sum + song.videos.length, 0), 246);
+  assert.equal(songs.reduce((sum, song) => sum + song.videos.length, 0), 252);
+  assert.equal(songs.reduce((sum, song) => sum + (song.moreVideos?.length ?? 0), 0), 16);
+  assert.equal(songs.filter(song => song.moreVideos?.some(video => video.channel)).length, 7);
   assert.equal(songs.filter(song => !released(song) && song.videos.length).length, 18);
   assert.deepEqual(songs.filter(song => song.fanVideos).map(song => [song.title, song.fanVideos.length]), [['閑人閑話', 1]]);
 });

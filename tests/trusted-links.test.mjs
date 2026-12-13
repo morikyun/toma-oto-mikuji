@@ -133,6 +133,30 @@ test('fan videos must be the approved fan videos of each song', () => {
   assert.throws(() => checkTrustedLinks(promoted), /公式YouTubeの動画/);
 });
 
+test('videos listed only on the song page must be the approved ones and stay off the official list', () => {
+  const songIndex = (id) => original.songs.findIndex(song => song.id === id);
+  const hifumi = songIndex('song-1824960');
+  const swapped = copy();
+  swapped.songs[hifumi].moreVideos[0].url = 'https://www.youtube.com/watch?v=aaaaaaaaaaa';
+  assert.throws(() => checkTrustedLinks(swapped), /そのほかの動画/);
+  const renamed = copy();
+  renamed.songs[hifumi].moreVideos[1].channel = '別のチャンネル';
+  assert.throws(() => checkTrustedLinks(renamed), /そのほかの動画/);
+  const unlabeled = copy();
+  delete unlabeled.songs[hifumi].moreVideos[1].channel;
+  assert.throws(() => checkTrustedLinks(unlabeled), /そのほかの動画/);
+  const moved = copy();
+  moved.songs[songIndex('song-3274365')].moreVideos = structuredClone(original.songs[hifumi].moreVideos);
+  assert.throws(() => checkTrustedLinks(moved), /そのほかの動画/);
+  const removed = copy();
+  delete removed.songs[hifumi].moreVideos;
+  assert.throws(() => checkTrustedLinks(removed), /そのほかの動画/);
+  const promoted = copy();
+  const [old] = promoted.songs[hifumi].moreVideos.splice(0, 1);
+  promoted.songs[hifumi].videos.unshift({url: old.url, title: old.title, kind: old.kind, start: old.start});
+  assert.throws(() => checkTrustedLinks(promoted), /公式YouTubeの動画/);
+});
+
 test('the live shop for songs with nowhere to listen yet must stay the approved shop', () => {
   for (const replacement of ['https://pienipisara2.thebase.in/items/123456', 'https://another-shop.thebase.in/']) {
     const input = copy();
