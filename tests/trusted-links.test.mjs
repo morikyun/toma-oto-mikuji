@@ -35,6 +35,12 @@ test('the live invitation keeps the approved shop, and no other destination can 
   assert.throws(() => checkTrustedLinks(extra), /承認済みのリンク先/);
 });
 
+test('the privacy policy links only the approved Google pages about Analytics and privacy', () => {
+  const input = copy();
+  input.privacy = input.privacy.replace('https://policies.google.com/technologies/partner-sites?hl=ja', 'https://policies.google.com/technologies/ads?hl=ja');
+  assert.throws(() => checkTrustedLinks(input), /承認済みのリンク先/);
+});
+
 test('a changed Powered by destination is rejected', () => {
   for (const page of ['index', 'privacy', 'notFound', 'feedback']) {
     const input = copy();

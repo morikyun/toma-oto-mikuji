@@ -58,6 +58,7 @@ test('the security policy allows only the privacy-enhanced YouTube embed as a fr
   const directives = Object.fromEntries(csp.split(';').map(part => part.trim().split(/\s+/)).filter(([name]) => name).map(([name, ...values]) => [name, values]));
   assert.deepEqual(directives['frame-src'], ['https://www.youtube-nocookie.com']);
   assert.deepEqual(directives['default-src'], ["'self'"]);
-  assert.deepEqual(directives['script-src'], ["'self'"]);
+  // スクリプトは、このサイトのものと Google アナリティクスのタグだけ（送り先などは tests/analytics.test.mjs）。
+  assert.deepEqual(directives['script-src'], ["'self'", 'https://www.googletagmanager.com']);
   assert.deepEqual(directives['frame-ancestors'], ["'none'"]);
 });

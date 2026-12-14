@@ -118,6 +118,12 @@ dialog{width:min(780px,calc(100vw - 32px));max-height:85svh;border:1px solid #8d
 .privacy-source-links li+li{margin-top:7px}
 .privacy-return{margin-top:40px;padding-top:29px;border-top:1px solid var(--line)}
 .privacy-return a{text-decoration:none}
+/* プライバシーポリシー：アクセス解析のオン・オフ（privacy.mjs） */
+.analytics-choice{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:22px 0;padding:18px 22px;border:1px solid var(--line);background:rgba(196,175,126,.04)}
+.analytics-choice[hidden]{display:none}
+.privacy-prose .analytics-state{flex:1 1 300px;font-size:13px;line-height:2;color:#dfd3b5}
+.analytics-toggle{flex:0 0 auto}
+.analytics-noscript{margin:22px 0;padding:16px 21px;border-left:2px solid #c4af7e66;font-size:13px}
 @media(max-width:600px){
   .site-footer .footer-links{justify-content:center;gap:4px 14px}
   .site-footer .footer-credit{flex-basis:100%}
@@ -145,6 +151,9 @@ dialog{width:min(780px,calc(100vw - 32px));max-height:85svh;border:1px solid #8d
   .privacy-storage dt{font-size:14px}
   .privacy-storage dd{font-size:12px}
   .privacy-storage strong{margin-right:10px}
+  .analytics-choice{padding:16px;gap:12px}
+  .privacy-prose .analytics-state{flex-basis:100%;font-size:12px}
+  .analytics-toggle{flex:1 1 100%;font-size:11px}
 }
 
 /* 結果画面：歌詞のことばの見出しと「この曲を、もう少し深く。」 */
