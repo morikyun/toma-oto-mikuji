@@ -240,7 +240,10 @@ function finishSpin() {
   renderResult();
 }
 const safeURL = (value) => /^https:\/\//.test(value || '') ? escape(value) : '';
-const timeLabel = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+// 動画の中の位置。1時間を超えるときは、YouTube の表示と同じ「1:01:02」にする。
+const timeLabel = (seconds) => seconds >= 3600
+  ? `${Math.floor(seconds / 3600)}:${String(Math.floor(seconds % 3600 / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
+  : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 const VIDEO_KIND = { 'ショート': 'ショート動画', '動画': '動画' };
 const albumLine = (song) => song.album ? `『${escape(song.album)}』収録 · ${escape(song.year)}` : `アルバム未収録 · ${escape(song.year)}年に歌詞を公開`;
 // track は、アクセス解析で数えるリンクのとき [できごとの名前（analytics.mjs の EVENTS）, 曲]。押されたときに送る。

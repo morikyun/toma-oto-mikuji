@@ -122,7 +122,7 @@ test('fan videos are introduced only in their own section, never as the listen b
 
 test('videos listed only on the song page are never the listen button, the song list link or the background', () => {
   const listed = songs.filter(song => song.moreVideos?.length);
-  assert.equal(listed.length, 11);
+  assert.equal(listed.length, 12);
   for (const song of listed) {
     const urls = new Set(song.moreVideos.map(video => video.url));
     for (const link of [...listenLinks(song), ...catalogLinks(song)]) assert.ok(!urls.has(link.url), song.title);

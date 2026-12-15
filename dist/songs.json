@@ -2023,6 +2023,14 @@
     ],
     "moreVideos": [
       {
+        "url": "https://www.youtube.com/watch?v=1K5cNelTTb8&t=3910s",
+        "title": "Earth Family Festival 2026 in 沖縄 1日目｜2026年11月11日",
+        "kind": "動画",
+        "live": true,
+        "start": 3910,
+        "channel": "Earthfamilyfes"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=PrK10P5XrEE&t=1340s",
         "title": "3 カミムスヒ",
         "kind": "動画",
@@ -3816,7 +3824,17 @@
       "陽は天となり"
     ],
     "lyricist": [],
-    "videos": []
+    "videos": [],
+    "moreVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=1K5cNelTTb8&t=3662s",
+        "title": "Earth Family Festival 2026 in 沖縄 1日目｜2026年11月11日",
+        "kind": "動画",
+        "live": true,
+        "start": 3662,
+        "channel": "Earthfamilyfes"
+      }
+    ]
   },
   {
     "id": "song-one-with-love",

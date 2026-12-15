@@ -81,8 +81,8 @@ test('the published catalog is the editing catalog plus generated keywords, lyri
     }
   });
   assert.equal(songs.reduce((sum, song) => sum + song.videos.length, 0), 252);
-  assert.equal(songs.reduce((sum, song) => sum + (song.moreVideos?.length ?? 0), 0), 16);
-  assert.equal(songs.filter(song => song.moreVideos?.some(video => video.channel)).length, 7);
+  assert.equal(songs.reduce((sum, song) => sum + (song.moreVideos?.length ?? 0), 0), 18);
+  assert.equal(songs.filter(song => song.moreVideos?.some(video => video.channel)).length, 8);
   assert.equal(songs.filter(song => !released(song) && song.videos.length).length, 18);
   assert.deepEqual(songs.filter(song => song.fanVideos).map(song => [song.title, song.fanVideos.length]), [['閑人閑話', 1]]);
 });
