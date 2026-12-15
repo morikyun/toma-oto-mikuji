@@ -136,11 +136,12 @@ const approvedVideos = new Map([
 const approvedFanVideos = new Map([
   ['song-kanjin-kanwa', [['watch?v=IJaPJ7LB1Uc', '黒川宇宙研究所']]] // 閑人閑話（【みんなで詠ってみました】、2023年11月11日の燈詠祭りに向けて）
 ]);
-// Videos introduced only under 「そのほかの動画」 in 「この曲が聴ける動画」 (older live footage, short CD trailers, choreography lessons):
-// never the 「YouTubeで聴く」 button, the background or the song list links. Song ID → [path after https://www.youtube.com/,
-// channel name for videos that are not on 總水とおま's official channel, or '' for official ones].
+// Videos introduced only under 「そのほかの動画」 in 「この曲が聴ける動画」 (older live footage, live footage on other channels such as
+// festival streams, short CD trailers, choreography lessons): never the 「YouTubeで聴く」 button, the background or the song list
+// links. Song ID → [path after https://www.youtube.com/, channel name for videos that are not on 總水とおま's official channel,
+// or '' for official ones].
 const approvedMoreVideos = new Map([
-  ['song-1690518', [['watch?v=PrK10P5XrEE&t=1340s', 'ちいさいまつりアースファミリー'], ['watch?v=--Yb7R9x2Js&t=13s', '']]], // アウラ
+  ['song-1690518', [['watch?v=1K5cNelTTb8&t=3910s', 'Earthfamilyfes'], ['watch?v=PrK10P5XrEE&t=1340s', 'ちいさいまつりアースファミリー'], ['watch?v=--Yb7R9x2Js&t=13s', '']]], // アウラ
   ['song-1690541', [['watch?v=PrK10P5XrEE&t=3097s', 'ちいさいまつりアースファミリー'], ['watch?v=--Yb7R9x2Js&t=17s', '']]], // 夢浮時
   ['song-1690542', [['watch?v=--Yb7R9x2Js&t=22s', '']]], // Tsukuyomi
   ['song-1690546', [['watch?v=PrK10P5XrEE&t=1944s', 'ちいさいまつりアースファミリー'], ['watch?v=--Yb7R9x2Js&t=28s', '']]], // 結び
@@ -150,7 +151,8 @@ const approvedMoreVideos = new Map([
   ['song-1824970', [['watch?v=PrK10P5XrEE&t=1470s', 'ちいさいまつりアースファミリー']]], // あわうた
   ['song-4950049', [['watch?v=PrK10P5XrEE&t=821s', 'ちいさいまつりアースファミリー']]], // 鎮魂華
   ['song-odoru-hakobune', [['watch?v=_tUKJk2iYNM&t=276s', '']]], // 踊る箱舟
-  ['song-hoshi-musubu-kotonoha', [['watch?v=_tUKJk2iYNM&t=96s', '']]] // 星結ぶ言の葉
+  ['song-hoshi-musubu-kotonoha', [['watch?v=_tUKJk2iYNM&t=96s', '']]], // 星結ぶ言の葉
+  ['song-hajimari', [['watch?v=1K5cNelTTb8&t=3662s', 'Earthfamilyfes']]] // HAJIMARI（Earth Family Festival 2026 in 沖縄、2026年11月11日）
 ]);
 const approvedSongs = new Map([
   ...releases.flatMap(([release, ids, lyrics = true]) => ids.map(id => [
