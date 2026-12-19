@@ -56,7 +56,10 @@ const unreleased = [
   ['dancing-of-grace', 'tomasource/entry-12854874061'], // Dancing of grace
   ['floating-in-sunlit-haze', 'tomasource/entry-12854875012'], // Floating in sunlit haze
   ['bask-in-radiant-dawn', 'tomasource/entry-12854877469'], // Bask in radiant dawn
-  ['walk-on-lonely-forest', 'tomasource/entry-12856002932'] // Walk on lonely forest
+  ['walk-on-lonely-forest', 'tomasource/entry-12856002932'], // Walk on lonely forest
+  ['hana-no-kotowari', 'tomasource/entry-12975814029'], // 花の理
+  ['kaika-sengen', 'tomasource/entry-12852353398'], // 開花宣言
+  ['akatsuki-no-shukuhai', 'newrealme/entry-12987688853'] // 暁の祝杯（REINAさんのブログ。2026年12月19日の時点で、とおまさんのブログにはまだ載っていない）
 ];
 
 // Official videos on 總水とおま's YouTube channel, as paths after https://www.youtube.com/.
@@ -129,12 +132,14 @@ const approvedVideos = new Map([
   ['song-dancing-of-grace', ['watch?v=Qe2ODNyQZAI&t=4s', 'watch?v=bDSRfhUJFoM', 'watch?v=zZ5UqNQzx_g&t=179s', 'watch?v=LnGRlje_uTw&t=44s']], // Dancing of grace
   ['song-floating-in-sunlit-haze', ['shorts/a8d00ArCTvE', 'watch?v=bDSRfhUJFoM&t=343s', 'watch?v=8IizuZh-JO8&t=59s', 'watch?v=LnGRlje_uTw&t=104s', 'watch?v=XjkmnS7eAXo&t=78s']], // Floating in sunlit haze
   ['song-bask-in-radiant-dawn', ['watch?v=Qe2ODNyQZAI&t=81s', 'watch?v=LnGRlje_uTw&t=207s', 'watch?v=c6xkaQDxQcs&t=94s', 'watch?v=bDSRfhUJFoM&t=137s', 'watch?v=zZ5UqNQzx_g&t=59s']], // Bask in radiant dawn
-  ['song-walk-on-lonely-forest', ['watch?v=bDSRfhUJFoM&t=71s', 'watch?v=1E3rDNkeyp0']] // Walk on lonely forest
+  ['song-walk-on-lonely-forest', ['watch?v=bDSRfhUJFoM&t=71s', 'watch?v=1E3rDNkeyp0']], // Walk on lonely forest
+  ['song-hana-no-kotowari', ['watch?v=EIWO1oCSVyw&t=3s']] // 花の理
 ]);
 // Videos that fans published on their own YouTube channels (not official), introduced only in 「ファンのみなさんの動画」:
 // never the 「YouTubeで聴く」 button, the background or the song list links. Song ID → [path after https://www.youtube.com/, channel name].
 const approvedFanVideos = new Map([
-  ['song-kanjin-kanwa', [['watch?v=IJaPJ7LB1Uc', '黒川宇宙研究所']]] // 閑人閑話（【みんなで詠ってみました】、2023年11月11日の燈詠祭りに向けて）
+  ['song-kanjin-kanwa', [['watch?v=IJaPJ7LB1Uc', '黒川宇宙研究所']]], // 閑人閑話（【みんなで詠ってみました】、2023年11月11日の燈詠祭りに向けて）
+  ['song-hana-no-kotowari', [['watch?v=86Td9xeXam8', '黒川宇宙研究所']]] // 花の理（【歌詞解説】、2023年8月28日の生配信）
 ]);
 // Videos introduced only under 「そのほかの動画」 in 「この曲が聴ける動画」 (older live footage, live footage on other channels such as
 // festival streams, short CD trailers, choreography lessons): never the 「YouTubeで聴く」 button, the background or the song list
