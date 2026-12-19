@@ -5,8 +5,8 @@ import {checkTrustedLinks, readLinkInputs} from '../scripts/check-trusted-links.
 const original = await readLinkInputs();
 const copy = () => structuredClone(original);
 
-test('current approved links and all 70 song destinations pass', () => {
-  assert.deepEqual(checkTrustedLinks(copy()), {songs: 70});
+test('current approved links and all 73 song destinations pass', () => {
+  assert.deepEqual(checkTrustedLinks(copy()), {songs: 73});
 });
 
 test('another form on the same Google domain is rejected', () => {

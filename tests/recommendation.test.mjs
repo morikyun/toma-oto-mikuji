@@ -9,7 +9,7 @@ let allAnswers = [[]];
 for (const question of QUESTIONS) allAnswers = allAnswers.flatMap(answers => question.options.map(option => [...answers, option.id]));
 
 test('the published catalog contains unique songs with usable official links and six valid themes', () => {
-  assert.equal(songs.length, 70);
+  assert.equal(songs.length, 73);
   assert.equal(new Set(songs.map(song => song.id)).size, songs.length);
   const released = songs.filter(isReleased);
   const albums = Object.fromEntries([...new Set(released.map(song => song.album))].map(album => [album, released.filter(song => song.album === album).length]));
@@ -21,7 +21,7 @@ test('the published catalog contains unique songs with usable official links and
   const unreleased = songs.filter(song => !isReleased(song));
   assert.deepEqual(songs.slice(51), unreleased);
   const projects = Object.fromEntries([...new Set(unreleased.map(song => song.project))].map(project => [project, unreleased.filter(song => song.project === project).length]));
-  assert.deepEqual(projects, { '超次元トリッパー☆イシュタール': 10, 'Shinshoku': 2, 'TOMA ACOUSTIC LIVE': 7 });
+  assert.deepEqual(projects, { '超次元トリッパー☆イシュタール': 12, 'Shinshoku': 3, 'TOMA ACOUSTIC LIVE': 7 });
   for (const song of songs) {
     assert.ok(song.title && song.artist && song.description);
     if (isReleased(song)) {
@@ -66,6 +66,9 @@ test('listen links lead to the first YouTube video (a live short if any), then o
   assert.deepEqual(types('隠の劫火'), ['youtube', 'official']);
   assert.deepEqual(types('硝子の籠舎'), ['youtube']);
   assert.deepEqual(types('HAJIMARI'), ['live']);
+  // まだ聴ける動画のない新曲は「ライブに行く」
+  assert.deepEqual(types('開花宣言'), ['live']);
+  assert.deepEqual(types('暁の祝杯'), ['live']);
   // ライブ映像のショートがあれば、もっと長く聴けるダイジェストより先に（隠の劫火のダイジェストは143秒、ショートは48秒）
   assert.equal(listen('隠の劫火')[0].url, 'https://www.youtube.com/shorts/pArR_O5q8nA');
   assert.equal(listen('静熱')[0].url, 'https://www.youtube.com/shorts/000DNLRfv6E');
@@ -83,7 +86,7 @@ test('listen links lead to the first YouTube video (a live short if any), then o
   assert.deepEqual(listen('未だ見ぬ夢').map(link => link.url), ['https://www.youtube.com/watch?v=4vzbfxUSBe4&t=243s', songs.find(song => song.title === '未だ見ぬ夢').url]);
   assert.deepEqual(listen('望郷').map(link => link.url), ['https://www.youtube.com/watch?v=C0WA3flLS0k&t=407s', songs.find(song => song.title === '望郷').url]);
   assert.equal(songs.filter(song => song.url && listenLinks(song).length === 2).length, 49);
-  assert.equal(songs.filter(song => listenLinks(song)[0].type === 'live').length, 1);
+  assert.equal(songs.filter(song => listenLinks(song)[0].type === 'live').length, 3);
 });
 
 test('the song list keeps official streaming first and adds the same YouTube video as the result screen', () => {
@@ -100,15 +103,15 @@ test('the song list keeps official streaming first and adds the same YouTube vid
   const count = (kinds) => songs.filter(song => types(song) === kinds).length;
   assert.equal(count('official youtube'), 49);
   assert.equal(count('official'), 2);
-  assert.equal(count('youtube'), 18);
-  assert.equal(count('live'), 1);
+  assert.equal(count('youtube'), 19);
+  assert.equal(count('live'), 3);
   assert.equal(types(songs.find(song => song.title === '隠の劫火')), 'official youtube');
   assert.equal(catalogLinks(songs.find(song => song.title === '隠の劫火'))[1].url, 'https://www.youtube.com/shorts/pArR_O5q8nA');
 });
 
 test('fan videos are introduced only in their own section, never as the listen button, the song list link or the background', () => {
   const fans = songs.filter(song => song.fanVideos?.length);
-  assert.deepEqual(fans.map(song => song.title), ['閑人閑話']);
+  assert.deepEqual(fans.map(song => song.title), ['閑人閑話', '花の理']);
   for (const song of fans) {
     const fanURLs = new Set(song.fanVideos.map(video => video.url));
     for (const link of [...listenLinks(song), ...catalogLinks(song)]) assert.ok(!fanURLs.has(link.url), song.title);
@@ -118,6 +121,10 @@ test('fan videos are introduced only in their own section, never as the listen b
   const kanjin = songs.find(song => song.title === '閑人閑話');
   assert.equal(listenLinks(kanjin)[0].url, 'https://www.youtube.com/shorts/Y1ibwDaFHeI');
   assert.equal(songBackdrop(kanjin).id, 'Y1ibwDaFHeI');
+  // 花の理のボタンと背景は、公式のライブ映像（WHITEBURN③のダイジェストの0:03から）
+  const hana = songs.find(song => song.title === '花の理');
+  assert.equal(listenLinks(hana)[0].url, 'https://www.youtube.com/watch?v=EIWO1oCSVyw&t=3s');
+  assert.deepEqual([songBackdrop(hana).id, songBackdrop(hana).start], ['EIWO1oCSVyw', 3]);
 });
 
 test('videos listed only on the song page are never the listen button, the song list link or the background', () => {

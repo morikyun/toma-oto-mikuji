@@ -4261,5 +4261,124 @@
         "kind": "動画"
       }
     ]
+  },
+  {
+    "id": "song-hana-no-kotowari",
+    "title": "花の理",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2026,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12975814029.html",
+    "themes": {
+      "rest": 0,
+      "courage": 2,
+      "release": 3,
+      "connection": 2,
+      "discovery": 1,
+      "prayer": 2
+    },
+    "description": "胸の奥でゆらめいていた声を解き放ち、いのちの源へと還っていく一曲。しまい込んだ想いを、思いきり響かせたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12975814029.html",
+        "note": "内側で揺らぐ声があふれ出し、水や土とともに叫び歌って心をさらけ出すこと、光の道をたどって源へ還りたいという願いを歌詞に確認。"
+      }
+    ],
+    "color": "#B699B5",
+    "keywords": [
+      "能(はたら)きの声",
+      "叫べ 水と 歌え 土と",
+      "晒せ心",
+      "還りたい源へ",
+      "あなたと"
+    ],
+    "lyricist": [],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=EIWO1oCSVyw&t=3s",
+        "title": "TOMA LIVE「WHITEBURN」③ Digest",
+        "kind": "動画",
+        "start": 3
+      }
+    ],
+    "fanVideos": [
+      {
+        "url": "https://www.youtube.com/watch?v=86Td9xeXam8",
+        "title": "【歌詞解説】總水とおま楽曲「花の理」を“へそばん。Project”的に解説します",
+        "channel": "黒川宇宙研究所"
+      }
+    ]
+  },
+  {
+    "id": "song-kaika-sengen",
+    "title": "開花宣言",
+    "artist": "總水とおま",
+    "project": "Shinshoku",
+    "album": null,
+    "year": 2024,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/tomasource/entry-12852353398.html",
+    "themes": {
+      "rest": 0,
+      "courage": 3,
+      "release": 2,
+      "connection": 2,
+      "discovery": 3,
+      "prayer": 0
+    },
+    "description": "触れてみればわかると背中を押し、その人だけの力が花ひらく新しい時代を告げる一曲。はじめてのことに踏み出したいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/tomasource/entry-12852353398.html",
+        "note": "想像だけで拒まずに触れてみようという呼びかけ、人とは違う力の開花を段階を踏んで目指す姿、皆で声を合わせて新しい時代へ踏み出す意志を歌詞に確認。"
+      }
+    ],
+    "color": "#D4B783",
+    "keywords": [
+      "異能の開花",
+      "やっと新時代だね",
+      "せーので感性感覚で",
+      "前人未到の境地",
+      "実際みんな一回"
+    ],
+    "lyricist": [],
+    "videos": []
+  },
+  {
+    "id": "song-akatsuki-no-shukuhai",
+    "title": "暁の祝杯",
+    "artist": "總水とおま",
+    "project": "超次元トリッパー☆イシュタール",
+    "album": null,
+    "year": 2026,
+    "url": null,
+    "lyricsUrl": "https://ameblo.jp/newrealme/entry-12987688853.html",
+    "themes": {
+      "rest": 0,
+      "courage": 3,
+      "release": 2,
+      "connection": 1,
+      "discovery": 2,
+      "prayer": 1
+    },
+    "description": "神々に宴の行方を見届けてと告げ、暁の海へ船出していく祝いの一曲。自分たちの物語を、ここから始めたいときに。",
+    "evidence": [
+      {
+        "url": "https://ameblo.jp/newrealme/entry-12987688853.html",
+        "note": "神々を宴に招いて見届けさせ、決められた運命よりも自分たちの意志を選び、舵を取って暁の海へ漕ぎ出していく姿を歌詞に確認。"
+      }
+    ],
+    "color": "#D5A56B",
+    "keywords": [
+      "しかと宴を見届けよ",
+      "開宴の筋書き",
+      "運命紡ぐ女神",
+      "暁の海を渡れ",
+      "終焉さえも冒険だって"
+    ],
+    "lyricist": [],
+    "videos": []
   }
 ]
