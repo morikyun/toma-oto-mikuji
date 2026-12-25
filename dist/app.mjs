@@ -1,7 +1,7 @@
-import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, drawSong, songTheme, songTags, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks, ISHTAR_STORY, songStory, EMBED_ORIGIN, topBackdrop, songBackdrop, embedURL } from './engine.mjs';
+import { THEMES, QUESTIONS, emptyAnswers, normalizeAnswers, answerLabels, drawSong, songTheme, songTags, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks, ISHTAR_STORY, songStory, EMBED_ORIGIN, topBackdrop, songBackdrop, embedURL } from './engine.mjs';
 import { icon, arrow, machine, talisman, moonPhases } from './art.mjs';
 import { renderNotebook } from './notebook.mjs';
-import { startAnalytics, trackScreen, trackEvent } from './analytics.mjs';
+import { startAnalytics, trackScreen, trackEvent, analyticsChoice } from './analytics.mjs';
 
 const $ = (selector) => document.querySelector(selector);
 const main = $('#main');
@@ -15,7 +15,8 @@ const STORE_KEY = 'toma-oto-session-v1';
 let songs = [];
 // view が 'song' のときは、曲の一覧から開いた曲のページ。page に { id: 曲, kw: 見出しのことばの番号, from: 開く前の画面 } を持ち、
 // 音みくじの答えや結果（resultId・theme・kw）はそのまま残す（ブラウザーの「戻る」で、開く前の画面にもどれるように）。
-let state = { view: 'home', step: 0, answers: emptyAnswers(), resultId: null, theme: null, shared: false, kw: null, page: null };
+// counted は、いまの答えをアクセス解析でもう数えたか（countAnswers）。
+let state = { view: 'home', step: 0, answers: emptyAnswers(), counted: false, resultId: null, theme: null, shared: false, kw: null, page: null };
 const PAGE_FROM = ['home', 'quiz', 'draw', 'result'];
 // いまアドレスに出している # のあと。「戻る」「進む」で同じ移動を二度扱わないために使う。
 let renderedHash = null;
@@ -157,7 +158,7 @@ function stopSpin() {
 function startQuiz() {
   stopSpin();
   setHash();
-  state = { view: 'quiz', step: 0, answers: emptyAnswers(), resultId: null, theme: null, shared: false, kw: null, page: null };
+  state = { view: 'quiz', step: 0, answers: emptyAnswers(), counted: false, resultId: null, theme: null, shared: false, kw: null, page: null };
   renderQuiz();
 }
 // アクセス解析（analytics.mjs）で使う、いまの画面の名前。リンクやボタンが押された場所として送る。
@@ -180,12 +181,21 @@ function renderHome(focus = true) {
   <div class="steps" aria-label="音みくじの楽しみ方"><div class="step"><span class="step-number">01</span><div><strong>心にたずねる</strong><p>今の気分を、直感で選んで。</p></div></div><div class="step"><span class="step-number">02</span><div><strong>光をまわす</strong><p>ひと粒の偶然に、まかせて。</p></div></div><div class="step"><span class="step-number">03</span><div><strong>音に出会う</strong><p>今日の一曲を、聴いてみよう。</p></div></div></div>
   <p class="home-note">總水とおまとカミムスヒの ${songs.length} 曲から、今のあなたへ。<button data-action="catalog">収録曲をみる ↗</button></p>`, focus);
 }
+// 質問の画面のいちばん下に添える、選んだ答えの使いみち。アクセス解析がオフのブラウザーでは送らないので、そう伝える。
+// span は、せまい画面でも言葉の途中で折り返さないための区切り。
+const answerNote = () => analyticsChoice().on
+  ? '<span>選んだ答えは、Google アナリティクスで集計し、</span><span>サイトをよりよくするために使います。</span><a href="/privacy/#analytics">くわしく・オフにする</a>'
+  : '<span>アクセス解析がオフなので、</span><span>選んだ答えは送りません。</span><a href="/privacy/#analytics">くわしく</a>';
+// プライバシーポリシーのボタンで切り替えてもどったとき（「戻る」や、ほかのタブ）は、いまの選択に合わせて書き直す。
+function refreshAnswerNote() { const note = $('#answer-note'); if (note) note.innerHTML = answerNote(); }
+window.addEventListener('pageshow', refreshAnswerNote);
+window.addEventListener('storage', refreshAnswerNote);
 function renderQuiz() {
   state.view = 'quiz';
   const question = QUESTIONS[state.step];
   const selected = state.answers[state.step];
   const enabled = question.options.some(option => option.id === selected);
-  // 何問目かだけを送る（選んだ答えは送らない）。
+  // 画面としては、何問目かだけを送る（選んだ答えは、抽選したときに countAnswers で数える）。
   trackScreen(`質問${state.step + 1}`);
   showView(`<section class="quiz view-enter">
     <div class="quiz-top"><button class="text-button" data-action="back">${arrow}${state.step ? 'ひとつ前の問いへ' : 'はじめの画面へ'}</button><span class="quiz-count"><strong>${String(state.step + 1).padStart(2, '0')}</strong> / 05</span></div>
@@ -194,10 +204,11 @@ function renderQuiz() {
     <fieldset class="question-options ${question.options.length === 3 ? 'three-options' : ''}" aria-labelledby="question-title">${question.options.map(option => `<label class="option"><input type="radio" name="answer" value="${option.id}" ${selected === option.id ? 'checked' : ''}><span>${icon(option.icon)}</span><span><span class="option-label">${option.label}</span><span class="option-sub">${option.sub}</span></span><span class="option-check" aria-hidden="true"></span></label>`).join('')}</fieldset>
     <div class="quiz-bottom"><button class="skip-question" data-action="skip">${state.step === 4 ? '直感にまかせる' : '今は選ばず、次へ'}</button><button class="button-primary" data-action="next" ${enabled ? '' : 'disabled'}>${state.step === 4 ? '光のガラガラへ' : '次の問いへ'} ${arrow}</button></div>
     <p class="answered-summary">${state.step === 0 ? '正解はありません。今のあなたのままで。' : '選んだ言葉が、少しずつ音になっていく。'}</p>
+    <p class="answer-note" id="answer-note">${answerNote()}</p>
   </section>`);
 }
 function nextQuestion(skip = false) {
-  if (skip) state.answers[state.step] = state.step === 4 ? 'adventure' : 'any';
+  if (skip) state.answers[state.step] = 'any';
   if (!state.answers[state.step]) return;
   chime(420 + state.step * 70, .22, .012);
   if (state.step < 4) { state.step++; renderQuiz(); }
@@ -209,11 +220,19 @@ function renderDraw() {
   trackScreen('抽選');
   showView(`<section class="draw-screen view-enter"><button class="text-button" data-action="edit-answers">${arrow}問いにもどる</button><span class="eyebrow">A LITTLE MOMENT OF CHANCE</span><h1>さあ、光をひとまわし。</h1><p class="draw-intro">あなたの言葉が、光になりました。<br>どんな一曲に、出会えるでしょう。</p><div class="draw-machine-wrap"><button class="machine-button" data-action="spin" aria-label="ハンドルを回して一曲を引く">${machine('draw')}</button></div><button class="button-primary" data-action="spin">光のガラガラをまわす ${arrow}</button><p class="draw-hint" id="draw-status" role="status">ハンドル、またはボタンを押してください。</p><button class="skip-spin" data-action="skip-spin" hidden>演出をスキップ</button></section>`);
 }
+// 抽選したときに、質問ごとに選ばれた答えを1回だけ数える。「もう一曲、出会う」の引き直しや、読み込み直しでは重ねない。
+function countAnswers() {
+  if (state.counted) return;
+  state.counted = true;
+  save();
+  for (const { question, answer } of answerLabels(state.answers)) trackEvent('quiz_answer', { question, answer });
+}
 function beginSpin() {
   if (spinning) return;
   pendingSong = drawSong(songs, state.answers, state.resultId || storage.get('toma-oto-last'));
   if (!pendingSong) { toast('曲が見つかりませんでした。もう一度お試しください。'); return; }
   spinning = true;
+  countAnswers();
   const reduced = isReducedMotion();
   const duration = reduced ? 300 : 2900;
   $('.draw-screen').classList.add('is-spinning');
@@ -415,7 +434,7 @@ function closeModal() { if (modal.open) modal.close(); }
 // 画面を移るときにモーダルを閉じる。開く前の場所へはフォーカスを戻さない（移った先の見出しへ）。
 function dismissModal() { focusBeforeModal = null; closeModal(); }
 function showAbout() {
-  openModal(`<span class="eyebrow">ABOUT THIS LITTLE JOURNEY</span><h2 class="modal-heading" id="modal-title">音との出会いに、<br>少しの偶然を。</h2><div class="modal-prose"><p>いつも聴いている曲にも、まだ知らない曲にも。<br>今のあなたの気持ちから、とおまさんの音楽に出会うための、小さな音みくじです。</p><div class="about-how"><span>心にたずねる<small>5つの問いに答える</small></span><span>光をまわす<small>ひと粒の偶然を楽しむ</small></span><span>音に出会う<small>配信や動画で聴く</small></span></div><p>公式歌詞や作品紹介、ご本人の楽曲解説を手がかりに、それぞれの曲のテーマを読み解きました。回答に近い曲の中から、ひとつの音を選びます。「もう一曲」で、新しい出会いも楽しめます。</p><p>イシュタールの「誓い」「Connect a New World」「響新共命」、Shinshokuの「逆針」「松明」、カミムスヒの「ひかりむすび」「こころむすび」「あめむすび」の8作品${songs.filter(isReleased).length}曲と、アルバム未収録の新曲${songs.filter(song => !isReleased(song)).length}曲、あわせて${songs.length}曲を収録しています。アルバム未収録の曲は、ブログで公開された歌詞からテーマを読み解き、公式YouTubeの動画やライブの案内へつないでいます。</p><p class="about-small">本サイトは總水とおまさんの音楽を紹介する非公式ファンサイトです。曲の紹介文とテーマ、結果画面の「歌詞の解説」は、制作側の解釈によるものです。「とおまさんが語っていること」は、ブログや配信の内容を当サイトで要約したものです。いずれも、ご本人の言葉そのもの・公式の推薦ではありません。</p><p class="about-small">回答はこのブラウザー内に保存されます。回答をサーバーへ送信することはありません。音のボタンで切り替えられるのは抽選の演出音です。映像のボタンでは、背景に音を消して流している公式YouTubeの映像をオン・オフできます。</p><p class="about-small">サイトをよりよくするため、アクセス解析（Google アナリティクス）で、開いた画面や押したボタンを数えています。回答は送りません。<a href="/privacy/#analytics">プライバシーポリシー</a>で、いつでもオフにできます。</p><p><a href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">總水とおま 公式配信一覧 ↗</a><br><a href="https://www.tunecore.co.jp/artists/kamimusuhi" target="_blank" rel="noopener noreferrer">カミムスヒ 公式配信一覧 ↗</a></p></div>`);
+  openModal(`<span class="eyebrow">ABOUT THIS LITTLE JOURNEY</span><h2 class="modal-heading" id="modal-title">音との出会いに、<br>少しの偶然を。</h2><div class="modal-prose"><p>いつも聴いている曲にも、まだ知らない曲にも。<br>今のあなたの気持ちから、とおまさんの音楽に出会うための、小さな音みくじです。</p><div class="about-how"><span>心にたずねる<small>5つの問いに答える</small></span><span>光をまわす<small>ひと粒の偶然を楽しむ</small></span><span>音に出会う<small>配信や動画で聴く</small></span></div><p>公式歌詞や作品紹介、ご本人の楽曲解説を手がかりに、それぞれの曲のテーマを読み解きました。回答に近い曲の中から、ひとつの音を選びます。「もう一曲」で、新しい出会いも楽しめます。</p><p>イシュタールの「誓い」「Connect a New World」「響新共命」、Shinshokuの「逆針」「松明」、カミムスヒの「ひかりむすび」「こころむすび」「あめむすび」の8作品${songs.filter(isReleased).length}曲と、アルバム未収録の新曲${songs.filter(song => !isReleased(song)).length}曲、あわせて${songs.length}曲を収録しています。アルバム未収録の曲は、ブログで公開された歌詞からテーマを読み解き、公式YouTubeの動画やライブの案内へつないでいます。</p><p class="about-small">本サイトは總水とおまさんの音楽を紹介する非公式ファンサイトです。曲の紹介文とテーマ、結果画面の「歌詞の解説」は、制作側の解釈によるものです。「とおまさんが語っていること」は、ブログや配信の内容を当サイトで要約したものです。いずれも、ご本人の言葉そのもの・公式の推薦ではありません。</p><p class="about-small">回答は、続きから楽しめるように、このブラウザー内に保存されます。音のボタンで切り替えられるのは抽選の演出音です。映像のボタンでは、背景に音を消して流している公式YouTubeの映像をオン・オフできます。</p><p class="about-small">サイトをよりよくするため、アクセス解析（Google アナリティクス）で、開いた画面や押したボタン、質問で選ばれた答えを数えています。<a href="/privacy/#analytics">プライバシーポリシー</a>で、いつでもオフにできます。</p><p><a href="https://www.tunecore.co.jp/artists/tomasource?lang=ja" target="_blank" rel="noopener noreferrer">總水とおま 公式配信一覧 ↗</a><br><a href="https://www.tunecore.co.jp/artists/kamimusuhi" target="_blank" rel="noopener noreferrer">カミムスヒ 公式配信一覧 ↗</a></p></div>`);
 }
 // 曲の一覧。restore のときは（曲のページからもどったとき）、前の検索語・テーマと、開いていた曲の位置で見せる。
 function showCatalog(restore = false) {
@@ -679,7 +698,9 @@ async function init() {
         const page = cached.page && typeof cached.page.id === 'string'
           ? { id: cached.page.id, kw: Number.isInteger(cached.page.kw) ? cached.page.kw : null, from: PAGE_FROM.includes(cached.page.from) ? cached.page.from : 'home' }
           : null;
-        state = { ...state, ...cached, answers: normalizeAnswers(cached.answers), step: Math.min(4, Math.max(0, Number(cached.step) || 0)), page };
+        // counted がないのは、答えを数えるようになる前の画面の続き。「回答は送らない」と案内していたときの答えなので、数えない。
+        const counted = cached.counted !== false;
+        state = { ...state, ...cached, answers: normalizeAnswers(cached.answers), counted, step: Math.min(4, Math.max(0, Number(cached.step) || 0)), page };
       }
     } catch { /* Start a fresh session if browser state is invalid. */ }
     route(true);

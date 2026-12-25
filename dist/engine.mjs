@@ -58,7 +58,15 @@ export const QUESTIONS = [
 
 export const emptyAnswers = () => Array(QUESTIONS.length).fill(null);
 export function normalizeAnswers(answers) {
-  return QUESTIONS.map((q, i) => (i < 4 && answers?.[i] === 'any') || q.options.some(o => o.id === answers?.[i]) ? answers[i] : null);
+  return QUESTIONS.map((q, i) => answers?.[i] === 'any' || q.options.some(o => o.id === answers?.[i]) ? answers[i] : null);
+}
+// 質問ごとに選ばれた答えの言葉（アクセス解析で数えるため。app.mjs の countAnswers）。選ばずに進んだ質問（'any'）は SKIPPED_ANSWER。
+export const SKIPPED_ANSWER = '選ばずに進んだ';
+export function answerLabels(answers) {
+  return QUESTIONS.flatMap((q, i) => {
+    const answer = answers?.[i] === 'any' ? SKIPPED_ANSWER : q.options.find(o => o.id === answers?.[i])?.label;
+    return answer ? [{ question: `質問${i + 1}：${q.title}`, answer }] : [];
+  });
 }
 export function getProfile(answers) {
   const scores = Object.fromEntries(Object.keys(THEMES).map(key => [key, 0]));

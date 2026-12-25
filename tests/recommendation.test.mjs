@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { THEMES, QUESTIONS, normalizeAnswers, getProfile, getCandidates, drawSong, songTheme, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks, songBackdrop } from '../dist/engine.mjs';
+import { THEMES, QUESTIONS, SKIPPED_ANSWER, emptyAnswers, normalizeAnswers, answerLabels, getProfile, getCandidates, drawSong, songTheme, makeShareURL, songPageHash, LIVE_SHOP, isReleased, listenLinks, catalogLinks, songBackdrop } from '../dist/engine.mjs';
 
 const songs = JSON.parse(fs.readFileSync(new URL('../dist/songs.json', import.meta.url), 'utf8'));
 const keys = Object.keys(THEMES).sort();
@@ -192,9 +192,31 @@ test('immersion still responds to the mood, focus and keyword instead of fixing 
   assert.notDeepEqual(inward.map(({ song }) => song.id).sort(), outward.map(({ song }) => song.id).sort());
 });
 
+test('the answers counted in analytics are named in the words shown on the question screens', () => {
+  assert.deepEqual(answerLabels(['tired', 'immerse', 'any', 'bond', 'any']), [
+    { question: '質問1：今のあなたは、どんな気分？', answer: 'ちょっと、ひと休みしたい' },
+    { question: '質問2：今、音楽に求めているのは？', answer: '日常を離れて、音にひたりたい' },
+    { question: '質問3：今、心を向けたいのは？', answer: SKIPPED_ANSWER },
+    { question: '質問4：心にとまる言葉を、ひとつ。', answer: 'つながり' },
+    { question: '質問5：最後は、どんな出会いにする？', answer: SKIPPED_ANSWER }
+  ]);
+  // 答えのない質問は数えない。
+  assert.deepEqual(answerLabels(emptyAnswers()), []);
+  assert.deepEqual(answerLabels(['invalid', null, 'self']), [{ question: '質問3：今、心を向けたいのは？', answer: '自分の、いちばん奥へ' }]);
+  // 1つの質問の中で言葉が重ならないことと、Google アナリティクスの上限（100字）に収まること。
+  QUESTIONS.forEach((question, i) => {
+    const labels = [...question.options.map(option => option.label), SKIPPED_ANSWER];
+    assert.equal(new Set(labels).size, labels.length);
+    for (const text of [`質問${i + 1}：${question.title}`, ...labels]) assert.ok(text.length <= 100, text);
+  });
+});
+
 test('skipping questions preserves the skipped state and gives every song a chance if all are skipped', () => {
-  const skipped = ['any', 'any', 'any', 'any', 'adventure'];
+  const skipped = ['any', 'any', 'any', 'any', 'any'];
   assert.deepEqual(normalizeAnswers(skipped), skipped);
+  // 最後の質問を「直感にまかせる」で進んだときは、「少し意外な、出会いも」と同じ広さから選ぶ。
+  const feeling = ['tired', 'hold', 'self', 'pray'];
+  assert.deepEqual(getCandidates(songs, [...feeling, 'any']), getCandidates(songs, [...feeling, 'adventure']));
   assert.equal(getCandidates(songs, skipped).length, songs.length);
   assert.deepEqual(normalizeAnswers(['invalid', 'hold', null, 'pray', 'invalid']), [null, 'hold', null, 'pray', null]);
   assert.equal(drawSong([], skipped), null);
