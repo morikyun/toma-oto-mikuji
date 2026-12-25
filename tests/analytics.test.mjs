@@ -13,6 +13,7 @@ const notebook = read('../dist/notebook.mjs');
 const SITE = `https://${ANALYTICS_HOST}/`;
 const COOKIE = `_ga_${MEASUREMENT_ID.slice(2)}`;
 const song = { id: 'song-1116329', title: '誓い', themes: { calm: 3 }, keywords: ['誓い'] };
+const answered = { question: '質問1：今のあなたは、どんな気分？', answer: 'ちょっと、ひと休みしたい' };
 
 // ブラウザーの代わり：アドレス・GPC・localStorage・Cookie と、タグを足す <head>。
 function browser({ host = ANALYTICS_HOST, saved = null, gpc = false, storage = true, search = '', hash = '#song=song-1116329&tone=calm&kw=2' } = {}) {
@@ -70,6 +71,7 @@ test('only the public site loads the tag: never the previews, a local server or 
     b.analytics.start();
     b.analytics.screenView('トップ');
     b.analytics.event('listen_youtube', { song, place: '結果' });
+    b.analytics.event('quiz_answer', answered);
     assert.equal(b.scripts.length, 0, host);
     assert.equal(b.win.dataLayer, undefined, host);
     assert.equal(b.cookieWrites.length, 0, host);
@@ -97,13 +99,14 @@ test('on the public site the tag loads once, set up before the first screen is s
   ]);
 });
 
-test('screens and events carry only the screen, the song title, the place and the share method', () => {
+test('screens and events carry only the screen, the song title, the place, the share method and the chosen answer', () => {
   const b = browser();
   b.analytics.start();
   b.analytics.screenView('結果：誓い', song);
   b.analytics.event('listen_youtube', { song, place: '結果' });
   b.analytics.event('share', { song, place: '結果', method: 'リンクをコピー' });
   b.analytics.event('view_song_list', { place: 'トップ' });
+  b.analytics.event('quiz_answer', answered);
   b.analytics.event('unknown_event', { song, place: '結果' });
   b.analytics.event('toString', { song });
   assert.deepEqual(b.calls().slice(4), [
@@ -111,7 +114,8 @@ test('screens and events carry only the screen, the song title, the place and th
     ['event', 'page_view', { page_title: '結果：誓い', page_location: SITE, song_title: '誓い' }],
     ['event', 'listen_youtube', { song_title: '誓い', place: '結果' }],
     ['event', 'share', { song_title: '誓い', place: '結果', method: 'リンクをコピー' }],
-    ['event', 'view_song_list', { place: 'トップ' }]
+    ['event', 'view_song_list', { place: 'トップ' }],
+    ['event', 'quiz_answer', { question: '質問1：今のあなたは、どんな気分？', answer: 'ちょっと、ひと休みしたい' }]
   ]);
   // 共有リンクの # のあと（曲・テーマ・ことばの番号）は送らない。キャンペーンの印（? のあと）は残す。
   assert.doesNotMatch(JSON.stringify(b.calls()), /#|tone|calm|kw=/);
@@ -127,6 +131,7 @@ test('a browser that chose off, or sends Global Privacy Control, loads nothing a
     b.analytics.start();
     b.analytics.screenView('トップ');
     b.analytics.event('listen_official', { song, place: '結果' });
+    b.analytics.event('quiz_answer', answered);
     assert.equal(b.scripts.length, 0);
     assert.equal(b.win.dataLayer, undefined);
     assert.deepEqual(b.cookies(), ['other=1']);
@@ -157,6 +162,7 @@ test('turning analytics off stops sending at once and removes the cookies, also 
   const sent = b.calls().length;
   b.analytics.screenView('質問1');
   b.analytics.event('read_story', { song, place: '結果' });
+  b.analytics.event('quiz_answer', answered);
   assert.equal(b.calls().length, sent);
   // オンにもどすと、いまの画面から送り直す。
   assert.equal(b.analytics.setChoice(true), true);
@@ -209,10 +215,11 @@ test('the security policy adds only the hosts Google lists for Analytics without
   assert.equal(new URL(TAG_URL).origin, directives['script-src'][1]);
 });
 
-test('the app sends screens and link events without the answers, and names only known events', () => {
+test('the app sends the answers only as quiz_answer, never with the screens or links, and names only known events', () => {
   const calls = [...app.matchAll(/track(?:Screen|Event)\(([\s\S]*?)\);/g)].map(match => match[1]);
-  assert.equal(calls.length, 8);
+  assert.equal(calls.length, 9);
   for (const args of calls) assert.doesNotMatch(args, /answers|reason|theme|\.kw\b|keyword|hash/, args);
+  assert.deepEqual(calls.filter(args => /answer/.test(args)), ["'quiz_answer', { question, answer }"]);
   const named = [
     ...[...app.matchAll(/trackEvent\('([a-z_]+)'/g)].map(match => match[1]),
     ...[...app.matchAll(/\['([a-z_]+)', song\]/g)].map(match => match[1]),
@@ -224,11 +231,50 @@ test('the app sends screens and link events without the answers, and names only 
   assert.ok(app.includes('<a href="/privacy/#analytics">プライバシーポリシー</a>'));
 });
 
-test('the privacy policy explains the analytics and offers the switch', () => {
+test('the answers are counted once, when the song is drawn, and not those given while the site promised not to send them', () => {
+  const count = app.match(/function countAnswers\(\) \{\n([\s\S]*?)\n\}/)[1];
+  assert.equal(count, [
+    '  if (state.counted) return;',
+    '  state.counted = true;',
+    '  save();',
+    "  for (const { question, answer } of answerLabels(state.answers)) trackEvent('quiz_answer', { question, answer });"
+  ].join('\n'));
+  // 数えるのは、抽選を始めたときだけ。「もう一曲、出会う」も同じ beginSpin を通るが、counted で止まる。
+  assert.equal(app.match(/countAnswers\(\)/g).length, 2);
+  assert.match(app, /function beginSpin\(\) \{(?:(?!\nfunction )[\s\S])*?\n  spinning = true;\n  countAnswers\(\);\n/);
+  // はじめから選び直したら、新しい答えとして数える。
+  assert.match(app, /function startQuiz\(\) \{(?:(?!\nfunction )[\s\S])*?answers: emptyAnswers\(\), counted: false,/);
+  // 答えを数えるようになる前の画面の続き（counted がない）は、数えない。
+  assert.ok(app.includes('const counted = cached.counted !== false;'));
+  assert.match(app, /state = \{ \.\.\.state, \.\.\.cached, answers: normalizeAnswers\(cached\.answers\), counted, /);
+});
+
+test('the question screen says how the answers are used, or that they are not sent while analytics is off', () => {
+  const [, on, off] = app.match(/const answerNote = \(\) => analyticsChoice\(\)\.on\n  \? '([^\n]+)'\n  : '([^\n]+)';\n/);
+  const words = (markup) => markup.replace(/<[^>]+>/g, '');
+  assert.equal(words(on), '選んだ答えは、Google アナリティクスで集計し、サイトをよりよくするために使います。くわしく・オフにする');
+  assert.equal(words(off), 'アクセス解析がオフなので、選んだ答えは送りません。くわしく');
+  for (const text of [on, off]) assert.ok(text.includes('<a href="/privacy/#analytics">'), text);
+  const quiz = app.match(/function renderQuiz\(\) \{([\s\S]*?)\n\}/)[1];
+  assert.ok(quiz.includes('<p class="answer-note" id="answer-note">${answerNote()}</p>'));
+  // ポリシーのボタンで切り替えてもどったときも、いまの選択に合わせる。
+  for (const type of ['pageshow', 'storage']) assert.ok(app.includes(`window.addEventListener('${type}', refreshAnswerNote);`), type);
+});
+
+test('the privacy policy explains the analytics, with the answers, and offers the switch', () => {
   assert.doesNotMatch(privacy, /Google Analyticsなどのアクセス解析や、広告配信のための追跡機能を組み込んでいません/);
   assert.deepEqual([...privacy.matchAll(/<h2><span>(\d+)<\/span>/g)].map(match => match[1]), ['01', '02', '03', '04', '05', '06', '07', '08']);
+  // 「回答は送らない」と案内していたときの文が、ポリシーにも「この音みくじについて」にも残っていないこと。
+  for (const page of [privacy, app]) {
+    assert.doesNotMatch(page, /回答をサーバーへ送信することはありません|回答は送りません|ブラウザーの中で扱います|収集・保管する機能はありません/);
+  }
   const section = privacy.match(/<section id="analytics">([\s\S]*?)<\/section>/)[1];
-  for (const text of ['Google アナリティクス', `_ga、${COOKIE}`, '1年', 'Global Privacy Control（GPC）', '音みくじの質問への回答', 'Google シグナル',
+  const item = (name) => section.match(new RegExp(`<dt>${name}</dt>([\\s\\S]*?)</div>`))[1];
+  assert.match(item('送る情報'), /<strong>質問への回答<\/strong>抽選したとき/);
+  assert.doesNotMatch(item('送らない情報'), /回答|答え/);
+  assert.match(section, /オフにすると、[^。]*質問への回答も送らなくなります。/);
+  assert.match(privacy.match(/<section id="changes">([\s\S]*?)<\/section>/)[1], /質問で選ばれた答えを、アクセス解析で数えるようにしました。/);
+  for (const text of ['Google アナリティクス', `_ga、${COOKIE}`, '1年', 'Global Privacy Control（GPC）', '質問への回答', '結果のテーマ', 'Google シグナル',
     'href="https://policies.google.com/technologies/partner-sites?hl=ja"', 'href="https://policies.google.com/privacy?hl=ja"',
     '<div class="analytics-choice" id="analytics-choice" hidden>']) {
     assert.ok(section.includes(text), text);

@@ -2,8 +2,8 @@
 // ・本番のアドレス（toma-oto-mikuji.pages.dev）でだけ、Google のタグ（gtag.js）を読み込む。確認用サイトや手元では読み込まない。
 // ・プライバシーポリシーのボタンでオフにしたブラウザーと、Global Privacy Control（GPC）を送っているブラウザー
 //   （ボタンでオンを選んだ場合を除く）では読み込まない。
-// ・送るのは、開いた画面の名前・表示した曲の名前・押したリンクやボタンの種類だけ。
-//   音みくじの回答・テーマ・共有リンクの # のあと（曲・テーマ・ことばの番号）は送らない。
+// ・送るのは、開いた画面の名前・表示した曲の名前・押したリンクやボタンの種類と、抽選したときに質問ごとに選ばれていた答えだけ。
+//   結果のテーマ・共有リンクの # のあと（曲・テーマ・ことばの番号）は送らない。
 // ・広告のための機能（Google シグナル・広告のパーソナライズ・広告用の Cookie）は使わない。
 // 送る中身や送り先を変えるときは、プライバシーポリシーの「アクセス解析」と、cloudflare/_headers の Content-Security-Policy も直す。
 
@@ -24,7 +24,7 @@ export const TAG_CONFIG = Object.freeze({
 });
 // 広告のための保存と送信は、はじめから断っておく（同意モード）。アクセス解析の Cookie だけを使う。
 export const CONSENT = Object.freeze({ ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
-// 数えるできごと（Google アナリティクスのイベント名と、どのボタン・リンクか）。ここにないものは送らない。
+// 数えるできごと（Google アナリティクスのイベント名と、どのボタン・リンク・答えか）。ここにないものは送らない。
 export const EVENTS = Object.freeze({
   listen_youtube: '「YouTubeで聴く」・曲の一覧の「YouTube」',
   listen_official: '「公式配信で聴く」・曲の一覧の「聴く」',
@@ -33,7 +33,8 @@ export const EVENTS = Object.freeze({
   watch_story_video: 'ファンの方の物語の映像（「映像で見る」）',
   open_start_guide: 'TOMA推し活部の「はじめての方へ」',
   view_song_list: '曲の一覧（「楽曲をみる」など）を開く',
-  share: '「リンクをコピー」「カード画像を保存」'
+  share: '「リンクをコピー」「カード画像を保存」',
+  quiz_answer: '音みくじの質問で選ばれた答え（抽選したときに、質問ごとに1回）'
 });
 
 // win・doc は、ブラウザーでは window・document（テストでは作り物を渡す）。
@@ -136,14 +137,17 @@ export function createAnalytics(win, doc) {
       load();
       sendScreen();
     },
-    // 押されたリンクやボタン。name は EVENTS のどれか。song は曲、place は押された画面、method はシェアのしかた。
-    event(name, { song = null, place = null, method = null } = {}) {
+    // 押されたリンクやボタン・選ばれた答え。name は EVENTS のどれか。song は曲、place は押された画面、method はシェアのしかた。
+    // question と answer は、quiz_answer の質問と、選ばれた答えの言葉。
+    event(name, { song = null, place = null, method = null, question = null, answer = null } = {}) {
       if (!Object.prototype.hasOwnProperty.call(EVENTS, name) || !active()) return;
       load();
       const params = {};
       if (song?.title) params.song_title = String(song.title);
       if (place) params.place = String(place);
       if (method) params.method = String(method);
+      if (question) params.question = String(question);
+      if (answer) params.answer = String(answer);
       gtag('event', name, params);
     },
     // プライバシーポリシーのボタンから。保存できたら true。オフにしたときは、このページでの送信も止めて Cookie を消す。
